@@ -731,6 +731,115 @@ w:L('Side light shows texture in the stone walls. Nostalgic Neg makes the honey-
 const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan'},uk:{rain:'bus',arch:'terraces',night:'thames',walk:'village',overcast:'village'}};
 const COV={jp:'biei',hk:'harbourphoto',uk:'thames'};
 const PHX={snow:'biei',night:'alley',arch:'inari',walk:'otaru',harbour:'harbourphoto',move:'tram',indoor:'chachaan',rain:'bus',overcast:'village',sun:'thames',family:'village'};
+/* ---- 24 more shots: 4 per country per lens (l:'1650' or '50230') ---- */
+const _R=(m,z,ap,sh,iso,ev,wb,lk)=>{const r=[[L('Mode','模式'),m],[L('Zoom','焦距'),z]];if(ap)r.push([L('Aperture','光圈'),ap]);if(sh)r.push([L('Shutter','快門'),sh]);r.push([L('ISO','ISO'),iso],[L('Exp. comp','曝光補償'),ev],[L('White bal.','白平衡'),wb]);if(lk)r.push([L('Look','風格'),lk]);return r};
+const _G=(id,c,l,u,o,n,p,r,h,w)=>({id,c,l,a:'walk',img:`photos/${id}.jpg`,u,o,n,p,r,h,w});
+G.push(
+/* JAPAN · 16-50 */
+_G('j_ninen','jp','1650','Roméo A.','Nikon D5300 · 18mm · f/3.5 · 1/60s · ISO 1100',L('Old street at dusk','黃昏老街'),L('Ninenzaka, Kyoto','京都 二年坂'),
+ _R('A','16mm','f/4',null,L('AUTO2 · min 1/60s','AUTO2 · 最慢 1/60 秒'),'0','DAYLIGHT','NOSTALGIC Neg.'),
+ [L('Go just after sunset, when shop lights glow and the sky is still pink.','日落後就去，店舖燈光亮起、天空仍帶粉紅。'),L('Stand low on the steps so the street leads up into the frame.','站在石級低處，讓街道把視線引入畫面。'),L('Let one person in a kimono walk into the middle third.','等一個穿和服的人走進中間三分之一。')],
+ L('Wide lens + leading street = you feel you are standing there. Dusk mixes warm lamps with a cool sky.','廣角加引導線的街道 = 有置身其中的感覺。黃昏令暖燈與冷天空交融。')),
+_G('j_nightsign','jp','1650','Johnny Ho','Fujifilm X-E3 · 27mm · f/3.6 · 1/110s · ISO 3200',L('Night alley signs','夜巷招牌'),L('Tokyo back street','東京橫街'),
+ _R('A','23mm','f/3.5',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅔','AUTO','CLASSIC CHROME'),
+ [L('Find a narrow lane where the signs hang vertically down one side.','找一條窄巷，招牌在一邊垂直掛下。'),L('−⅔ keeps the signs readable instead of blown white.','−⅔ 令招牌字看得清，不會過曝變白。'),L('Wait for one walker to be small in the distance.','等一個行人在遠處變得細小。')],
+ L('Darkness is part of the photo: let the shadows stay black and the signs carry the light.','黑暗是相片的一部分：讓陰影保持黑，由招牌負責光。')),
+_G('j_shibuya','jp','1650','Jezael Melgoza','Sony A7R II · 50mm · f/1.4 · 1/60s · ISO 125',L('Shibuya neon at night','澀谷霓虹夜'),L('Shibuya, Tokyo','東京 澀谷'),
+ _R('S','16–23mm',null,'1/60s',L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅓','AUTO','PROVIA'),
+ [L('Shoot from the station side looking down the main street.','從車站一邊望向大街拍。'),L('1/60s keeps people sharp but lets car lights smear a little.','1/60 秒人清晰，車燈稍有拖影。'),L('Hold the camera level so the tall buildings don\'t lean.','相機保持水平，高樓才不會傾斜。')],
+ L('Neon is already bright: you don\'t need a slow shutter, just the widest aperture and a higher ISO.','霓虹本身已很亮：不用慢快門，只要最大光圈加較高 ISO。')),
+_G('j_yasaka','jp','1650','Jay','Canon 5D Mark III · 27mm · f/4 · 1/125s · ISO 400',L('Pagoda at the end of the lane','巷尾的五重塔'),L('Yasaka, Kyoto','京都 八坂'),
+ _R('A','23mm','f/8',null,'AUTO1','0','DAYLIGHT','CLASSIC Neg.'),
+ [L('Stand in the middle of the lane; the pagoda sits where the roofs meet.','站在巷中間；五重塔正好在兩邊屋頂交匯處。'),L('Go before 8 am for an empty street.','早上 8 時前去，街上無人。'),L('f/8 keeps both the houses and the pagoda sharp.','f/8 令房屋和塔都清晰。')],
+ L('Symmetry plus a single landmark gives a calm, classic Kyoto frame.','對稱加一個地標，就是安靜經典的京都畫面。')),
+/* JAPAN · 50-230 */
+_G('j_fujipagoda','jp','50230','Tomáš Malík','',L('Fuji behind the pagoda','五重塔後的富士山'),L('Chureito Pagoda, Fujiyoshida','富士吉田 忠靈塔'),
+ _R('A','100–150mm','f/8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'−⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Climb the steps to the viewing deck behind the pagoda.','行樓梯上忠靈塔後的觀景台。'),L('Zoom in so the pagoda and Fuji overlap: the lens pulls the mountain closer.','拉近令塔和富士山重疊：長焦把山拉近。'),L('Go early on a clear winter morning; haze grows by noon.','冬天晴朗的清晨去；中午前霧氣會變多。')],
+ L('Compression: from far away with a long lens, near and far objects look stacked together.','壓縮感：遠距離用長焦，近物和遠物好像疊在一起。')),
+_G('j_fujilake','jp','50230','Luke Stackpoole','Nikon D850 · 32mm · f/22 · 0.3s · ISO 64',L('Fuji over the lake','湖上富士'),L('Lake Kawaguchi','河口湖'),
+ _R('A','50–80mm','f/8',L('rest on a wall','放在牆上'),'160','0','DAYLIGHT','PROVIA'),
+ [L('Put the horizon low so Fuji and its reflection share the frame.','地平線放低，富士和倒影一齊入鏡。'),L('Calm water appears just after sunrise: be there by then.','日出後水面最平靜：要準時到。'),L('Rest on the lakeside wall with the 2-second timer.','放在湖邊牆上，用 2 秒自拍。')],
+ L('A little zoom makes the mountain fill the frame without losing the quiet water.','稍為拉近令山填滿畫面，又保留平靜水面。')),
+_G('j_crowd','jp','50230','Chou Vu','',L('Street life, compressed','壓縮的街頭生活'),L('Tokyo shopping street','東京商店街'),
+ _R('A','150–230mm',L('widest','最大'),null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'0','AUTO','CLASSIC CHROME'),
+ [L('Stand at one end of a long straight street and zoom all the way in.','站在長直街的一端，拉到最長。'),L('Signs, bikes and people stack into one busy layer.','招牌、單車和行人疊成一層熱鬧畫面。'),L('Shoot short bursts; pick the frame where faces aren\'t blocked.','短連拍；揀面孔沒有被擋的一張。')],
+ L('The long lens squeezes 100m of street into one dense picture: that\'s the "Tokyo is packed" feeling.','長焦把 100 米街道壓成一張密集畫面：這就是「東京好擠」的感覺。')),
+_G('j_pagodahouses','jp','50230','Filipe Freitas','Nikon D5300 · 45mm · f/8 · 1/250s · ISO 160',L('Pagoda rising over the roofs','屋頂上的五重塔'),L('Hokanji, Kyoto','京都 法觀寺'),
+ _R('A','70–100mm','f/8',null,'AUTO1','0','DAYLIGHT','NOSTALGIC Neg.'),
+ [L('Walk back down the slope until the pagoda looms over the houses.','沿斜路往下走，直到塔高高壓在房屋之上。'),L('Zoom to 70–100mm: the pagoda grows bigger than it looks to your eye.','拉到 70–100mm：塔會比肉眼看到的更大。'),L('Keep the vertical lines straight; tilt your body, not the camera.','垂直線保持直；移動身體，不是傾斜相機。')],
+ L('Stepping back and zooming in makes the landmark dominate the street.','退後再拉近，令地標主導整條街。')),
+/* HONG KONG · 16-50 */
+_G('h_minibus','hk','1650','Chi Hung Wong','Sony a6400 · 35mm · f/2 · 1/200s · ISO 1000',L('Minibuses under neon','霓虹下的小巴'),L('Mong Kok','旺角'),
+ _R('A','23mm','f/3.5',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Find a footbridge over a busy road.','找一條橫跨大路的天橋。'),L('Fill the frame with minibus roofs and signs; no sky.','畫面塞滿小巴車頂和招牌，不要天空。'),L('1/125s or faster freezes the traffic.','1/125 秒或更快凝住車流。')],
+ L('A high viewpoint turns chaos into a pattern.','高角度把混亂變成圖案。')),
+_G('h_neonbus','hk','1650','Jamie Street','Panasonic GH5 · 35mm · f/7.1 · 1/60s · ISO 400',L('Neon signs and a bus','霓虹招牌與巴士'),L('Kowloon','九龍'),
+ _R('S','23–35mm',null,'1/60s',L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅔','AUTO','CLASSIC Neg.'),
+ [L('Look up: the signs overhanging the road are the subject.','望上：橫跨馬路的招牌就是主角。'),L('Wait for a bus to fill the bottom of the frame.','等巴士填滿畫面下方。'),L('−⅔ keeps the neon colours rich.','−⅔ 令霓虹顏色濃郁。')],
+ L('Neon pops most against a dark sky, about 30 minutes after sunset.','日落後約 30 分鐘，霓虹襯黑天最突出。')),
+_G('h_peak','hk','1650','Ryan Mac','',L('The view from the Peak','山頂景色'),L('Victoria Peak','太平山頂'),
+ _R('A','16–23mm','f/8',L('rest on the railing','放欄杆上'),'AUTO1','−⅓','DAYLIGHT','PROVIA'),
+ [L('Go to Lugard Road lookout 30 minutes before sunset.','日落前 30 分鐘到盧吉道觀景點。'),L('Put the skyline on the lower third, sky on the top two thirds.','天際線放下三分之一，天空佔上面三分之二。'),L('Stay for blue hour and re-shoot with the railing technique.','留下等藍調時刻，用欄杆技巧再拍。')],
+ L('A wide lens shows the whole harbour; the sunset sky does the colour.','廣角展現整個海港；日落天空負責顏色。')),
+_G('h_tramstreet','hk','1650','Hanvin Cheong','Canon 5D Mark III · 70mm · f/4.5 · 1/100s · ISO 100',L('Tram street canyon','電車街道峽谷'),L('Western District','西環'),
+ _R('A','35–50mm','f/5.6',null,'AUTO1','0','DAYLIGHT','CLASSIC Neg.'),
+ [L('Stand on a tram island looking down the tracks.','站在電車站望向路軌。'),L('Zoom to 50mm to stack the buildings and signs.','拉到 50mm，令樓宇和招牌疊起來。'),L('Wait for a tram to be small in the distance.','等電車在遠處變細。')],
+ L('Tracks are leading lines; the tall buildings make a canyon.','路軌是引導線；高樓形成峽谷。')),
+/* HONG KONG · 50-230 */
+_G('h_tramnight','hk','50230','Viper Ng','',L('Tram at night','夜電車'),L('Causeway Bay','銅鑼灣'),
+ _R('S','70–100mm',null,'1/250s',L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Stand on the pavement across the road and pre-focus on the track.','站在對面行人路，預先對焦在路軌上。'),L('AF-C + ZONE, CH burst as the tram enters the light.','AF-C 配 ZONE，電車進入光線時連拍。'),L('Accept ISO 6400 grain: sharp beats clean.','接受 ISO 6400 顆粒：清晰比乾淨重要。')],
+ L('A dark lens at night needs high ISO; the city lights make it worth it.','暗鏡夜拍要高 ISO；城市燈光令一切值得。')),
+_G('h_ifc','hk','50230','Sébastien Goldberg','',L('IFC against the hills','山前的國際金融中心'),L('From Tsim Sha Tsui','由尖沙咀拍'),
+ _R('A','150–230mm','f/8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'0','DAYLIGHT','PROVIA'),
+ [L('From the Kowloon promenade, zoom right in on one tower.','在九龍海旁，拉到盡只拍一座大廈。'),L('Clear days after rain give the sharpest view.','雨後晴天最清晰。'),L('Leave sky above the tip so it can "breathe".','塔頂上留些天空。')],
+ L('Isolating one building makes it a portrait of the city.','只拍一座大廈，就是城市的肖像。')),
+_G('h_haze','hk','50230','Dan Freeman','',L('Hazy harbour layers','朦朧海港層次'),L('Victoria Harbour','維多利亞港'),
+ _R('A','150–230mm','f/8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','DAYLIGHT','ETERNA'),
+ [L('On a hazy morning, zoom across the water to the towers.','在有霧的早上，越過海面拉近大廈。'),L('+⅓ keeps the haze soft and bright, not grey.','+⅓ 令霧柔和明亮，不會灰。'),L('ETERNA\'s low contrast suits the mood.','ETERNA 的低對比很配這氣氛。')],
+ L('Distance + haze = layers that fade into the background, like a Chinese ink painting.','距離加霧 = 漸淡的層次，像水墨畫。')),
+_G('h_dusk','hk','50230','Steven Wei','',L('Harbour skyline at dusk','黃昏維港天際線'),L('Tsim Sha Tsui','尖沙咀'),
+ _R('A','50–100mm','f/8',L('2s on the railing','放欄杆 2 秒'),'160','−⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Rest on the promenade railing, IS MODE off, 2-second timer.','放在海旁欄杆上，關 IS MODE，2 秒自拍。'),L('Zoom so the skyline fills the width, sky above.','拉近至天際線填滿闊度，上方留天空。'),L('Shoot every few minutes as the sky changes.','每隔幾分鐘拍一張，天色不斷變化。')],
+ L('Steady support beats high ISO: the 2s exposure keeps the image clean.','穩定支撐勝過高 ISO：2 秒曝光畫質乾淨。')),
+/* UK · 16-50 */
+_G('u_phonebox','uk','1650','The Now Time','',L('Red phone box in the rain','雨中紅電話亭'),L('Piccadilly, London','倫敦 皮卡迪利'),
+ _R('A','23mm','f/5.6',null,'AUTO2','−⅓','AUTO','CLASSIC Neg.'),
+ [L('Wet roads are mirrors: lower the camera to knee height.','濕路就是鏡子：相機放到膝蓋高度。'),L('Place the phone box on a third, the street leading away.','電話亭放在三分線，街道向遠方延伸。'),L('Wait for a black cab to pass.','等一架黑色的士駛過。')],
+ L('Grey London + one strong red = the eye goes straight to it.','灰色倫敦加一點強烈紅色 = 視線直接落在那裡。')),
+_G('u_neonalley','uk','1650','Tomasz Tomal','',L('Neon alley in the rain','雨夜霓虹小巷'),L('Soho, London','倫敦 蘇豪'),
+ _R('A','16mm','f/2.8',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅔','AUTO','CLASSIC CHROME'),
+ [L('Stay at 16mm for f/2.8: the only way to get enough light.','留在 16mm 用 f/2.8：唯一夠光的方法。'),L('Shoot along the wet wall so reflections lead in.','沿濕牆拍，倒影帶領視線。'),L('Keep the camera under your umbrella.','相機留在雨傘下。')],
+ L('Rain + neon doubles every colour on the ground.','雨水加霓虹，地上每種顏色都加倍。')),
+_G('u_edinburgh','uk','1650','Fabrizzio Moncada','',L('Old Town street at dusk','黃昏舊城街道'),L('Edinburgh','愛丁堡'),
+ _R('A','16–23mm','f/5.6',null,L('AUTO2 · min 1/60s','AUTO2 · 最慢 1/60 秒'),'0','DAYLIGHT','NOSTALGIC Neg.'),
+ [L('Stand where the street curves so it leads round the corner.','站在街道轉彎處，令視線拐進去。'),L('Dusk in December is about 3:30 pm: be early.','十二月黃昏約下午 3:30：要早到。'),L('DAYLIGHT keeps the street lamps warm against the blue sky.','DAYLIGHT 令街燈在藍天前保持溫暖。')],
+ L('Curving streets make people wonder what\'s round the corner.','彎曲的街道令人好奇轉角後有甚麼。')),
+_G('u_millennium','uk','1650','Anthony Delanoix','',L('Bridge to St Paul\'s','通往聖保羅的橋'),L('Millennium Bridge, London','倫敦 千禧橋'),
+ _R('A','16mm','f/8',null,'AUTO1','0','DAYLIGHT','CLASSIC Neg.'),
+ [L('Stand in the centre of the bridge facing north.','站在橋中央向北。'),L('Use the bridge rails as leading lines to the dome.','用橋欄作引導線指向圓頂。'),L('Let people walk into the lower half for scale.','讓行人走入下半部顯出比例。')],
+ L('Strong lines pointing at one subject: classic, foolproof composition.','強烈線條指向一個主體：經典又穩陣的構圖。')),
+/* UK · 50-230 */
+_G('u_towerbridge','uk','50230','David Monaghan','',L('Tower Bridge and the Shard','塔橋與碎片大廈'),L('From Wapping, London','由倫敦沃平拍'),
+ _R('A','70–100mm','f/8',L('1s on the river wall','放河牆 1 秒'),'160','−⅓','DAYLIGHT','PROVIA'),
+ [L('Walk east along the Thames Path until the Shard sits beside the bridge.','沿泰晤士河步道向東行，直到碎片大廈站在橋旁。'),L('Zoom so both landmarks fill the frame together.','拉近令兩個地標一齊填滿畫面。'),L('Shoot at blue hour on the river wall, IS MODE off.','藍調時刻放在河牆上拍，關 IS MODE。')],
+ L('Changing where you stand, then zooming, lines up landmarks that are far apart.','改變站位再拉近，把相隔很遠的地標排在一起。')),
+_G('u_deer','uk','50230','Martin Bennie','',L('Red deer on the moor','荒原上的紅鹿'),L('Scottish Highlands','蘇格蘭高地'),
+ _R('S','200–230mm',null,'1/500s',L('AUTO3 · up to 3200','AUTO3 · 上限 3200'),'0','DAYLIGHT','PROVIA'),
+ [L('Stay in the car or far away: never approach wild deer.','留在車內或保持距離：不要走近野鹿。'),L('1/500s freezes a turning head.','1/500 秒凝住轉頭的一刻。'),L('AF-C + ZONE, burst when they look up.','AF-C 配 ZONE，抬頭時連拍。')],
+ L('The long lens lets you photograph wildlife without disturbing it.','長焦令你不打擾野生動物也能拍攝。')),
+_G('u_stag','uk','50230','Scotland','',L('Stag close-up','雄鹿特寫'),L('Glencoe','格倫科'),
+ _R('A','230mm','f/6.7',null,L('AUTO2 · min 1/500s','AUTO2 · 最慢 1/500 秒'),'0','DAYLIGHT','CLASSIC Neg.'),
+ [L('Fill the frame with head and antlers.','畫面填滿鹿頭和鹿角。'),L('Focus on the eye with a single AF point.','用單點對焦在眼睛。'),L('Wide open at 230mm melts the hills behind.','230mm 最大光圈令後面山丘模糊。')],
+ L('Long focal length + distance = soft background even with a dark lens.','長焦加距離 = 即使暗鏡也有柔和背景。')),
+_G('u_umbrella','uk','50230','Kevin Lang','',L('Umbrella in soft focus','柔焦中的雨傘'),L('London','倫敦'),
+ _R('A','150–200mm',L('widest','最大'),null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','AUTO','NOSTALGIC Neg.'),
+ [L('Find a person with a bright umbrella 10m away.','找一個 10 米外撐鮮色雨傘的人。'),L('Zoom in and focus on the umbrella, not the background.','拉近對焦在雨傘上，不是背景。'),L('+⅓ keeps a grey day light and airy.','+⅓ 令陰天保持明亮輕盈。')],
+ L('A long lens separates one person from a busy, grey city.','長焦把一個人從繁忙灰暗的城市中分離出來。'))
+);
+for(const g of G)if(!g.l)g.l='1650';
+const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11});
 /* ---- second lens: XC50-230mm F4.5-6.7 OIS II ---- */
 const LENSES={'1650':{n:'XF16-50mm',z:[16,50],ap:[2.8,4.8]},'50230':{n:'XC50-230mm',z:[50,230],ap:[4.5,6.7]}};
 S.splice(S.findIndex(x=>x.id==='arch')+1,0,{id:'far',ic:'arch',n:L('Far away & details','遠景與細節'),s:L('Mountains, rooftops, lanterns, people across the street','山、屋頂、燈籠、對面街的人'),
@@ -792,7 +901,7 @@ const fmtS=t=>t<.3?'1/'+Math.round(1/t):(Math.round(t*10)/10)+'s';
 const fmtEv=v=>{const s=v>0?'+':v<0?'−':'±',a=Math.abs(v),w=Math.floor(a+1e-6),f=Math.round((a-w)*3);return s+(w||f?((w?w:'')+(f===1?'⅓':f===2?'⅔':'')):'0')};
 const ISONUM=ISOS.slice(1);
 /* exposure solver */
-const solve=()=>{const E=EVS[S.ph]??10,ma=minAp(S.zoom),auto=S.iso==='AUTO',tgt=E-(S.mode==='M'?0:S.ev);
+const solve=()=>{const E=EVS[S.ph]??((typeof EVS_EXTRA!=='undefined'&&EVS_EXTRA[S.ph])||10),ma=minAp(S.zoom),auto=S.iso==='AUTO',tgt=E-(S.mode==='M'?0:S.ev);
  const APok=APS.filter(a=>a>=ma-.05);let N=near(APok,Math.max(S.ap,ma)),t=S.sh,iso=auto?160:S.iso;const evc=(N,t,i)=>Math.log2(N*N/t)-Math.log2(i/100);
  const tFor=(N,i)=>N*N/Math.pow(2,tgt+Math.log2(i/100)),nFor=(t,i)=>Math.sqrt(t*Math.pow(2,tgt+Math.log2(i/100)));
  if(S.mode==='P'){N=Math.max(ma,cl(Math.pow(2,(tgt-6)/4)*2.8,ma,11));N=near(APS.filter(a=>a>=ma-.05),N)}
@@ -895,7 +1004,7 @@ const panel=()=>{const ex=solve(),A=S.mode==='A'||S.mode==='M',Sh=S.mode==='S'||
  <p class="lab-hint">${t(L('Color chrome deepens very saturated colours (red lanterns, blue sky) so they keep detail.','色彩效果令非常鮮艷的顏色（紅燈籠、藍天）更深更有層次。'))}</p>`};
 const TABS=[['exp',L('Exposure','曝光')],['col',L('Colour','色彩')],['tone',L('Tone','色調')],['tex',L('Texture','質感')]];
 const draw=()=>{if(!root)return;
- root.innerHTML=`<div class="lab-l"><div class="lab-pk" role="group" aria-label="Photo">${G.map(g=>`<button type="button" data-lp="${g.id}" aria-pressed="${S.ph===g.id}"><img src="${g.img}" alt="${t(g.n)}" loading="lazy"></button>`).join('')}<label class="lab-up" aria-pressed="${S.ph==='own'}"><input type="file" accept="image/*" hidden><span>＋<small>${t(L('Your photo','你的相'))}</small></span></label></div>
+ root.innerHTML=`<div class="lab-l"><div class="lab-pk" role="group" aria-label="Photo">${G.filter(g=>(g.l||'1650')===S.lens||g.id===S.ph).map(g=>`<button type="button" data-lp="${g.id}" aria-pressed="${S.ph===g.id}"><img src="${g.img}" alt="${t(g.n)}" loading="lazy"></button>`).join('')}<label class="lab-up" aria-pressed="${S.ph==='own'}"><input type="file" accept="image/*" hidden><span>＋<small>${t(L('Your photo','你的相'))}</small></span></label></div>
  <div class="lab-stage"><canvas id="lab-cv" aria-label="${t(L('Preview. Tap to set the focus point.','預覽。按一下設定對焦點。'))}"></canvas><span class="lab-af" style="left:${S.fx*100}%;top:${S.fy*100}%"></span><button type="button" class="lab-hold">${t(L('Hold: original','按住：原相'))}</button></div>
  <div class="lab-ro" id="lab-ro"></div><div class="lab-mt" id="lab-mt" aria-hidden="true"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><i></i></div>
  <div class="lab-w" id="lab-w"></div></div><div class="lab-r">
@@ -911,7 +1020,7 @@ const fromCard=g=>{const v=k=>{const r=g.r.find(([a])=>a.e===k);return r?t(r[1])
  const sh=v('Shutter');const sm=sh&&sh.match(/1\/(\d+)s|(\d+)(?:–\d+)?s/);if(sm)o.sh=near(SHS,sm[1]?1/+sm[1]:+sm[2]);
  const is=v('ISO');if(is){const n=parseInt(is);o.iso=isNaN(n)?'AUTO':near(ISONUM,n)}
  const ev=v('Exp. comp');if(ev){const mm=ev.replace('−','-').match(/^([+-]?)(\d*)([⅓⅔]?)/);if(mm){let x=(+mm[2]||0)+(mm[3]==='⅓'?1/3:mm[3]==='⅔'?2/3:0);if(mm[1]==='-')x=-x;o.ev=Math.round(x*3)/3}}
- const z=v('Zoom');if(z){const zz=parseInt(z);if(zz>=16&&zz<=50){o.zoom=zz;o.lens='1650'}}
+ const z=v('Zoom');if(z){const zz=parseInt(z);if(zz>=16&&zz<50&&g.l!=='50230'){o.zoom=zz;o.lens='1650'}else if(zz>=50&&zz<=230&&g.l==='50230'){o.zoom=Math.round(zz/5)*5;o.lens='50230'}else if(g.l){o.lens=g.l;o.zoom=g.l==='50230'?100:16}}
  const lk=v('Look');if(lk){const f=Object.keys(FILMS).find(k=>lk.toUpperCase().startsWith(k.toUpperCase().slice(0,8)));if(f)o.film=f}
  const wb=v('White bal.');if(wb){const w=Object.keys(WBS).find(k=>wb.toUpperCase().startsWith(k.slice(0,5)));if(w)o.wb=w}
  Object.assign(S,o);save()};
@@ -926,7 +1035,7 @@ const mount=el=>{root=el;draw();
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.lp){Object.assign(S,{ph:d.lp,fx:.5,fy:.55});save();draw();return}
   if(d.lm){S.mode=d.lm;if(S.mode!=='M'&&S.iso!=='AUTO'){}save();redrawPanel();go2();return}
-  if(d.llens){S.lens=d.llens;S.zoom=ZR()[0];save();redrawPanel();go2();return}
+  if(d.llens){S.lens=d.llens;S.zoom=ZR()[0];save();draw();return}
   if(d.lt){tab=d.lt;redrawPanel();return}
   if(d.lf){S.film=d.lf;save();redrawPanel();go2();return}
   if(d.lw){S.wb=d.lw;save();redrawPanel();go2();return}
@@ -964,7 +1073,7 @@ const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
-const gl=G.filter(g=>g.c===ctry);
+const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 $('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div></div><div class="cap"><b>${t(UI.title)}</b><span>${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span></div>
 <div class="sec2 rv"><h3>${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} →</button></div>
 <div class="rail rv">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}">${pic(g)}<b>${t(g.n)}</b><span>${t(g.p)}</span></button>`).join('')}</div>
@@ -996,7 +1105,7 @@ ${vid?`<p class="note">${t(CT[ctry].fpsN)}</p><div class="panel"><h3>${t(L('Vide
 const pic=(g,big)=>g.img?`<img src="${g.img}" alt="${t(g.n)}" loading="lazy" decoding="async">`:art(g.a);
 const key=(g,ks)=>{for(const k of ks){const r=g.r.find(([a])=>a.e===k);if(r)return r[1]}return '—'};
 let gf=null,gi=0;
-const glist=()=>gf==='all'?G:G.filter(g=>g.c===(gf||ctry));
+const glist=()=>G.filter(g=>(g.l||'1650')===lens&&(gf==='all'||g.c===(gf||ctry)));
 const renderPhotos=()=>{
 const gl=glist(),f=gf||ctry;
 $('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe through. Tap "How to take it" for the exact X-S20 settings and steps.','左右掃。按「點樣影」看 X-S20 設定和步驟。')),'作例')+
