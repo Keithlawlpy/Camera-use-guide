@@ -1085,7 +1085,31 @@ return {_up:()=>LAB_up(),mount,pick:id=>{const g=G.find(x=>x.id===id);if(g){from
 if(!CT[ctry])ctry='jp';
 if(mode!=='photo'&&mode!=='video')mode='photo';
 
-const KN=['一','二','三','四','五','六','七','八','九','十'];
+const KN=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三'];
+/* ---- People scenes: group photos, and selfies / getting yourself in the picture ---- */
+S.push(
+{id:'group',ic:'family',n:L('Group photos','大合照'),s:L('Friends, family, tour groups, you in it too','朋友、家人、旅行團，連你自己都入鏡'),
+r:[[L('Mode','模式'),'A',''],[L('Aperture','光圈'),'f/5.6–f/8',L('Every row sharp, not just the front','每一排都清晰，不只前排')],[L('Zoom','焦距'),'24–35mm',L('Step back instead of going to 16mm','寧願退後，不要用 16mm')],[L('ISO','ISO'),'AUTO2',L('Min 1/125s stops blinks blurring','最慢 1/125 秒，眨眼也不會糊')],[L('Exp. comp','曝光補償'),'+⅓',L('Faces a touch brighter','臉稍為亮一點')],[L('Focus','對焦'),L('FACE/EYE detection on','開啟臉部／眼部偵測'),L('AF/MF SETTING > FACE/EYE DETECTION SETTING','AF/MF SETTING > FACE/EYE DETECTION SETTING')],[L('Drive','連拍'),'CL',L('3 to 5 frames: one will have all eyes open','連拍 3 至 5 張：總有一張全部人開眼')]],
+why:L('With many faces, someone always blinks, so take a short burst and pick the best. f/5.6–f/8 gives enough depth for two or three rows. At 16mm, faces at the edge of the frame get stretched wide, so step back and zoom to about 24–35mm. Keep people close together: gaps look awkward in the photo even when they feel normal in real life.','人多總有人眨眼，所以短連拍，之後揀最好的一張。f/5.6 至 f/8 夠兩三排都清晰。16mm 時畫面邊緣的臉會被拉闊，所以退後，拉到大約 24 至 35mm。大家要企埋一點：現實中覺得正常的距離，相片看起來會好疏。'),
+ifs:[[L('You want to be in it too','你自己都想入鏡'),L('Self-timer 10 SEC (SHOOTING SETTING > SELF-TIMER), camera on a wall or bag; or shoot from your phone with FUJIFILM XApp','用 10 秒自拍 (SHOOTING SETTING > SELF-TIMER)，相機放在牆上或袋上；或用 FUJIFILM XApp 以手機遙控拍攝')],[L('A stranger takes it for you','請路人幫手拍'),L('Frame it yourself first and show them where to stand. Point to the shutter button: "half-press, then press". If it\'s dark, turn the mode dial to AUTO before handing it over','先自己構好圖，告訴對方企邊度。指住快門：「半按，再按落去」。光線暗就先把模式轉盤轉到 AUTO 再交給對方')],[L('Someone asks you to take theirs','別人請你幫手拍'),L('Take three: one wide with the place, one closer, and one when they relax after "done!"','拍三張：一張連景點的闊景、一張近一點、一張在你講「好啦！」之後大家放鬆的一刻')],[L('Bright sun, everyone squinting','猛太陽，大家瞇眼'),L('turn them so the sun is behind them, then +⅔ to +1','轉身令太陽在他們背後，再加 +⅔ 至 +1')]],
+tr:L('Next family meal, take a group photo with the self-timer and get yourself in it. Then take one more after everyone laughs.','下次家庭聚餐，用自拍計時器拍一張有你在內的大合照。大家笑完之後再多拍一張。')},
+{id:'selfie',ic:'family',n:L('Selfies & you in the shot','自拍與自己入鏡'),s:L('Flip the screen, travel selfies, you in the place','反轉螢幕、旅行自拍、自己和景點合照'),
+r:[[L('Screen','螢幕'),L('Flip to face you','轉向自己'),L('Swing it out to the side, then turn it round','向側翻出，再轉過來')],[L('Zoom','焦距'),'16mm',L('At arm\'s length this is the only way to fit you and the place','手臂距離只有 16mm 才拍得到你和景點')],[L('Mode','模式'),'A · f/4',L('Face sharp, place still readable','臉清晰，背景仍然認得出')],[L('ISO','ISO'),'AUTO2',''],[L('Focus','對焦'),L('FACE/EYE detection on','開啟臉部／眼部偵測'),L('It finds your face for you','相機會自己搵到你的臉')],[L('Drive','快門'),L('SELF-TIMER 2 SEC','自拍計時 2 秒'),L('No shake from pressing the button. SHOOTING SETTING > SELF-TIMER','按快門不會震。SHOOTING SETTING > SELF-TIMER')]],
+why:L('A camera is heavier than a phone, so at arm\'s length your hand shakes as you press. The 2-second timer lets you press, steady yourself, then smile. Hold the camera slightly above eye level and tilt it down a little: it\'s the most flattering angle. Keep your face away from the very edge of the frame, where 16mm stretches things.','相機比手機重，伸直手按快門時手會震。2 秒計時讓你按完、企穩、再笑。相機放在眼睛稍高位置、微微向下：最好看的角度。臉不要放在畫面最邊，16mm 會把邊緣拉闊。'),
+ifs:[[L('Want more of the place behind you','想拍多啲背景景點'),L('put the camera on a wall or railing, 10 SEC timer, step back two or three steps','相機放在牆或欄杆上，用 10 秒計時，退後兩三步')],[L('Want a photo from further away','想由遠處拍'),L('pair FUJIFILM XApp (NETWORK/USB SETTING > Bluetooth/SMARTPHONE SETTING) and use your phone as a remote','配對 FUJIFILM XApp (NETWORK/USB SETTING > Bluetooth/SMARTPHONE SETTING)，用手機做遙控')],[L('Sun behind you, face dark','背光，臉黑黑'),L('+⅔ to +1','+⅔ 至 +1')],[L('Selfie with your father','和爸爸自拍'),L('heads close together, camera a little higher, 16mm, timer on','頭靠近一點，相機高少少，16mm，開計時')]],
+tr:L('At one place on your trip, take a phone selfie and a camera selfie (16mm, 2 SEC timer). Which one feels more like a memory?','旅程中選一個地方，用手機自拍一張、相機自拍一張（16mm、2 秒計時）。哪一張更有回憶感？')}
+);
+Object.assign(VR,{
+group:{x:[[L('Zoom','焦距'),'24–35mm',''],[L('Focus','對焦'),L('Face/eye detection on','開臉部／眼部偵測'),''],[L('Stabiliser','防震'),'IBIS/OIS','']],t:L('Film a few seconds of the group before and after the "real" photo. The laughing and chatting is often the best part.','拍「正式」合照前後，都錄幾秒。大家笑住傾偈往往是最好的部分。')},
+selfie:{dial:'Vlog',x:[[L('Zoom','焦距'),'16mm',''],[L('Screen','螢幕'),L('Flipped to face you','轉向自己'),''],[L('Wind','風聲'),L('WIND FILTER ON','WIND FILTER 開'),L('AUDIO SETTING','AUDIO SETTING')]],t:L('The Vlog dial position is made for this. BACKGROUND DEFOCUS MODE ON softens the background behind your face; leave it OFF when the place matters.','Vlog 檔位就是為自拍片而設。BACKGROUND DEFOCUS MODE 開啟會令你背後的背景變柔；想清楚拍到景點就關掉。')}
+});
+Object.assign(TELE,{
+group:{r:{Zoom:['50–70mm',L('Stand far back: 10 to 15 steps','企遠啲：10 至 15 步')]},t:L('Usually too long for groups. Use it when you are across a square and want the group small in front of a big building. Otherwise switch to the 16-50.','拍大合照通常太長。適合隔住廣場、想人細細個企在大建築前。其他時候換返 16-50。')},
+selfie:{r:{},t:L('This lens can\'t focus closer than 1.1m and is too long at arm\'s length. Switch to the 16-50 for selfies, or put the camera on a wall and use XApp.','這支鏡最近對焦 1.1 米，手臂距離太長。自拍請換 16-50，或者把相機放在牆上用 XApp 遙控。')}
+});
+for(const c in SCN){const i=SCN[c].indexOf('family');SCN[c].splice(i+1,0,'group','selfie')}
+ART.group=ART.family;ART.selfie=ART.family;LIGHT.group=LIGHT.family;LIGHT.selfie=LIGHT.family;
+
 const UI={
 title:L('X-S20 field guide','X-S20 拍攝口袋手冊'),
 lang:L('中文','EN'),back:L('‹ Scenes','‹ 場景'),
