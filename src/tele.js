@@ -1,0 +1,30 @@
+/* ---- second lens: XC50-230mm F4.5-6.7 OIS II ---- */
+const LENSES={'1650':{n:'XF16-50mm',z:[16,50],ap:[2.8,4.8]},'50230':{n:'XC50-230mm',z:[50,230],ap:[4.5,6.7]}};
+S.splice(S.findIndex(x=>x.id==='arch')+1,0,{id:'far',ic:'arch',n:L('Far away & details','遠景與細節'),s:L('Mountains, rooftops, lanterns, people across the street','山、屋頂、燈籠、對面街的人'),
+r:[[L('Mode','模式'),'A',L('You pick the f-number, camera picks shutter','你揀光圈，相機揀快門')],
+[L('Zoom','焦距'),L('as long as it goes','盡量拉長'),L('50-230: 150–230mm · 16-50: 50mm','50-230：150–230mm · 16-50：50mm')],
+[L('Aperture','光圈'),'f/8',L('Sharpest setting for distant detail','拍遠處細節最銳利')],
+[L('ISO','ISO'),L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),L('Long zoom magnifies hand shake','長焦會放大手震')],
+[L('Focus','對焦'),L('SINGLE AF · single point','SINGLE AF · 單點'),L('Put the point on the exact detail','對焦點放在你要的細節上')],
+[L('Stabiliser','防震'),L('IS MODE on','IS MODE 開'),L('Body IBIS + lens OIS work together','機身 IBIS 與鏡頭 OIS 一齊運作')]],
+why:L('A long lens squeezes distance: hills, buildings and crowds stack into flat layers, and the background looks bigger and closer. That "compression" is the look. It also magnifies every tiny shake, so you need a fast shutter even with stabilisation.','長焦會「壓縮」距離：山、樓、人群疊成一層層，背景顯得又大又近，這就是長焦的味道。但它也會放大每一下手震，所以即使有防震都要用快門。'),
+ifs:[[L('Photo looks soft','相片唔夠銳'),L('use a faster shutter (1/500s) or rest on a wall; check focus landed on the detail','用更快快門（1/500 秒）或靠牆；檢查對焦是否落在細節上')],[L('Distant things look hazy','遠處朦朧'),L('that\'s air between you and them: shoot in the morning, or lean into it as atmosphere','那是空氣：早上拍，或當作氣氛')],[L('It won\'t focus','對唔到焦'),L('the 50-230 needs at least 1.1m: step back','50-230 最近要 1.1 米：退後一點')]]});
+for(const c in SCN){const a=SCN[c],i=a.indexOf('arch');if(!a.includes('far'))a.splice(i+1,0,'far')}
+if(typeof VR!=='undefined'&&!VR.far)VR.far={x:[[L('Aperture','光圈'),'f/8',''],[L('Stabiliser','防震'),'IBIS/OIS',L('Use a wall or tripod if you can','可以就靠牆或用腳架')]],t:L('Long-lens video shakes a lot handheld. Brace your elbows, or rest the camera, and keep clips short.','長焦錄影手持好易震。夾緊手肘或把相機放穩，片段拍短一點。')};
+if(typeof PHX!=='undefined')PHX.far='inari';
+/* what changes per scene with the 50-230 */
+const TELE={
+snow:{r:{Zoom:['100–230mm',L('Pick out one tree, fence or house','只拍一棵樹、一條圍欄或一間屋')],Aperture:['f/8',L('f/6.7 is the widest at 230mm','230mm 時最大只有 f/6.7')],ISO:[L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),L('Fast shutter beats shake','快門快過手震')]},t:L('Zoom in on one small subject in the white: the long lens flattens the hills into soft layers and makes very clean, minimal winter frames.','在一片白中只拍一個小主體：長焦把山丘壓成柔和的層次，畫面極簡乾淨。')},
+night:{r:{Aperture:['f/4.5–6.7',L('Wide open: this lens is dark','用最大光圈：這支鏡較暗')],ISO:[L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),L('Noise is better than blur','有雜訊好過模糊')]},t:L('A dark lens at night. Use it for lit signs, lanterns and faces across the street at 50–100mm. For wide night streets, swap to the 16-50.','晚上這支鏡偏暗。用 50–100mm 拍招牌、燈籠和對面街的人臉。拍闊的夜景就換回 16-50。')},
+indoor:{r:{},t:L('Usually the wrong lens indoors: too long, too dark, and it can\'t focus closer than 1.1m. Swap to the 16-50.','室內通常不適合：太長、太暗，最近對焦 1.1 米。換回 16-50。')},
+family:{r:{Zoom:['100–200mm',L('Stand 5–10m back','退後 5 至 10 米')],Aperture:[L('widest','最大'),L('Blurs the background','背景模糊')],ISO:[L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'']},t:L('Stand back and zoom in. People forget you are there, so expressions stay natural, and the background melts into soft colour. Great for your father on a walk.','退後再拉近。大家會忘記你在拍，表情自然，背景變成柔和的色塊。很適合拍爸爸散步。')},
+arch:{r:{Zoom:['70–230mm',L('Details, not the whole building','拍細節，不拍整座建築')],Aperture:['f/8','']},t:L('Pick out details: a roof corner, a row of windows, one lantern, a torii in the trees. Compression stacks buildings into graphic layers.','挑細節：屋角、一排窗、一個燈籠、樹中的鳥居。長焦把建築疊成有圖案感的層次。')},
+move:{r:{Zoom:['100–230mm',''],ISO:[L('AUTO3','AUTO3'),''],Shutter:['1/500s+',L('Freeze trams, trains, birds','凝住電車、火車、雀鳥')],Focus:[L('CONTINUOUS · ZONE','連續 · 區域'),L('Tracks the subject','持續追焦')]},t:L('Great for trams, trains and birds. AF-C with ZONE, CH burst, 1/500s or faster. Start tracking before the subject arrives.','拍電車、火車、雀鳥一流。AF-C 配 ZONE、CH 連拍、1/500 秒或更快。主體未到就開始跟。')},
+walk:{r:{Zoom:['70–150mm',''],ISO:[L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'']},t:L('Candid street portraits from across the road, and frames inside frames: a face in a window, a cyclist under a sign.','在對面街拍自然的街頭人像；或框中框：窗中的臉、招牌下的單車。')},
+sun:{r:{Zoom:['150–230mm',L('The sun looks big','太陽顯得巨大')],'Exp. comp':['−1',L('Keeps the colour rich','保持顏色濃郁')]},t:L('At 230mm the setting sun looks huge behind buildings, boats or Mt Fuji. Only when it is low and soft: never look at a bright sun through the viewfinder at long zoom.','230mm 時落日在建築、船或富士山後顯得巨大。只在太陽低而柔和時拍：長焦時不要從觀景器直望猛烈太陽。')},
+harbour:{r:{Zoom:['100–230mm',L('Skyline details, a Star Ferry','天際線細節、天星小輪')],Aperture:['f/6.7–8',''],Shutter:[L('1–2s on the railing','放欄杆 1–2 秒'),L('IS MODE off when resting','放穩時關 IS MODE')]},t:L('Zoom into lit towers or a passing ferry. Rest on the railing and use the 2-sec timer; handheld at night you will need ISO 6400.','拉近拍亮燈的大廈或駛過的渡輪。放在欄杆上用 2 秒自拍；晚上手持要用 ISO 6400。')},
+rain:{r:{},t:L('This lens is NOT weather sealed. Keep it under the rain cover or an umbrella. Zoomed in, rain in front of a lit background turns into streaks.','這支鏡沒有防滴防塵，要用防雨罩或雨傘遮住。拉近時，亮背景前的雨會變成雨絲。')},
+overcast:{r:{Zoom:['100–200mm',''],Aperture:[L('widest','最大'),'']},t:L('Soft grey light is perfect for telephoto portraits: no harsh shadows, gentle skin.','柔和灰光最適合長焦人像：沒有硬影，膚色柔和。')},
+far:{r:{Zoom:['150–230mm','']},t:L('This is what the 50-230 is for.','這正是 50-230 的用途。')}};
+const teleRows=(sc,rows)=>{const o=TELE[sc.id];if(!o)return rows;const done={},rr=rows.map(r=>{const k=r[0].e,v=o.r[k];if(!v)return r;done[k]=1;return [r[0],v[0],v[1]||r[2]]});
+ for(const k in o.r)if(!done[k])rr.splice(1,0,[L(k,{Zoom:'焦距',Aperture:'光圈',ISO:'ISO',Shutter:'快門',Focus:'對焦','Exp. comp':'曝光補償'}[k]||k),o.r[k][0],o.r[k][1]]);return rr};

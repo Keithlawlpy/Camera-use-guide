@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-title" content="X-S20 Guide">
 <meta name="theme-color" content="#f6f1e6">
 <title>X-S20 Field Guide</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20 with the XF16-50mm lens, styled like a Japanese printed guidebook with washi paper, vermilion seals and vertical kanji labels. Switch between Hong Kong, Japan and the UK and between photo and video; swipe a gallery of example shots and open the exact settings to recreate each one; illustrated scene tiles open one scene per screen with large starting settings, why they work and how to adjust. Also covers exposure basics, composition, a warm faded film-like look, weather care and a packing checklist, in English or Traditional Chinese.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
@@ -458,6 +461,7 @@ const TRIART=[
 (()=>{seed=5;let g='';for(let i=0;i<70;i++)g+=`<rect x="${(68+rnd()*42).toFixed(1)}" y="${(8+rnd()*38).toFixed(1)}" width="1.6" height="1.6" fill="${rnd()>.5?'#fff':'#000'}" opacity=".7"/>`;return `<rect x="10" y="8" width="42" height="38" rx="4" fill="#7fa3c4"/><rect x="68" y="8" width="42" height="38" rx="4" fill="#7fa3c4"/>${g}<text x="31" y="58" font-size="9" text-anchor="middle" fill="currentColor">160</text><text x="89" y="58" font-size="9" text-anchor="middle" fill="currentColor">12800</text>`})()
 ];
 const SEALART=`<svg viewBox="0 0 320 130" style="display:block;width:100%;height:auto;max-height:220px" aria-hidden="true"><rect x="20" y="22" width="150" height="92" rx="12" fill="#2a2f36" stroke="#b93c08" stroke-width="4" stroke-dasharray="8 5"/><rect x="34" y="8" width="40" height="18" rx="4" fill="#2a2f36"/><rect x="120" y="12" width="26" height="12" rx="3" fill="#2a2f36"/><rect x="170" y="38" width="120" height="60" rx="8" fill="#1d2228" stroke="#1f4f7a" stroke-width="5"/><rect x="290" y="34" width="14" height="68" rx="4" fill="#1d2228" stroke="#1f4f7a" stroke-width="4"/>${[190,206,222,238,254].map(x=>`<rect x="${x}" y="40" width="6" height="56" fill="#3a414a"/>`).join('')}<text x="95" y="72" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">X-S20</text><text x="95" y="94" font-size="13" fill="#ffb48a" text-anchor="middle">0°C … 40°C</text><text x="232" y="122" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">WR · −10°C</text></svg>`;
+
 const S=[
 {id:'snow',ic:'snow',n:L('Snow in daylight','日間雪景'),s:L('Hokkaido fields, snowy streets, bright white scenes','北海道雪原、雪街、大片白色場景'),
 r:[[L('Mode','模式'),'A',L('Aperture priority: you pick f-number, camera picks shutter','光圈先決：你揀光圈，相機揀快門')],
@@ -518,6 +522,8 @@ why:L('Low sun is soft, warm and casts long shadows: the most "nostalgic" light 
 ifs:[[L('Faces into the sun go dark','逆光人臉變黑'),L('+⅔ to +1 and accept a bright sky','+⅔ 至 +1，接受天空較亮')],[L('Sun flare spoils contrast','炫光令畫面發灰'),L('use the lens hood, or block the sun with your hand','裝上遮光罩，或用手擋住太陽')]],
 tr:L('Pick one spot and shoot it every 10 minutes from 3:30 to 4:30 pm. Watch the colour change.','選一個地點，由下午 3:30 至 4:30 每 10 分鐘拍一張，觀察顏色變化。')}
 ];
+
+
 const FIX=[
 [L('Photo too dark or too bright','相片太暗或太光'),L('In P, S or A: turn the <b>rear command dial</b> (exposure compensation). + is brighter. Check the histogram with DISP/BACK.','P、S、A 模式：轉<b>後指令撥盤</b>（曝光補償），+ 較亮。按 DISP/BACK 看直方圖。')],
 [L('Everything is blurry','整張相都模糊'),L('Shutter too slow for your hands. Look at the shutter number; if it\'s slower than 1/30s, raise MIN. SHUTTER SPEED in your ISO AUTO, or brace against something.','快門太慢，手震了。看快門數字，慢過 1/30 秒就提高 ISO AUTO 的最慢快門，或靠住東西拍。')],
@@ -546,6 +552,7 @@ const QZ=[
 {q:L('Your snow photo looks grey. Which way do you turn exposure compensation?','雪景相片灰灰的，曝光補償應該向哪邊調？'),o:[L('Minus','減'),L('Plus','加'),L('Leave it, change white balance','不用改，改白平衡')],a:1,w:L('The meter darkens bright scenes toward grey. Plus tells it the scene really is bright.','測光會把明亮場景拉向灰色。加曝光是告訴它這場景本來就亮。')},
 {q:L('Kids are running at a festival. Which mode puts the most important setting in your hands?','小朋友在祭典跑來跑去，哪個模式讓你控制最重要的設定？'),o:[L('A, f/2.8','A 模式 f/2.8'),L('S, 1/500s','S 模式 1/500 秒'),L('M, ISO 160','M 模式 ISO 160')],a:1,w:L('Freezing movement depends on shutter speed. S lets you fix it while the camera manages the rest.','凝住動作靠快門速度。S 模式讓你固定它，其他交給相機。')}
 ];
+
 const COMP=[
 [L('Thirds','三分法'),L('Turn on FRAMING GUIDELINE (SCREEN SETTING). Put the horizon on a line, a person on a crossing point. Low horizon = big sky; high horizon = more snow.','開啟 FRAMING GUIDELINE（SCREEN SETTING）。地平線放在線上，人物放在交點。地平線低 = 天空大；地平線高 = 雪地多。')],
 [L('Empty space','留白'),L('Snow gives you clean space. One small figure or tree in a big white field feels quiet and lonely in a good way.','雪地是天然留白。大片白色中一個小人或一棵樹，安靜而帶點孤寂，很有味道。')],
@@ -560,6 +567,7 @@ const ANG=[
 [L('High (looking down)','高角度（俯拍）'),L('Food, footprints in snow, a table of hands. Hold the camera flat above.','食物、雪上腳印、桌上的手。相機平放在上方拍。')],
 [L('Through or past','穿過或擦過'),L('Shoot past a shoulder, a window edge, a branch. A blurry foreground adds depth and that "remembered" feeling.','擦過肩膀、窗框、樹枝拍攝。模糊前景增加層次和「回憶」的感覺。')]
 ];
+
 const LEV=[
 [L('White balance shift','白平衡微調'),L('Choose a WB, press MENU/OK, then move toward R (red) and away from B (blue). Warmer = nostalgic. Start R+2, B−2.','選好白平衡後按 MENU/OK，向 R（紅）移、遠離 B（藍）。越暖越懷舊。由 R+2、B−2 開始。'),'IMAGE QUALITY SETTING > WHITE BALANCE'],
 [L('Highlights & shadows','亮部與暗部'),L('Lower both (−1 to −2) and the picture gets softer, like an old print where nothing is harsh.','兩者調低（−1 至 −2），畫面變柔，像舊相片沒有刺眼的對比。'),'TONE CURVE (−2 to +4)'],
@@ -577,6 +585,7 @@ const SIMS=[
 ['PROVIA/STANDARD',L('Neutral. Use it to learn: every change you make with the levers above is then yours.','中性。用它來學習：用上面的參數做的每個改變都是你自己的。')]
 ];
 const REC=[['FILM SIMULATION','NOSTALGIC Neg.'],['WHITE BALANCE',L('AUTO, R+2 B−2','AUTO，R+2 B−2')],['DYNAMIC RANGE','DR400 (ISO 640+)'],['TONE CURVE','H −1 · S −1'],['COLOR','−1'],['GRAIN EFFECT','WEAK · SMALL'],['COLOR CHROME EFFECT','WEAK'],['CLARITY','−1'],['SHARPNESS','−1'],['IMAGE QUALITY','FINE+RAW']];
+
 const CARE=[
 [L('Spare battery in an inside pocket','後備電池放內袋'),L('Body heat keeps it alive; swap batteries rather than give up','用體溫保暖；沒電就換，不要放棄')],
 [L('Lens hood on','裝上遮光罩'),L('Keeps falling snow off the filter','擋住飄雪落在濾鏡上')],
@@ -602,6 +611,7 @@ const GEAR=[
 [L('Dry box (防潮箱) at home','家用防潮箱'),L('Discussed','曾討論'),0],
 ['XC50-230mm F4.5-6.7 OIS II',L('Pack the rear cap; change lenses out of the wind and snow','帶後蓋；避開風雪換鏡'),1]
 ];
+
 /* ---- extra illustrations ---- */
 Object.assign(ART,{
 harbour:()=>{seed=9;let b='';[[0,30,70],[28,22,96],[48,34,60],[80,20,120],[98,30,84],[126,24,104],[148,36,66],[182,18,130],[198,30,90],[226,26,72],[250,34,100],[282,38,64]].forEach(([x,w,h])=>{b+=`<rect x="${x}" y="${118-h}" width="${w}" height="${h}" fill="#33467a"/>`;for(let yy=118-h+6;yy<114;yy+=8)for(let xx=x+3;xx<x+w-3;xx+=6)if(rnd()>.55)b+=`<rect x="${xx}" y="${yy}" width="3" height="3" fill="${rnd()>.5?'#9fd8ff':'#ffd98a'}"/>`});return `<rect width="320" height="180" fill="#0e1430"/><rect width="320" height="40" fill="#151c44"/><path d="M0 80Q90 40 170 66T320 54V118H0z" fill="#1d2748"/>${b}<rect y="118" width="320" height="62" fill="#0c1228"/>${Array.from({length:22},(_,i)=>`<rect x="${(i*15+3)%320}" y="${124+(i*7)%50}" width="${8+(i*5)%14}" height="2" fill="${i%2?'#9fd8ff':'#ffd98a'}" opacity=".45"/>`).join('')}<path d="M40 150h46l-6 8H46z" fill="#2c3a2a"/><rect x="52" y="136" width="20" height="14" fill="#e9e3d8"/><path d="M58 118l2 18M66 118l-2 18" stroke="#c13b22" stroke-width="2"/><path d="M60 116l16 14H44z" fill="#c13b22" opacity=".85"/>`},
@@ -674,6 +684,7 @@ hk:[[L('Air-con to outside: lens fogs up','冷氣地方出街：鏡頭起霧'),L
 uk:[[L('Lens hood on in drizzle','毛毛雨時裝上遮光罩'),L('Keeps drops off the filter','擋住水點')],[L('Microfibre cloth in a dry pocket','超細纖維布放在乾的口袋'),L('Wipe the filter between shots','每拍幾張抹濾鏡')],[L('Rain cover or shelter in real rain','大雨用防雨罩或避雨'),L('The body is not sealed','機身沒有防滴防塵')],[L('Change battery and card under cover','在遮擋處換電池和記憶卡'),'']
 ,[L('After a wet day: let it air-dry, bag open','濕了一天：打開袋讓它自然風乾'),L('Don\'t seal moisture inside a bag overnight','不要把濕氣封在袋內過夜')],[L('Spare battery charged','後備電池充滿電'),L('Cold days drain it faster','冷天耗電較快')]]
 };
+
 /* ---- "Recreate this shot" gallery ----
    img: photos/<file> once downloaded; until then the drawn art key in a: is shown.
    o: original camera settings from the photo's EXIF (filled once photos are added). */
@@ -731,6 +742,7 @@ w:L('Side light shows texture in the stone walls. Nostalgic Neg makes the honey-
 const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan'},uk:{rain:'bus',arch:'terraces',night:'thames',walk:'village',overcast:'village'}};
 const COV={jp:'biei',hk:'harbourphoto',uk:'thames'};
 const PHX={snow:'biei',night:'alley',arch:'inari',walk:'otaru',harbour:'harbourphoto',move:'tram',indoor:'chachaan',rain:'bus',overcast:'village',sun:'thames',family:'village'};
+
 /* ---- 24 more shots: 4 per country per lens (l:'1650' or '50230') ---- */
 const _R=(m,z,ap,sh,iso,ev,wb,lk)=>{const r=[[L('Mode','模式'),m],[L('Zoom','焦距'),z]];if(ap)r.push([L('Aperture','光圈'),ap]);if(sh)r.push([L('Shutter','快門'),sh]);r.push([L('ISO','ISO'),iso],[L('Exp. comp','曝光補償'),ev],[L('White bal.','白平衡'),wb]);if(lk)r.push([L('Look','風格'),lk]);return r};
 const _G=(id,c,l,u,o,n,p,r,h,w)=>({id,c,l,a:'walk',img:`photos/${id}.jpg`,u,o,n,p,r,h,w});
@@ -840,6 +852,7 @@ _G('u_umbrella','uk','50230','Kevin Lang','',L('Umbrella in soft focus','柔焦�
 );
 for(const g of G)if(!g.l)g.l='1650';
 const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11});
+
 /* ---- second lens: XC50-230mm F4.5-6.7 OIS II ---- */
 const LENSES={'1650':{n:'XF16-50mm',z:[16,50],ap:[2.8,4.8]},'50230':{n:'XC50-230mm',z:[50,230],ap:[4.5,6.7]}};
 S.splice(S.findIndex(x=>x.id==='arch')+1,0,{id:'far',ic:'arch',n:L('Far away & details','遠景與細節'),s:L('Mountains, rooftops, lanterns, people across the street','山、屋頂、燈籠、對面街的人'),
@@ -870,6 +883,7 @@ overcast:{r:{Zoom:['100–200mm',''],Aperture:[L('widest','最大'),'']},t:L('So
 far:{r:{Zoom:['150–230mm','']},t:L('This is what the 50-230 is for.','這正是 50-230 的用途。')}};
 const teleRows=(sc,rows)=>{const o=TELE[sc.id];if(!o)return rows;const done={},rr=rows.map(r=>{const k=r[0].e,v=o.r[k];if(!v)return r;done[k]=1;return [r[0],v[0],v[1]||r[2]]});
  for(const k in o.r)if(!done[k])rr.splice(1,0,[L(k,{Zoom:'焦距',Aperture:'光圈',ISO:'ISO',Shutter:'快門',Focus:'對焦','Exp. comp':'曝光補償'}[k]||k),o.r[k][0],o.r[k][1]]);return rr};
+
 /* ---- Photo preview lab: try X-S20 settings on a photo ----
    Base photo = correctly exposed at the scene's EV. Everything is an approximation drawn on a canvas. */
 let LAB_up=()=>{};
@@ -1051,6 +1065,7 @@ const mount=el=>{root=el;draw();
  el.addEventListener('pointerup',e=>{const cv=e.target.closest('#lab-cv');if(!cv)return;const r=cv.getBoundingClientRect();S.fx=cl((e.clientX-r.left)/r.width,0,1);S.fy=cl((e.clientY-r.top)/r.height,0,1);const af=el.querySelector('.lab-af');af.style.left=S.fx*100+'%';af.style.top=S.fy*100+'%';af.classList.remove('pop');void af.offsetWidth;af.classList.add('pop');save();go2()})};
 return {_up:()=>LAB_up(),mount,pick:id=>{const g=G.find(x=>x.id===id);if(g){fromCard(g);if(root&&root.isConnected)draw()}},state:()=>S,solve};
 })();
+
 if(!CT[ctry])ctry='jp';
 if(mode!=='photo'&&mode!=='video')mode='photo';
 
@@ -1304,6 +1319,10 @@ sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[
 addEventListener('hashchange',route);
 renderAll();
 }
+</script>
+<script>
+/* Offline: on the public site, keep a copy of the guide and its photos on the phone. */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 </body>
 </html>
