@@ -258,7 +258,7 @@ nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .how:active,.bb:active,.seg button:active,.chips button:active{transform:scale(.97)}
 .gc .pl{position:static;background:none;padding:0;color:var(--acc)}
 
-img.art.photo{object-fit:cover;height:auto}
+img.art.photo{object-fit:cover;object-position:50% 30%;height:auto}
 .cover img.art{object-position:50% 60%}
 .orig.cred{border:0;padding:0 12px;margin:-6px 0 10px;font-size:13px}
 .print:has(> img.photo)::after{display:none}
@@ -869,6 +869,85 @@ _G('u_umbrella','uk','50230','Kevin Lang','',L('Umbrella in soft focus','柔焦�
 for(const g of G)if(!g.l)g.l='1650';
 const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11});
 
+/* ---- People shots: one-person portraits, groups, selfies, everyday moments (Unsplash, Dec 2026) ---- */
+G.push(
+/* JAPAN · 16-50 */
+_G('p_snow','jp','1650','Samuel Berner','',L('Friend on a snowy path','雪道上的朋友'),L('Snowy temple path, Japan','日本 雪中參道'),
+ _R('A','35–50mm',L('widest','最大光圈'),null,'AUTO1','+1','DAYLIGHT','NOSTALGIC Neg.'),
+ [L('Stand them in the middle of the path so it leads to them.','讓對方企在路中間，小路自然把視線帶向人。'),L('Zoom to 50mm and step back until they fill half the height.','拉到 50mm，退後到人佔畫面一半高度。'),L('+1 so the snow stays white and the face is bright.','+1，雪保持白、臉也夠光。')],
+ L('A centred person with a leading path is simple and strong. Snow bounces light up into the face like a big reflector.','人在正中、小路引線，簡單有力。雪地把光反射上臉，像一塊大反光板。')),
+_G('p_flakes','jp','1650','Alan Jiang','',L('Catching snowflakes','接雪花'),L('Minamiuonuma, Niigata','新潟 南魚沼'),
+ _R('A','50mm','f/4.8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Find a dark background (trees, a wall) so flakes show up.','揀深色背景（樹、牆），雪花才看得見。'),L('Shoot towards the light so flakes glow.','向住光的方向拍，雪花會發亮。'),L('Ask them to look up and breathe out. Burst CL.','叫對方抬頭呼氣，用 CL 連拍。')],
+ L('Backlit snowflakes against a dark background turn into soft bright dots. 1/250s freezes them as dots instead of streaks.','逆光的雪花襯深色背景，會變成柔和光點。1/250 秒把它們凝成點，不會變成線。')),
+_G('p_torii','jp','1650','Redd Francisco','Sony A7 · 1/125s · ISO 640',L('Walking through the torii','走過鳥居'),L('Fushimi Inari, Kyoto','京都 伏見稻荷'),
+ _R('A','35–50mm',L('widest','最大光圈'),null,L('AUTO3 · min 1/125s','AUTO3 · 最慢 1/125 秒'),'−⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Go early (before 8am) for an empty tunnel.','早上 8 點前去，隧道才少人。'),L('Stand in the middle of the path; ask them to walk towards you slowly.','企在路中間，叫對方慢慢行向你。'),L('Continuous AF (AF-C) and burst; pick the step where one foot is forward.','用連續對焦 (AF-C) 加連拍，揀一隻腳踏前的一張。')],
+ L('The gates repeat into the distance and frame the person on every side. −⅓ keeps the vermilion rich instead of washed out.','鳥居一路重複到遠處，四面框住人物。−⅓ 令朱紅色更濃，不會變淡。')),
+_G('p_kimono','jp','1650','Justin Lim','iPhone X',L('Family day out','一家人出遊'),L('Edo Wonderland, Nikko','日光 江戶村'),
+ _R('A','24–35mm','f/5.6',null,'AUTO1','+⅓','DAYLIGHT','NOSTALGIC Neg.'),
+ [L('Line everyone up close together, shoulders touching.','大家企埋，膊頭貼膊頭。'),L('Shoot from chest height, not above.','由胸口高度拍，不要由上向下。'),L('Burst CL and keep talking: the second or third frame is the real smile.','CL 連拍，繼續講嘢：第二、三張才是真笑容。')],
+ L('Tight groups look warm; gaps look cold. f/5.6 keeps every face sharp. A clear blue sky behind keeps the colours clean.','企埋的合照有溫度，有空隙就顯得疏遠。f/5.6 令每張臉都清晰。背後藍天令顏色乾淨。')),
+_G('p_hike','jp','1650','Panitan Punpuang','Canon 6D · 24mm · f/4 · 1/400s · ISO 200',L('Couple selfie on a hike','行山自拍'),L('Mountain trail','山徑'),
+ _R('A','16mm','f/4',null,'AUTO1','+⅓','AUTO','ASTIA/SOFT'),
+ [L('Flip the screen to face you; zoom to 16mm.','螢幕轉向自己，拉到 16mm。'),L('Heads close, camera a little above eye level.','頭靠埋，相機稍高過眼。'),L('2 SEC self-timer, then smile as it fires.','2 秒自拍計時，相機拍時才笑。')],
+ L('16mm at arm\'s length fits two faces and a bit of the view. Mist behind gives a soft, clean background.','16mm 伸直手距離，剛好兩張臉加少少風景。後面的霧令背景柔和乾淨。')),
+_G('p_train','jp','1650','Andrew Spencer','Sony A7 II · 28mm · f/5 · 1/500s · ISO 400',L('Train window, mountain view','車窗外的山'),L('Scenic rail (shot in Switzerland; try a JR local line)','觀光鐵路（攝於瑞士；可在 JR 普通車試）'),
+ _R('A','23–28mm','f/5.6',null,L('AUTO2 · min 1/500s','AUTO2 · 最慢 1/500 秒'),'−⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Sit opposite your friend, window between you.','坐在朋友對面，窗在中間。'),L('Expose for the view (−⅓): the person goes a bit dark, which is the mood.','以窗外風景測光 (−⅓)：人物稍暗，正是那種氣氛。'),L('Fast shutter so the view outside is sharp.','快門要快，窗外風景才清。')],
+ L('A person looking out a window tells a story: going somewhere. Letting them fall a little into shadow feels quiet and nostalgic.','人望出窗外，本身就是故事：在路上。讓人稍為暗一點，感覺安靜、懷舊。')),
+/* JAPAN · 50-230 */
+_G('p_fuji','jp','50230','Gavin Li','Nikon Zf · 120mm · f/4 · 1/8000s · ISO 320',L('Friend under Mount Fuji','富士山下的朋友'),L('Fujikawaguchiko area','富士河口湖一帶'),
+ _R('A','100–150mm','f/8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'0','DAYLIGHT','CLASSIC Neg.'),
+ [L('Walk 20–30 steps back from your friend.','由朋友身邊退後 20 至 30 步。'),L('Zoom to about 120mm: Fuji suddenly looks huge behind them.','拉到大約 120mm：富士山突然在背後變得好大。'),L('Focus on the person; f/8 keeps the mountain sharp too.','對焦在人身上；f/8 令山都清楚。')],
+ L('A long lens from far away "stacks" the background, so the mountain looks close and big behind the person. This is the classic Instagram Fuji trick.','長焦由遠處拍會「壓縮」背景，令山看起來又近又大。這是 Instagram 富士山的經典拍法。')),
+/* HONG KONG · 16-50 */
+_G('p_neon','hk','1650','Chi Lok Tsang','',L('Neon street portrait','霓虹街頭人像'),L('Yau Ma Tei','油麻地'),
+ _R('A','35–50mm',L('widest','最大光圈'),null,L('AUTO3 · min 1/125s','AUTO3 · 最慢 1/125 秒'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Go at blue hour, when signs glow and the sky still has colour.','藍調時刻去，招牌亮起而天空仍有顏色。'),L('Put the person to one side, signs on the other.','人放一邊，招牌放另一邊。'),L('Ask them to lean on a railing and look past you.','叫對方挨住欄杆，望過你身後。')],
+ L('Blue sky plus warm neon gives the cool–warm contrast HK photos are loved for. −⅓ keeps the signs from burning out.','藍天配暖色霓虹，就是香港相片最受歡迎的冷暖對比。−⅓ 防止招牌過曝。')),
+_G('p_cafe','hk','1650','Madeline Liu','Sony A6400 · 1/100s · ISO 100',L('Café window, warm light','咖啡店窗邊暖光'),L('Café or cha chaan teng window seat','咖啡店或茶餐廳窗邊位'),
+ _R('A','23–35mm',L('widest','最大光圈'),null,L('AUTO2 · min 1/125s','AUTO2 · 最慢 1/125 秒'),'−⅔','DAYLIGHT','NOSTALGIC Neg.'),
+ [L('Seat them side-on to the window.','讓對方側身坐窗邊。'),L('Shoot from inside, a few steps back, so the room frames them.','由店內退後幾步拍，讓室內環境框住人。'),L('−⅔: keep the shadows dark and let the window glow.','−⅔：暗位保持暗，讓窗口發光。')],
+ L('One window is a soft light source. Dark room plus bright window makes the warm, film-like mood you like.','一扇窗就是柔光源。暗房間加光窗，造出你喜歡的溫暖菲林感。')),
+_G('p_golden','hk','1650','Baruk Granda','',L('Looking over the city at golden hour','黃金時刻望城市'),L('Any rooftop or lookout','任何天台或觀景台'),
+ _R('A','35–50mm','f/4.8',null,'AUTO1','−⅓','SHADE','NOSTALGIC Neg.'),
+ [L('Stand behind your friend, sun to the side.','企在朋友身後，太陽在側面。'),L('Shoot over their shoulder: hair, shoulder, then city.','越過膊頭拍：頭髮、膊頭，然後城市。'),L('SHADE white balance warms everything up.','用 SHADE 白平衡，令整張相更暖。')],
+ L('A back view lets anyone imagine themselves there, which is why it works on social media. Side sun lights the hair edge.','背影令看相的人代入自己，所以在社交媒體上特別受歡迎。側光把頭髮邊緣照亮。')),
+_G('p_selfie','hk','1650','Max Bvp','Sony A7C II · 20mm · f/5.6 · 1/80s · ISO 100',L('Golden-hour selfie with a view','黃金時刻景觀自拍'),L('Balcony or lookout','露台或觀景台'),
+ _R('A','16mm','f/5.6',null,'AUTO1','+⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Put the view on one side of the frame, faces on the other.','景色放一邊，臉放另一邊。'),L('Flip screen, 16mm, f/5.6 so the view stays readable.','反轉螢幕、16mm、f/5.6，景色仍然看得清。'),L('Turn so the low sun lights your faces from the side.','轉身令斜陽從側面照臉。')],
+ L('Splitting the frame between people and place tells "we were here". Low side sun is warm and kind to faces.','畫面一半人一半景，就是「我們來過」。低角度側光溫暖，對臉好友善。')),
+/* HONG KONG · 50-230 */
+_G('p_hkzoom','hk','50230','Jet dela Cruz','Sony A7 III · 200mm · f/4.5 · 1/250s · ISO 1000',L('Minibus street, zoomed in','小巴街景（長焦）'),L('Hong Kong street','香港街頭'),
+ _R('A','150–230mm',L('widest','最大光圈'),null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'0','AUTO','CLASSIC CHROME'),
+ [L('Stand on a footbridge or at the end of a long street.','企在天橋上或長街盡頭。'),L('Zoom to 200mm: signs and buildings stack on top of each other.','拉到 200mm：招牌和大廈層層疊起。'),L('Wait for a minibus or a single person to step into the gap.','等小巴或一個人走進空位。')],
+ L('Long lenses squash distance, so a whole street of signs piles up into one dense wall, very Hong Kong.','長焦會壓縮距離，整條街的招牌疊成一面牆，好香港。')),
+/* UK · 16-50 */
+_G('p_london','uk','1650','Gustavo Zambelli','Canon 6D II · 50mm · f/1.8 · 1/1250s · ISO 400',L('Standing in the middle of the street','企在街中間'),L('London side street','倫敦橫街'),
+ _R('A','50mm','f/4.8',null,'AUTO1','0','AUTO','CLASSIC CHROME'),
+ [L('Find a quiet side street with buildings on both sides. Check for traffic!','找一條兩邊有建築的靜街，留意車輛！'),L('Stand low, centre the person, road lines leading to them.','蹲低少少，人放正中，路線引向人。'),L('Step back until the far building sits right above their head.','退後到遠處的建築剛好在頭頂。')],
+ L('Symmetry plus a centred person makes a calm, "editorial" photo. The lines in the road and buildings all point at them.','對稱加人在正中，畫面平靜，好有雜誌感。路線和建築都指向人物。')),
+_G('p_fell','uk','1650','Jonny Gios','Sony A7 III · 59mm · f/14 · 1/15s · ISO 80',L('Small figure, big landscape','細人大景'),L('Steel Fell, Lake District','湖區 Steel Fell'),
+ _R('A','35–50mm','f/8',null,'AUTO1','−⅓','DAYLIGHT','CLASSIC Neg.'),
+ [L('Let your friend walk ahead to the edge of a ridge.','讓朋友行到山脊邊。'),L('Keep them small, on a third line, with the lake behind.','人要細，放在三分線上，背後是湖。'),L('A red or orange jacket makes them pop.','紅色或橙色外套最搶眼。')],
+ L('A tiny person shows how big the place is. One bright colour in a muted landscape pulls the eye straight to them.','細小的人顯出地方之大。灰暗風景中一點鮮色，視線即刻被吸引過去。')),
+_G('p_steps','uk','1650','Vitaly Gariev','',L('Taking it for friends','幫朋友影相'),L('Old town steps','舊城石級'),
+ _R('A','24–35mm','f/5.6',null,'AUTO1','+⅓','AUTO','PROVIA'),
+ [L('Pick a spot with a nice background first, then put them in it.','先揀好背景，再請朋友入位。'),L('Get them close together and give them something to do: "hold hands", "look at each other".','叫他們企埋，給點動作：「拖手」「望住對方」。'),L('Take the posed one, then keep shooting as they laugh.','拍完擺好的那張，大家笑時繼續拍。')],
+ L('People relax once they think the photo is done. The laugh after the pose is often the one they keep.','大家以為拍完就會放鬆。擺完姿勢之後那一下笑，往往才是他們最想要的。')),
+_G('p_father','uk','1650','Ben White','Nikon D750 · 50mm · f/1.4 · 1/500s · ISO 50',L('Father and child walking','父子同行'),L('A quiet road','寧靜小路'),
+ _R('A','50mm','f/4.8',null,'AUTO1','0','DAYLIGHT','ACROS'),
+ [L('Let them walk ahead; don\'t say anything.','讓他們行在前面，不要出聲。'),L('Follow 5–10 steps behind at 50mm.','在後面 5 至 10 步，用 50mm 跟拍。'),L('Shoot when the small hand reaches for the big one.','細手牽大手那一刻按快門。')],
+ L('No faces, no posing, just a moment. Black and white (ACROS) removes the colour so only the feeling is left.','沒有臉、沒有擺姿勢，只有一刻。黑白 (ACROS) 拿走顏色，只剩下感覺。')),
+/* UK · 50-230 */
+_G('p_tube','uk','50230','Rodrigo Rodrigues','Sony A7 III · 85mm · f/1.8 · 1/640s · ISO 100',L('Portrait by the Underground sign','地鐵標誌旁人像'),L('London Underground entrance','倫敦地鐵站入口'),
+ _R('A','85–100mm',L('widest','最大光圈'),null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','AUTO','PRO Neg. Std'),
+ [L('Stand 3–4 m away and zoom to about 85mm.','企 3 至 4 米外，拉到大約 85mm。'),L('Put the roundel behind one shoulder so it\'s recognisable but soft.','把地鐵圓形標誌放在一邊膊頭後，認得出但會模糊。'),L('Focus on the nearest eye (FACE/EYE detection).','對焦最近的眼睛（臉部／眼部偵測）。')],
+ L('At 85mm+ the background blurs much more than at 50mm, even with this slower lens. That is why portraits look "professional" with a longer zoom.','85mm 以上，即使這支鏡光圈較細，背景都比 50mm 模糊得多。所以用長焦拍人像會有「專業」感。'))
+);
+Object.assign(PHX,{group:'p_kimono',selfie:'p_hike',family:'p_father',portrait:'p_snow'});
+
 /* ---- second lens: XC50-230mm F4.5-6.7 OIS II ---- */
 const LENSES={'1650':{n:'XF16-50mm',z:[16,50],ap:[2.8,4.8]},'50230':{n:'XC50-230mm',z:[50,230],ap:[4.5,6.7]}};
 S.splice(S.findIndex(x=>x.id==='arch')+1,0,{id:'far',ic:'arch',n:L('Far away & details','遠景與細節'),s:L('Mountains, rooftops, lanterns, people across the street','山、屋頂、燈籠、對面街的人'),
@@ -1085,9 +1164,14 @@ return {_up:()=>LAB_up(),mount,pick:id=>{const g=G.find(x=>x.id===id);if(g){from
 if(!CT[ctry])ctry='jp';
 if(mode!=='photo'&&mode!=='video')mode='photo';
 
-const KN=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三'];
+const KN=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
 /* ---- People scenes: group photos, and selfies / getting yourself in the picture ---- */
 S.push(
+{id:'portrait',ic:'family',n:L('Portrait of one person','單人人像'),s:L('Friend, partner, the Instagram-style travel shot','朋友、伴侶、Instagram 式旅行照'),
+r:[[L('Mode','模式'),'A',''],[L('Zoom','焦距'),'50mm',L('Step back rather than going wide','寧願退後，不要用廣角')],[L('Aperture','光圈'),L('widest','最大光圈'),L('f/4.8 at 50mm','50mm 時 f/4.8')],[L('ISO','ISO'),'AUTO2',''],[L('Exp. comp','曝光補償'),'+⅓',L('Skin a touch brighter','膚色稍亮')],[L('Focus','對焦'),L('FACE/EYE detection on','開啟臉部／眼部偵測'),L('Locks on the nearest eye','鎖定最近的眼')],[L('Drive','連拍'),'CL','']],
+why:L('A soft background is what makes a portrait look "pro". Your lens is not very bright, so get it from distance instead: the person should be 1–2 m from you and the background 10 m or more behind them. At 50mm faces look natural; at 16mm close up, noses look big.','背景模糊是人像有「專業感」的關鍵。你的鏡光圈不大，所以要靠距離：人離你 1 至 2 米，背景在人後面 10 米以上。50mm 拍臉自然；16mm 近拍，鼻會顯得大。'),
+ifs:[[L('Background still too busy','背景仍然太亂'),L('move them away from the wall, or use the 50-230 at 85–100mm from further back','叫對方離開牆，或用 50-230 在 85 至 100mm 退遠拍')],[L('They look stiff','對方好僵硬'),L('give them something to do: walk towards you, look at the view, fix their hair. Shoot in bursts','給點事做：行向你、望風景、整頭髮。連拍')],[L('Harsh sun on the face','烈日照臉'),L('turn them so the sun is behind; +⅔ to +1','轉身令太陽在後面；+⅔ 至 +1')],[L('Want the place in it too','想連景點一齊影'),L('go to 24–35mm, person on a third line, place on the other side','轉 24 至 35mm，人放三分線，景點放另一邊')]],
+tr:L('Take the same friend three ways: 16mm close, 50mm from 2 m, and 50mm with them 10 m in front of a building. Which background do you like most?','同一個朋友拍三張：16mm 近拍、50mm 距離 2 米、50mm 加人在建築前 10 米。你最喜歡哪個背景？')},
 {id:'group',ic:'family',n:L('Group photos','大合照'),s:L('Friends, family, tour groups, you in it too','朋友、家人、旅行團，連你自己都入鏡'),
 r:[[L('Mode','模式'),'A',''],[L('Aperture','光圈'),'f/5.6–f/8',L('Every row sharp, not just the front','每一排都清晰，不只前排')],[L('Zoom','焦距'),'24–35mm',L('Step back instead of going to 16mm','寧願退後，不要用 16mm')],[L('ISO','ISO'),'AUTO2',L('Min 1/125s stops blinks blurring','最慢 1/125 秒，眨眼也不會糊')],[L('Exp. comp','曝光補償'),'+⅓',L('Faces a touch brighter','臉稍為亮一點')],[L('Focus','對焦'),L('FACE/EYE detection on','開啟臉部／眼部偵測'),L('AF/MF SETTING > FACE/EYE DETECTION SETTING','AF/MF SETTING > FACE/EYE DETECTION SETTING')],[L('Drive','連拍'),'CL',L('3 to 5 frames: one will have all eyes open','連拍 3 至 5 張：總有一張全部人開眼')]],
 why:L('With many faces, someone always blinks, so take a short burst and pick the best. f/5.6–f/8 gives enough depth for two or three rows. At 16mm, faces at the edge of the frame get stretched wide, so step back and zoom to about 24–35mm. Keep people close together: gaps look awkward in the photo even when they feel normal in real life.','人多總有人眨眼，所以短連拍，之後揀最好的一張。f/5.6 至 f/8 夠兩三排都清晰。16mm 時畫面邊緣的臉會被拉闊，所以退後，拉到大約 24 至 35mm。大家要企埋一點：現實中覺得正常的距離，相片看起來會好疏。'),
@@ -1100,15 +1184,17 @@ ifs:[[L('Want more of the place behind you','想拍多啲背景景點'),L('put t
 tr:L('At one place on your trip, take a phone selfie and a camera selfie (16mm, 2 SEC timer). Which one feels more like a memory?','旅程中選一個地方，用手機自拍一張、相機自拍一張（16mm、2 秒計時）。哪一張更有回憶感？')}
 );
 Object.assign(VR,{
+portrait:{x:[[L('Zoom','焦距'),'50mm',''],[L('Focus','對焦'),L('Face/eye detection on','開臉部／眼部偵測'),''],[L('Stabiliser','防震'),'IBIS/OIS','']],t:L('Ask them to walk slowly towards you and film 5 seconds. A slow walk looks great in a travel reel.','叫對方慢慢行向你，拍 5 秒。慢行片段放在旅行短片好好看。')},
 group:{x:[[L('Zoom','焦距'),'24–35mm',''],[L('Focus','對焦'),L('Face/eye detection on','開臉部／眼部偵測'),''],[L('Stabiliser','防震'),'IBIS/OIS','']],t:L('Film a few seconds of the group before and after the "real" photo. The laughing and chatting is often the best part.','拍「正式」合照前後，都錄幾秒。大家笑住傾偈往往是最好的部分。')},
 selfie:{dial:'Vlog',x:[[L('Zoom','焦距'),'16mm',''],[L('Screen','螢幕'),L('Flipped to face you','轉向自己'),''],[L('Wind','風聲'),L('WIND FILTER ON','WIND FILTER 開'),L('AUDIO SETTING','AUDIO SETTING')]],t:L('The Vlog dial position is made for this. BACKGROUND DEFOCUS MODE ON softens the background behind your face; leave it OFF when the place matters.','Vlog 檔位就是為自拍片而設。BACKGROUND DEFOCUS MODE 開啟會令你背後的背景變柔；想清楚拍到景點就關掉。')}
 });
 Object.assign(TELE,{
+portrait:{r:{Zoom:['85–150mm',L('Stand 4–8 m back','企 4 至 8 米外')],Aperture:[L('widest','最大光圈'),L('f/4.5–6.7','f/4.5 至 6.7')]},t:L('This is the portrait lens: from further back the background melts away much more than at 50mm. Needs space, so use it outdoors.','這支就是人像鏡：退遠拍，背景比 50mm 模糊得多。需要空間，適合戶外。')},
 group:{r:{Zoom:['50–70mm',L('Stand far back: 10 to 15 steps','企遠啲：10 至 15 步')]},t:L('Usually too long for groups. Use it when you are across a square and want the group small in front of a big building. Otherwise switch to the 16-50.','拍大合照通常太長。適合隔住廣場、想人細細個企在大建築前。其他時候換返 16-50。')},
 selfie:{r:{},t:L('This lens can\'t focus closer than 1.1m and is too long at arm\'s length. Switch to the 16-50 for selfies, or put the camera on a wall and use XApp.','這支鏡最近對焦 1.1 米，手臂距離太長。自拍請換 16-50，或者把相機放在牆上用 XApp 遙控。')}
 });
-for(const c in SCN){const i=SCN[c].indexOf('family');SCN[c].splice(i+1,0,'group','selfie')}
-ART.group=ART.family;ART.selfie=ART.family;LIGHT.group=LIGHT.family;LIGHT.selfie=LIGHT.family;
+for(const c in SCN){const i=SCN[c].indexOf('family');SCN[c].splice(i+1,0,'portrait','group','selfie')}
+ART.group=ART.family;ART.portrait=ART.family;LIGHT.portrait=LIGHT.family;ART.selfie=ART.family;LIGHT.group=LIGHT.family;LIGHT.selfie=LIGHT.family;
 
 const UI={
 title:L('X-S20 field guide','X-S20 拍攝口袋手冊'),

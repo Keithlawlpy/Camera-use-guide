@@ -242,7 +242,7 @@ nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .how:active,.bb:active,.seg button:active,.chips button:active{transform:scale(.97)}
 .gc .pl{position:static;background:none;padding:0;color:var(--acc)}
 
-img.art.photo{object-fit:cover;height:auto}
+img.art.photo{object-fit:cover;object-position:50% 30%;height:auto}
 .cover img.art{object-position:50% 60%}
 .orig.cred{border:0;padding:0 12px;margin:-6px 0 10px;font-size:13px}
 .print:has(> img.photo)::after{display:none}

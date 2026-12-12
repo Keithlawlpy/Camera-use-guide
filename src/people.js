@@ -1,5 +1,10 @@
 /* ---- People scenes: group photos, and selfies / getting yourself in the picture ---- */
 S.push(
+{id:'portrait',ic:'family',n:L('Portrait of one person','單人人像'),s:L('Friend, partner, the Instagram-style travel shot','朋友、伴侶、Instagram 式旅行照'),
+r:[[L('Mode','模式'),'A',''],[L('Zoom','焦距'),'50mm',L('Step back rather than going wide','寧願退後，不要用廣角')],[L('Aperture','光圈'),L('widest','最大光圈'),L('f/4.8 at 50mm','50mm 時 f/4.8')],[L('ISO','ISO'),'AUTO2',''],[L('Exp. comp','曝光補償'),'+⅓',L('Skin a touch brighter','膚色稍亮')],[L('Focus','對焦'),L('FACE/EYE detection on','開啟臉部／眼部偵測'),L('Locks on the nearest eye','鎖定最近的眼')],[L('Drive','連拍'),'CL','']],
+why:L('A soft background is what makes a portrait look "pro". Your lens is not very bright, so get it from distance instead: the person should be 1–2 m from you and the background 10 m or more behind them. At 50mm faces look natural; at 16mm close up, noses look big.','背景模糊是人像有「專業感」的關鍵。你的鏡光圈不大，所以要靠距離：人離你 1 至 2 米，背景在人後面 10 米以上。50mm 拍臉自然；16mm 近拍，鼻會顯得大。'),
+ifs:[[L('Background still too busy','背景仍然太亂'),L('move them away from the wall, or use the 50-230 at 85–100mm from further back','叫對方離開牆，或用 50-230 在 85 至 100mm 退遠拍')],[L('They look stiff','對方好僵硬'),L('give them something to do: walk towards you, look at the view, fix their hair. Shoot in bursts','給點事做：行向你、望風景、整頭髮。連拍')],[L('Harsh sun on the face','烈日照臉'),L('turn them so the sun is behind; +⅔ to +1','轉身令太陽在後面；+⅔ 至 +1')],[L('Want the place in it too','想連景點一齊影'),L('go to 24–35mm, person on a third line, place on the other side','轉 24 至 35mm，人放三分線，景點放另一邊')]],
+tr:L('Take the same friend three ways: 16mm close, 50mm from 2 m, and 50mm with them 10 m in front of a building. Which background do you like most?','同一個朋友拍三張：16mm 近拍、50mm 距離 2 米、50mm 加人在建築前 10 米。你最喜歡哪個背景？')},
 {id:'group',ic:'family',n:L('Group photos','大合照'),s:L('Friends, family, tour groups, you in it too','朋友、家人、旅行團，連你自己都入鏡'),
 r:[[L('Mode','模式'),'A',''],[L('Aperture','光圈'),'f/5.6–f/8',L('Every row sharp, not just the front','每一排都清晰，不只前排')],[L('Zoom','焦距'),'24–35mm',L('Step back instead of going to 16mm','寧願退後，不要用 16mm')],[L('ISO','ISO'),'AUTO2',L('Min 1/125s stops blinks blurring','最慢 1/125 秒，眨眼也不會糊')],[L('Exp. comp','曝光補償'),'+⅓',L('Faces a touch brighter','臉稍為亮一點')],[L('Focus','對焦'),L('FACE/EYE detection on','開啟臉部／眼部偵測'),L('AF/MF SETTING > FACE/EYE DETECTION SETTING','AF/MF SETTING > FACE/EYE DETECTION SETTING')],[L('Drive','連拍'),'CL',L('3 to 5 frames: one will have all eyes open','連拍 3 至 5 張：總有一張全部人開眼')]],
 why:L('With many faces, someone always blinks, so take a short burst and pick the best. f/5.6–f/8 gives enough depth for two or three rows. At 16mm, faces at the edge of the frame get stretched wide, so step back and zoom to about 24–35mm. Keep people close together: gaps look awkward in the photo even when they feel normal in real life.','人多總有人眨眼，所以短連拍，之後揀最好的一張。f/5.6 至 f/8 夠兩三排都清晰。16mm 時畫面邊緣的臉會被拉闊，所以退後，拉到大約 24 至 35mm。大家要企埋一點：現實中覺得正常的距離，相片看起來會好疏。'),
@@ -12,12 +17,14 @@ ifs:[[L('Want more of the place behind you','想拍多啲背景景點'),L('put t
 tr:L('At one place on your trip, take a phone selfie and a camera selfie (16mm, 2 SEC timer). Which one feels more like a memory?','旅程中選一個地方，用手機自拍一張、相機自拍一張（16mm、2 秒計時）。哪一張更有回憶感？')}
 );
 Object.assign(VR,{
+portrait:{x:[[L('Zoom','焦距'),'50mm',''],[L('Focus','對焦'),L('Face/eye detection on','開臉部／眼部偵測'),''],[L('Stabiliser','防震'),'IBIS/OIS','']],t:L('Ask them to walk slowly towards you and film 5 seconds. A slow walk looks great in a travel reel.','叫對方慢慢行向你，拍 5 秒。慢行片段放在旅行短片好好看。')},
 group:{x:[[L('Zoom','焦距'),'24–35mm',''],[L('Focus','對焦'),L('Face/eye detection on','開臉部／眼部偵測'),''],[L('Stabiliser','防震'),'IBIS/OIS','']],t:L('Film a few seconds of the group before and after the "real" photo. The laughing and chatting is often the best part.','拍「正式」合照前後，都錄幾秒。大家笑住傾偈往往是最好的部分。')},
 selfie:{dial:'Vlog',x:[[L('Zoom','焦距'),'16mm',''],[L('Screen','螢幕'),L('Flipped to face you','轉向自己'),''],[L('Wind','風聲'),L('WIND FILTER ON','WIND FILTER 開'),L('AUDIO SETTING','AUDIO SETTING')]],t:L('The Vlog dial position is made for this. BACKGROUND DEFOCUS MODE ON softens the background behind your face; leave it OFF when the place matters.','Vlog 檔位就是為自拍片而設。BACKGROUND DEFOCUS MODE 開啟會令你背後的背景變柔；想清楚拍到景點就關掉。')}
 });
 Object.assign(TELE,{
+portrait:{r:{Zoom:['85–150mm',L('Stand 4–8 m back','企 4 至 8 米外')],Aperture:[L('widest','最大光圈'),L('f/4.5–6.7','f/4.5 至 6.7')]},t:L('This is the portrait lens: from further back the background melts away much more than at 50mm. Needs space, so use it outdoors.','這支就是人像鏡：退遠拍，背景比 50mm 模糊得多。需要空間，適合戶外。')},
 group:{r:{Zoom:['50–70mm',L('Stand far back: 10 to 15 steps','企遠啲：10 至 15 步')]},t:L('Usually too long for groups. Use it when you are across a square and want the group small in front of a big building. Otherwise switch to the 16-50.','拍大合照通常太長。適合隔住廣場、想人細細個企在大建築前。其他時候換返 16-50。')},
 selfie:{r:{},t:L('This lens can\'t focus closer than 1.1m and is too long at arm\'s length. Switch to the 16-50 for selfies, or put the camera on a wall and use XApp.','這支鏡最近對焦 1.1 米，手臂距離太長。自拍請換 16-50，或者把相機放在牆上用 XApp 遙控。')}
 });
-for(const c in SCN){const i=SCN[c].indexOf('family');SCN[c].splice(i+1,0,'group','selfie')}
-ART.group=ART.family;ART.selfie=ART.family;LIGHT.group=LIGHT.family;LIGHT.selfie=LIGHT.family;
+for(const c in SCN){const i=SCN[c].indexOf('family');SCN[c].splice(i+1,0,'portrait','group','selfie')}
+ART.group=ART.family;ART.portrait=ART.family;LIGHT.portrait=LIGHT.family;ART.selfie=ART.family;LIGHT.group=LIGHT.family;LIGHT.selfie=LIGHT.family;
