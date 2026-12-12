@@ -91,11 +91,13 @@ let cur=SCN[ctry][0];
 const hd=(title,lead,tate)=>`<div class="sh"><div><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div><span class="tate" aria-hidden="true">${tate}</span></div>`;
 const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
 
+/*NOW*/
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 $('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div></div><div class="cap"><b>${t(UI.title)}</b><span>${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span></div>
+${nowCard()}
 <div class="sec2 rv"><h3>${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} →</button></div>
 <div class="rail rv">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}">${pic(g)}<b>${t(g.n)}</b><span>${t(g.p)}</span></button>`).join('')}</div>
 `+hd(t(L('What are you shooting?','你在拍甚麼？')),`${t(C.n)} · ${mode==='video'?t(L('video settings. ','影片設定。')):t(L('photo settings. ','相片設定。'))}${t(L('Tap a picture.','點一張圖。'))}`,'撮影')+`<div class="wave" aria-hidden="true"></div>
@@ -286,6 +288,7 @@ route();
 
 let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=document.body.classList;if(now<lk){ly=y;return}const d=y-ly;if(y<90){if(B.contains('hc')){B.remove('hc');lk=now+450}ly=y;return}if(d>12&&!B.contains('hc')){B.add('hc');lk=now+450}else if(d<-40&&B.contains('hc')){B.remove('hc');lk=now+450}if(Math.abs(d)>12)ly=y},{passive:true});
 document.addEventListener('click',e=>{
+if(nowClick(e))return;
 if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}

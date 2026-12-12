@@ -359,3 +359,19 @@ table.lens2{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;
 table.lens2 th{font:800 14px var(--goth);text-align:left;padding:4px 6px;border-bottom:1px solid var(--ink)}
 table.lens2 td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
 table.lens2 td:first-child{font-weight:700;color:var(--mute);width:32%}
+
+/* Right now card: big targets for gloves, big numbers for a glance */
+.now{margin:18px 0 8px;padding:14px 14px 10px;border:2px solid var(--ink);background:var(--paper)}
+.now-h{display:flex;justify-content:space-between;align-items:flex-start}
+.now-h h3{margin:0}
+.now-h .tate{font-size:20px}
+.now-q{font:700 14px var(--goth);color:var(--mute);margin:10px 0 6px}
+.now-c{display:flex;flex-wrap:wrap;gap:8px}
+.now-c button{min-height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:700 16px var(--goth);cursor:pointer}
+.now-c button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.now-set{display:grid;grid-template-columns:1fr;margin:14px 0 6px;border-top:2px solid var(--ink)}
+.now-set div{display:grid;grid-template-columns:7.5em 1fr;column-gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--ink)}
+.now-set .k{font:700 15px var(--goth);color:var(--acc)}
+.now-set .v{font-size:clamp(26px,7.4vw,34px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.now-set .n{grid-column:2;font-size:15px;line-height:1.4;color:var(--mute)}
+.now-go{display:block;margin:8px 0 2px;min-height:44px}

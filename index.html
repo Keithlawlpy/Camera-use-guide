@@ -376,6 +376,22 @@ table.lens2 th{font:800 14px var(--goth);text-align:left;padding:4px 6px;border-
 table.lens2 td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
 table.lens2 td:first-child{font-weight:700;color:var(--mute);width:32%}
 
+/* Right now card: big targets for gloves, big numbers for a glance */
+.now{margin:18px 0 8px;padding:14px 14px 10px;border:2px solid var(--ink);background:var(--paper)}
+.now-h{display:flex;justify-content:space-between;align-items:flex-start}
+.now-h h3{margin:0}
+.now-h .tate{font-size:20px}
+.now-q{font:700 14px var(--goth);color:var(--mute);margin:10px 0 6px}
+.now-c{display:flex;flex-wrap:wrap;gap:8px}
+.now-c button{min-height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:700 16px var(--goth);cursor:pointer}
+.now-c button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.now-set{display:grid;grid-template-columns:1fr;margin:14px 0 6px;border-top:2px solid var(--ink)}
+.now-set div{display:grid;grid-template-columns:7.5em 1fr;column-gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--ink)}
+.now-set .k{font:700 15px var(--goth);color:var(--acc)}
+.now-set .v{font-size:clamp(26px,7.4vw,34px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.now-set .n{grid-column:2;font-size:15px;line-height:1.4;color:var(--mute)}
+.now-go{display:block;margin:8px 0 2px;min-height:44px}
+
 </style>
 </head>
 <body>
@@ -1085,11 +1101,49 @@ let cur=SCN[ctry][0];
 const hd=(title,lead,tate)=>`<div class="sh"><div><h2>${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div><span class="tate" aria-hidden="true">${tate}</span></div>`;
 const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
 
+/* ---- "Right now" card: pick the light and the subject, get 3 big settings ---- */
+const NOWL=[['sun',L('Sun','晴')],['shade',L('Cloud / shade','陰 / 陰影')],['snow',L('Snow','雪')],['dusk',L('Dusk / night','黃昏 / 夜')],['indoor',L('Indoors','室內')]];
+const NOWS=[['place',L('Place','景物')],['people',L('People','人物')],['move',L('Moving','移動')]];
+let nowL=ls.get('xs20-nowl')||'sun',nowS=ls.get('xs20-nows')||'place';
+const nowRows=()=>{
+ const tele=lens==='50230',vid=mode==='video',dark=nowL==='dusk'||nowL==='indoor';
+ // ISO: matches the AUTO1/2/3 set-up on the Basics tab (max 800 / 3200 / 12800)
+ const iso=nowL==='dusk'||(nowL==='indoor'&&nowS==='move')?'AUTO3':nowL==='indoor'||(nowL==='shade'&&(nowS==='move'||tele))?'AUTO2':'AUTO1';
+ const ec={sun:nowS==='people'?['0',L('+⅔ if their back is to the sun','如果背向太陽 +⅔')]:['0',L('−⅓ if the sky is very bright','天空很亮時 −⅓')],
+  shade:['+⅓',L('Grey light often comes out dull','陰天光線容易拍得暗淡')],
+  snow:['+1',L('Up to +1⅔ if snow looks grey','雪看起來灰就加到 +1⅔')],
+  dusk:nowS==='place'?['−⅔',L('Keeps night dark and lights unblown','保持夜色，燈光不過曝')]:['0',L('−⅓ to −⅔ for neon','霓虹燈下 −⅓ 至 −⅔')],
+  indoor:['0',L('+⅓ by a bright window','近光猛窗邊 +⅓')]}[nowL];
+ let first;
+ if(vid){
+  first=[L('Shutter','快門'),'1/50',L('Double your frame rate (25P). West Japan 30P: 1/60','快門 = 兩倍幀率（25P）。西日本 30P：1/60')];
+ }else if(nowS==='move'){
+  first=[L('Mode','模式'),'S · '+(dark?'1/250':'1/500'),dark?L('Front dial. Freezes walking people in low light','前撥盤。暗光下凝住行人'):L('Front dial. Freezes kids, trams, trains','前撥盤。凝住小朋友、電車、火車')];
+ }else if(nowS==='people'){
+  first=[L('Mode','模式'),'A · '+(tele?L('widest','最大光圈'):'f/2.8–4'),tele?L('Zoom in to 100mm+ and step back: soft background','拉到 100mm 以上再退後：背景柔化'):L('Aperture ring. Soft background, sharp face','光圈環。背景柔、人臉清')];
+ }else{
+  first=[L('Mode','模式'),'A · '+(dark?(tele?L('widest','最大光圈'):'f/2.8'):'f/8'),dark?L('Brace on a rail or wall','靠住欄杆或牆'):L('Sharp from near to far','由近到遠都清晰')];
+ }
+ return [first,[L('ISO','ISO'),iso,L('ISO button','ISO 按鈕')],[L('Exp. comp','曝光補償'),ec[0],ec[1]]];
+};
+const nowScene=()=>{const id=nowS==='move'?'move':nowS==='people'&&(nowL==='sun'||nowL==='shade')?'family':{sun:'sun',shade:'overcast',snow:'snow',dusk:'night',indoor:'indoor'}[nowL];return SCN[ctry].includes(id)?id:null};
+const nowInner=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);
+ return `<div class="now-h"><h3>${t(L('Right now','現在就拍'))}</h3><span class="tate" aria-hidden="true">即</span></div>
+<div class="now-q">${t(L('Light','光線'))}</div><div class="now-c" role="group">${NOWL.map(([k,n])=>`<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}</button>`).join('')}</div>
+<div class="now-q">${t(L('Subject','主體'))}</div><div class="now-c" role="group">${NOWS.map(([k,n])=>`<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}</button>`).join('')}</div>
+<div class="now-set" aria-live="polite">${nowRows().map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span><span class="n">${t(n)}</span></div>`).join('')}</div>
+${o?`<button class="lnk now-go" type="button" data-go="${sc}">${t(L('More for','更多：'))} ${t(ov(o,'n'))} →</button>`:''}`};
+const nowCard=()=>`<section class="now rv" id="now">${nowInner()}</section>`;
+const nowClick=e=>{const a=e.target.closest('[data-nl],[data-ns]');if(!a)return false;
+ if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
+ const n=$('now');if(n)n.innerHTML=nowInner();return true};
+
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 $('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div></div><div class="cap"><b>${t(UI.title)}</b><span>${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span></div>
+${nowCard()}
 <div class="sec2 rv"><h3>${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} →</button></div>
 <div class="rail rv">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}">${pic(g)}<b>${t(g.n)}</b><span>${t(g.p)}</span></button>`).join('')}</div>
 `+hd(t(L('What are you shooting?','你在拍甚麼？')),`${t(C.n)} · ${mode==='video'?t(L('video settings. ','影片設定。')):t(L('photo settings. ','相片設定。'))}${t(L('Tap a picture.','點一張圖。'))}`,'撮影')+`<div class="wave" aria-hidden="true"></div>
@@ -1280,6 +1334,7 @@ route();
 
 let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=document.body.classList;if(now<lk){ly=y;return}const d=y-ly;if(y<90){if(B.contains('hc')){B.remove('hc');lk=now+450}ly=y;return}if(d>12&&!B.contains('hc')){B.add('hc');lk=now+450}else if(d<-40&&B.contains('hc')){B.remove('hc');lk=now+450}if(Math.abs(d)>12)ly=y},{passive:true});
 document.addEventListener('click',e=>{
+if(nowClick(e))return;
 if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}
