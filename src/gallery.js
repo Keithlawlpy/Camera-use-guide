@@ -1,0 +1,57 @@
+/* ---- "Recreate this shot" gallery ----
+   img: photos/<file> once downloaded; until then the drawn art key in a: is shown.
+   o: original camera settings from the photo's EXIF (filled once photos are added). */
+const G=[
+{id:'biei',c:'jp',a:'snow',img:'photos/biei.jpg',u:'Kwon Youn',o:'Canon EOS 700D · 60mm · f/9 · 1/80s · ISO 100',n:L('Tree line in a snowfield','雪原上的樹線'),p:L('Biei, Hokkaido','北海道 美瑛'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'50mm'],[L('Aperture','光圈'),'f/8'],[L('ISO','ISO'),'AUTO1'],[L('Exp. comp','曝光補償'),'+1⅔'],[L('White bal.','白平衡'),'DAYLIGHT'],[L('Look','風格'),'NOSTALGIC Neg.']],
+h:[L('Stand far back and zoom to 50mm so the tree looks alone and the hills flatten behind it.','退得遠一點，變焦到 50mm，令樹顯得孤單，後面的山丘被壓平。'),L('Put the tree on a third line and leave most of the frame as empty white.','樹放在三分線上，畫面大部分留白。'),L('Add +1⅔ so the snow is white, then check the histogram isn\'t touching the right edge.','加 +1⅔ 令雪變白，再看直方圖沒有貼到最右邊。')],
+w:L('Distance + zoom = calm, graphic, lonely. Bright exposure + Nostalgic Neg gives the soft, quiet memory feel.','距離加變焦 = 平靜、簡潔、孤寂。明亮曝光配 Nostalgic Neg 帶來柔和安靜的回憶感。')},
+{id:'otaru',c:'jp',a:'night',img:'photos/otaru.jpg',u:'Sung Jin Cho',o:'Leica Q3 · 28mm · f/2.5 · 1/50s · ISO 5000',n:L('Otaru canal at night','夜之小樽運河'),p:L('Otaru, Hokkaido','北海道 小樽'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'18mm'],[L('Aperture','光圈'),'f/2.8'],[L('Shutter','快門'),L('1/30s handheld','1/30 秒手持')],[L('ISO','ISO'),'AUTO3'],[L('Exp. comp','曝光補償'),'−⅓'],[L('White bal.','白平衡'),'DAYLIGHT']],
+h:[L('Arrive 15 minutes after sunset (around 4:15 pm in December) when the sky is deep blue.','日落後 15 分鐘到（十二月約下午 4:15），天空深藍。'),L('Handheld is fine: 1/30s with IBIS on. Lean on the railing to stay still.','手持即可：1/30 秒開 IBIS，挨住欄杆站穩。'),L('DAYLIGHT keeps the blue sky blue and the gas lamps orange: the contrast is the photo.','DAYLIGHT 讓天空保持藍、煤氣燈保持橙，這對比就是相片的重點。')],
+w:L('Blue hour gives two colours at once. A slow shutter turns the water smooth and the lamps into long reflections.','藍調時刻同時有兩種顏色。慢快門令水面平滑，燈光拉成長長的倒影。')},
+{id:'alley',c:'jp',a:'night',img:'photos/alley.jpg',u:'Jaipreet Singh',o:'',n:L('Lantern alley at night','夜晚燈籠小巷'),p:L('Omoide Yokocho, Shinjuku','東京 新宿 思出橫丁'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'16mm'],[L('Aperture','光圈'),'f/2.8'],[L('ISO','ISO'),L('AUTO3 · min 1/60s','AUTO3 · 最慢 1/60 秒')],[L('Exp. comp','曝光補償'),'−⅔'],[L('White bal.','白平衡'),'AUTO'],[L('Look','風格'),'CLASSIC Neg.']],
+h:[L('Stay at 16mm: it is the only focal length with f/2.8.','留在 16mm：只有這個焦距有 f/2.8。'),L('Shoot straight down the lane so the lanterns and signs stack into the distance.','正對小巷拍，令燈籠和招牌層層向遠處疊。'),L('Wait for one person to walk into the light, then shoot a short burst.','等一個人走進光線裡，然後短連拍。')],
+w:L('Minus exposure keeps the night black so the signs glow. Classic Neg adds the cool shadows and hard colour of street film.','減曝光令夜色保持黑，招牌才會發光。Classic Neg 帶來街拍菲林的冷調暗部和強烈色彩。')},
+{id:'inari',c:'jp',a:'arch',img:'photos/inari.jpg',u:'Stefan K',o:'Nikon D3000 · 48mm · f/10 · 0.4s · ISO 400',n:L('Torii tunnel','千本鳥居'),p:L('Fushimi Inari, Kyoto','京都 伏見稻荷'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'50mm'],[L('Aperture','光圈'),'f/4.8'],[L('ISO','ISO'),'AUTO2'],[L('Exp. comp','曝光補償'),'−⅓'],[L('White bal.','白平衡'),'AUTO'],[L('Video','影片'),L('Kyoto is 60Hz: 29.97P · 1/60s','京都 60Hz：29.97P · 1/60 秒')]],
+h:[L('Go before 8 am to have the gates almost empty.','早上 8 時前去，鳥居幾乎沒人。'),L('Zoom to 50mm from far back: the gates stack and look endless.','退後並變焦到 50mm：鳥居層層疊起，好像無盡。'),L('−⅓ keeps the vermilion rich instead of orange.','−⅓ 令朱紅色濃郁，不會變橙。')],
+w:L('A longer focal length compresses distance, so repeated shapes pile up into a pattern.','較長焦距會壓縮距離，重複的形狀疊成圖案。')},
+{id:'harbourphoto',c:'hk',a:'harbour',img:'photos/harbourphoto.jpg',u:'Daniam Chou',o:'Panasonic GH5 · 11mm · f/3.2 · 0.4s · ISO 400',n:L('Harbour light show','維港燈光'),p:L('Tsim Sha Tsui promenade','尖沙咀海旁'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'16–23mm'],[L('Aperture','光圈'),'f/8'],[L('Shutter','快門'),L('2–4s on the railing','2–4 秒放欄杆')],[L('ISO','ISO'),'160'],[L('Exp. comp','曝光補償'),'−⅔'],[L('Timer','自拍'),'2 SEC']],
+h:[L('Blue hour is about 6:00–6:20 pm in December; the sky still has colour.','十二月藍調時刻約 6:00 至 6:20，天空仍有顏色。'),L('Rest on the railing and turn IS MODE off.','放在欄杆上，關掉 IS MODE。'),L('Let a Star Ferry cross: a 3-second exposure turns it into a light trail.','等天星小輪駛過：3 秒曝光會變成光軌。')],
+w:L('Low ISO + long exposure = clean city and silky water. f/8 turns bright lights into small stars.','低 ISO 加長曝光 = 乾淨的城市和絲滑的海面。f/8 令燈光變成小星芒。')},
+{id:'monster',c:'hk',a:'city',img:'photos/monster.jpg',u:'Raghul Ayyasamy',o:'Sony a6400 · 16mm · f/16 · 1/60s · ISO 640',n:L('Looking up between towers','高樓之間仰望'),p:L('Quarry Bay','鰂魚涌'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'16mm'],[L('Aperture','光圈'),'f/8'],[L('ISO','ISO'),'AUTO2'],[L('Exp. comp','曝光補償'),'+⅓'],[L('White bal.','白平衡'),'AUTO'],[L('Look','風格'),'CLASSIC CHROME']],
+h:[L('Stand in the middle of the courtyard and point straight up.','站在中庭中間，相機垂直向上。'),L('Line up the gap of sky so it runs through the centre.','把天空的空隙對準畫面中間。'),L('Use the tilting screen so you don\'t have to lie on the ground.','用翻轉螢幕，不用躺在地上。')],
+w:L('Here the leaning lines are the point: 16mm exaggerates height and density. Classic Chrome mutes the colours to a documentary feel.','這裡傾斜的線條正是重點：16mm 誇大高度和密度。Classic Chrome 降低飽和度，帶紀實感。')},
+{id:'tram',c:'hk',a:'move',img:'photos/tram.jpg',u:'Teodor Kuduschiev',o:'Fujifilm X-T1 · 16mm · f/5.6 · 1/15s · ISO 200',n:L('Ding ding tram, panning','叮叮電車追拍'),p:L('Des Voeux Road','德輔道'),
+r:[[L('Mode','模式'),'S'],[L('Zoom','焦距'),'16mm'],[L('Shutter','快門'),'1/15s'],[L('Aperture','光圈'),L('auto (≈f/5.6)','自動 (約 f/5.6)')],[L('ISO','ISO'),'AUTO2'],[L('Focus','對焦'),L('CONTINUOUS · ZONE','連續 · 區域')],[L('Drive','連拍'),'CH'],[L('Stabiliser','防震'),'IS MODE ON']],
+h:[L('Stand on the pavement, start following the tram before it reaches you.','站在行人路，電車未到前已開始跟住它。'),L('Twist from the hips, press and keep turning after the click.','用腰轉身，按下快門後繼續跟。'),L('Shoot a burst: one or two out of ten will be sharp. That\'s normal.','連拍：十張有一兩張清晰已經正常。')],
+w:L('A slow shutter while moving with the subject keeps the tram sharp and smears the street into speed lines.','跟住主體用慢快門，電車清晰，背景變成速度線。')},
+{id:'chachaan',c:'hk',a:'indoor',img:'photos/chachaan.jpg',u:'Deeson Patel',o:'Fujifilm X100V · 23mm · f/2.8 · 1/105s · ISO 320',n:L('Cha chaan teng booth','茶餐廳卡位'),p:L('Sham Shui Po','深水埗'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'23mm'],[L('Aperture','光圈'),L('widest (≈f/3.5)','最大 (約 f/3.5)')],[L('ISO','ISO'),L('AUTO3 · min 1/60s','AUTO3 · 最慢 1/60 秒')],[L('Exp. comp','曝光補償'),'0'],[L('White bal.','白平衡'),'AUTO'],[L('Look','風格'),'NOSTALGIC Neg.']],
+h:[L('Sit at the end of the booth and include the table, cups and the wall menu.','坐在卡位尾，把枱面、杯和牆上餐牌都拍入。'),L('If the light tubes turn skin green, try FLUORESCENT LIGHT-1.','光管令膚色偏綠，試 FLUORESCENT LIGHT-1。'),L('Shoot your father mid-conversation, not posing.','拍爸爸正在傾偈，不是擺姿勢。')],
+w:L('The details (milk tea, tiles, menus) are the memory. Nostalgic Neg warms the cold tube light toward an old family photo.','細節（奶茶、紙皮石、餐牌）就是回憶。Nostalgic Neg 把冷冷的光管變暖，像舊家庭相。')},
+{id:'bus',c:'uk',a:'rain',img:'photos/bus.jpg',u:'Anjana Menon',o:'iPhone 5s',n:L('Red bus through a rainy window','雨窗外的紅巴士'),p:L('London','倫敦'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'35mm'],[L('Aperture','光圈'),'f/4'],[L('ISO','ISO'),'AUTO3'],[L('Exp. comp','曝光補償'),'−⅓'],[L('Focus','對焦'),L('MF or AF on the glass','MF 或對焦玻璃')],[L('Protect','保護'),L('Shoot from inside a café or bus','在咖啡店或巴士內拍')]],
+h:[L('Sit by a rainy window and focus on the drops, not the street.','坐在雨窗旁，對焦在水滴上，不是街道。'),L('The bus becomes a soft red shape behind the glass: that is the mood.','巴士在玻璃後變成柔和的紅色形狀：這就是氣氛。'),L('Press when the red fills about a third of the frame.','等紅色佔畫面約三分之一時按快門。')],
+w:L('One strong colour against grey is the whole idea. A faster shutter shows the rain itself.','灰色中一抹強烈色彩就是全部。較快快門把雨本身拍出來。')},
+{id:'terraces',c:'uk',a:'terrace',img:'photos/terraces.jpg',u:"Life's Captured Sparks",o:'Google Pixel 7',n:L('Notting Hill colour row','諾丁山彩色排屋'),p:L('Notting Hill, London','倫敦 諾丁山'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'16mm'],[L('Aperture','光圈'),'f/8'],[L('ISO','ISO'),'AUTO2'],[L('Exp. comp','曝光補償'),'+⅓'],[L('White bal.','白平衡'),'DAYLIGHT'],[L('Look','風格'),'PRO Neg. Std']],
+h:[L('Cross the street and keep the camera level so the doors stand straight.','過對面街，相機保持水平，門才會垂直。'),L('An overcast day is best: soft, even colour with no harsh shadows.','陰天最好：顏色柔和平均，沒有硬影。'),L('+⅔ lifts the pastels so they look airy, not muddy.','+⅔ 令粉色通透，不會灰濁。')],
+w:L('Bright exposure + soft film simulation + warm WB = the faded postcard feel you like.','明亮曝光加柔和菲林模擬加暖白平衡 = 你喜歡的褪色明信片感。')},
+{id:'thames',c:'uk',a:'sun',img:'photos/thames.jpg',u:'Yaopey Yong',o:'Canon 5D Mark II · 17mm · f/10 · 8s · ISO 100',n:L('Westminster at dusk','黃昏西敏'),p:L('Albert Embankment, London','倫敦 阿爾伯特堤岸'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'16mm'],[L('Aperture','光圈'),'f/8'],[L('Shutter','快門'),L('4–8s on the wall','4–8 秒放牆上')],[L('ISO','ISO'),'160'],[L('Timer','自拍'),'2 SEC'],[L('White bal.','白平衡'),'DAYLIGHT']],
+h:[L('Walk along Albert Embankment and look across at Parliament.','沿阿爾伯特堤岸走，望向對岸國會大樓。'),L('Rest the camera on the river wall, IS MODE off, 2-second timer: traffic turns into light trails.','相機放在河牆上，關 IS MODE，2 秒自拍：車流變光軌。'),L('Stay 20 more minutes for blue hour and switch to the railing technique.','多留 20 分鐘等藍調時刻，改用欄杆長曝光。')],
+w:L('Under-exposing for the sky gives silhouettes and saturated colour; DAYLIGHT stops the camera from cancelling the warmth.','以天空曝光令建築變剪影、顏色飽滿；DAYLIGHT 避免相機把暖色抵銷。')},
+{id:'village',c:'uk',a:'overcast',img:'photos/village.jpg',u:'George Ciobra',o:'',n:L('Village lane, low winter sun','冬陽下的小村路'),p:L('Castle Combe, Cotswolds','科茨沃爾德 水堡'),
+r:[[L('Mode','模式'),'A'],[L('Zoom','焦距'),'23mm'],[L('Aperture','光圈'),'f/8'],[L('ISO','ISO'),'AUTO1'],[L('Exp. comp','曝光補償'),'0'],[L('White bal.','白平衡'),'DAYLIGHT'],[L('Look','風格'),'NOSTALGIC Neg.']],
+h:[L('In December the sun stays low all day: shoot with it to the side for long shadows.','十二月太陽全日都低：讓陽光從側面照，影子拉長。'),L('Use the lane as a leading line into the village.','用小路作引導線帶入村莊。'),L('Include one person walking away for scale and story.','加一個走遠的人，帶出比例和故事。')],
+w:L('Side light shows texture in the stone walls. Nostalgic Neg makes the honey-coloured stone glow.','側光顯出石牆質感。Nostalgic Neg 令蜜色石頭發光。')}
+];
+
+const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan'},uk:{rain:'bus',arch:'terraces',night:'thames',walk:'village',overcast:'village'}};
+const COV={jp:'biei',hk:'harbourphoto',uk:'thames'};
+const PHX={snow:'biei',night:'alley',arch:'inari',walk:'otaru',harbour:'harbourphoto',move:'tram',indoor:'chachaan',rain:'bus',overcast:'village',sun:'thames',family:'village'};
