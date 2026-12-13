@@ -79,10 +79,10 @@ if(mode!=='photo'&&mode!=='video')mode='photo';
 const KN=['一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];
 /*PEOPLE*/
 const UI={
-title:L('X-S20 field guide','X-S20 拍攝口袋手冊'),
+title:L('X-S20<span class="t2"> field guide</span>','X-S20<span class="t2"> 拍攝口袋手冊</span>'),
 lang:L('中文','EN'),back:L('‹ Scenes','‹ 場景'),
 modes:[['photo',L('Photo','相片')],['video',L('Video','影片')]],
-tabs:[['shoot','撮',L('Shoot','拍攝')],['photos','例',L('Photos','作例')],['basics','基',L('Basics','基礎')],['frame','構',L('Frame','構圖')],['look','色',L('Look','風格')],['pack','備',L('Pack','裝備')]],
+tabs:[['shoot','撮',L('Shoot','拍攝')],['basics','基',L('Basics','基礎')],['frame','構',L('Frame','構圖')],['look','色',L('Look','風格')],['pack','備',L('Pack','裝備')]],
 foot:L('Settings are starting points, not rules. Menu names checked against Fujifilm\'s X-S20 manual (firmware 3.x). Example photos from Unsplash photographers; the preview is an approximation. Your choices and ticks are saved on this device only.','設定只是起點，不是規則。選單名稱已對照富士 X-S20 官方說明書（韌體 3.x）。示範相片來自 Unsplash 攝影師；預覽只是近似效果。你的選擇和勾選只會儲存在這部裝置上。')
 };
 const $=id=>document.getElementById(id);
@@ -94,17 +94,20 @@ const hd=(title,lead,tate)=>`<div class="sh"><div><h2>${title}</h2>${lead?`<p cl
 const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
 
 /*NOW*/
+/*SETUP*/
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 $('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div></div><div class="cap"><b>${t(UI.title)}</b><span>${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span></div>
 ${nowCard()}
+${setupCard()}
 <div class="sec2 rv"><h3>${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} →</button></div>
 <div class="rail rv">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}">${pic(g)}<b>${t(g.n)}</b><span>${t(g.p)}</span></button>`).join('')}</div>
 `+hd(t(L('What are you shooting?','你在拍甚麼？')),`${t(C.n)} · ${mode==='video'?t(L('video settings. ','影片設定。')):t(L('photo settings. ','相片設定。'))}${t(L('Tap a picture.','點一張圖。'))}`,'撮影')+`<div class="wave" aria-hidden="true"></div>
 <div class="tiles">${list().map((x,j)=>`<button class="tile rv" type="button" data-s="${x.id}"><span class="num" aria-hidden="true">${KN[j]}</span><div class="print">${phFor(x)}</div><b>${t(ov(x,'n'))}</b><span>${t(ov(x,'s'))}</span></button>`).join('')}</div>
 <div class="hint">${t(L('Not sure? Start with "Everyday walk-around" and save it as C1.','不確定？由「日常隨拍」開始，並存成 C1。'))}</div>
+${resetCard()}
 <h3>${t(L('Local notes','當地須知'))} · ${t(C.n)}</h3>
 <div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div>`;
 };
@@ -176,7 +179,7 @@ $('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the probl
 <h3>${t(L('Your controls','你的按鈕'))}</h3>
 <table><tbody>${CTRL.map(([a,b])=>`<tr><td><b>${t(a)}</b><br>${t(b)}</td></tr>`).join('')}</tbody></table>
 </div><div>
-<div class="box"><h3>${t(L('Set up ISO AUTO once','一次過設定 ISO AUTO'))}</h3>
+<div class="box" id="isoauto"><h3>${t(L('Set up ISO AUTO once','一次過設定 ISO AUTO'))}</h3>
 <p class="path">MENU > SHOOTING SETTING > ISO</p>
 <p>${t(L('Each of AUTO1, 2, 3 has DEFAULT SENSITIVITY, MAX. SENSITIVITY and MIN. SHUTTER SPEED. Suggested: AUTO1 max 800 · AUTO2 max 3200, min 1/125s · AUTO3 max 12800, min 1/30s. Then pick one with the ISO button.','AUTO1、2、3 各有 DEFAULT SENSITIVITY、MAX. SENSITIVITY、MIN. SHUTTER SPEED。建議：AUTO1 上限 800 · AUTO2 上限 3200、最慢 1/125 秒 · AUTO3 上限 12800、最慢 1/30 秒。之後用 ISO 按鈕揀其中一個。'))}</p></div>
 <div class="box"><h3>${t(L('Stabiliser','防震'))}</h3><p>${t(lens==='50230'?L('The XC50-230 has its own stabiliser (OIS, about 3.5 stops) and works together with the body\'s IBIS. Leave SHOOTING SETTING > IS MODE on. Still use 1/250s or faster at the long end: stabilisation can\'t stop a moving subject. On a railing or tripod, turn IS MODE off.','XC50-230 有自己的光學防震（OIS，約 3.5 級），會與機身 IBIS 一齊運作。SHOOTING SETTING > IS MODE 保持開啟。長焦端仍要用 1/250 秒或更快：防震救不了移動的主體。放在欄杆或腳架上時關掉 IS MODE。'):L('The XF16-50mm has no stabiliser; the X-S20 body does it for you. Leave SHOOTING SETTING > IS MODE on. On a railing or tripod for long exposures, turn it off.','XF16-50mm 沒有防震，由 X-S20 機身負責。SHOOTING SETTING > IS MODE 保持開啟；放在欄杆或腳架做長曝光時才關掉。'))}</p></div>
@@ -214,7 +217,7 @@ ${mode==='video'?`<div class="box"><b>${t(L('In video','影片模式'))}:</b> ${
 ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t(b)}</p><p class="path">${t(c)}</p></div></details>`).join('')}
 <p class="why">${t(L('A truly lifted, matte black (the classic "faded" print) can\'t be made fully in-camera; that is a small edit later in Lightroom or the app. FINE+RAW keeps that door open.','真正「發白、啞黑」的褪色效果機內做不到百分百，要之後用 Lightroom 或手機程式輕微調整。用 FINE+RAW 就保留這個可能。'))}</p>
 </div><div>
-<h3>${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
+<h3 id="recipe">${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
 <p class="note">${t(L('Save: IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1','儲存：IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1'))}</p>
 <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v" style="font-size:19px">${t(v)}</span></div>`).join('')}</div>
 <p>${t(L('Tune one line at a time over a week of shooting. If skies feel too yellow, drop to R+1. If it feels dull, put Highlights back to 0. When it feels like yours, it is.','用一星期慢慢逐行調整。天空太黃就改 R+1；太悶就把亮部調回 0。覺得像你自己的，就是了。'))}</p>
@@ -259,11 +262,11 @@ if(h.startsWith('s-')&&S.find(x=>x.id===h.slice(2))){cur=h.slice(2);view='scene'
 else view=VIEWS[h]&&h!=='scene'?h:'shoot';
 if(view==='scene')renderScene();
 for(const k in VIEWS){const el=$('v-'+k);el.hidden=k!==view;if(!el.hidden){el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}}
-const tabv=view==='scene'?'shoot':view;
+const tabv=view==='scene'||view==='photos'?'shoot':view;
 for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-current',b.dataset.v===tabv?'page':'false');
 const sc=view==='scene';
-$('back').hidden=!sc;$('prev').hidden=!sc;$('next').hidden=!sc;
-$('bar-t').textContent=sc?'':t(UI.title);
+$('back').hidden=!sc&&view!=='photos';$('back').textContent=view==='photos'?t(L('‹ Shoot','‹ 拍攝')):t(UI.back);$('prev').hidden=!sc;$('next').hidden=!sc;
+$('bar-t').innerHTML=sc||view==='photos'?'':t(UI.title);
 reveal();
 };
 const nr=$('noren');let first=true;
@@ -291,6 +294,7 @@ route();
 let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=document.body.classList;if(now<lk){ly=y;return}const d=y-ly;if(y<90){if(B.contains('hc')){B.remove('hc');lk=now+450}ly=y;return}if(d>12&&!B.contains('hc')){B.add('hc');lk=now+450}else if(d<-40&&B.contains('hc')){B.remove('hc');lk=now+450}if(Math.abs(d)>12)ly=y},{passive:true});
 document.addEventListener('click',e=>{
 if(nowClick(e))return;
+if(jumpClick(e))return;
 if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}
@@ -314,11 +318,12 @@ if(id==='gprev'){galGo(-1);return}
 if(id==='gnext'){galGo(1);return}
 if(id==='thm'){theme=theme==='dark'?'light':'dark';ls.set('xs20-theme',theme);applyTheme();return}
 if(id==='lang'){lang=lang==='e'?'z':'e';ls.set('xs20-lang',lang);renderAll();return}
-if(id==='reset'){ticks={};ls.set('xs20-ticks','{}');renderPack()}
+if(id==='reset'){for(const k in ticks)if(!k.startsWith('su'))delete ticks[k];ls.set('xs20-ticks',JSON.stringify(ticks));renderPack()}
 });
 document.addEventListener('change',e=>{
 const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
 ticks[k]=e.target.checked;ls.set('xs20-ticks',JSON.stringify(ticks));
+if(k.startsWith('su')){const c=document.querySelector('#setup .cnt');if(c)c.textContent=SETUP.filter((_,i)=>ticks['su'+i]).length+' / '+SETUP.length}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('open')){closeSheet();return}
 if(view==='photos'&&!$('sheet').classList.contains('open')){if(e.key==='ArrowLeft')galGo(-1);if(e.key==='ArrowRight')galGo(1);return}
