@@ -12,3 +12,5 @@ const ANG=[
 [L('High (looking down)','高角度（俯拍）'),L('Food, footprints in snow, a table of hands. Hold the camera flat above.','食物、雪上腳印、桌上的手。相機平放在上方拍。')],
 [L('Through or past','穿過或擦過'),L('Shoot past a shoulder, a window edge, a branch. A blurry foreground adds depth and that "remembered" feeling.','擦過肩膀、窗框、樹枝拍攝。模糊前景增加層次和「回憶」的感覺。')]
 ];
+
+const FPH=[['f_thirds','Max Böhme'],['f_space','jegal gihwan'],['f_frame','Caleb Jack'],['f_lines','Terumi Tokino'],['f_person','Julien'],['f_wait','Matthew Jackson']];

@@ -1,0 +1,37 @@
+/* ---- Mood board: extra Unsplash photos for ideas (no settings), Dec 2026 ---- */
+const INSP=[
+["i_bykprmvp", "jp", "Otaru canal, Hokkaido", "北海道 小樽運河", "KWON YOUN"],
+["i_nk6viyaa", "jp", "Caldera lake, Hokkaido", "北海道火山湖", "あま あわれ"],
+["i_urcinn3j", "jp", "Snowy volcano, Hokkaido", "北海道雪山", "Asmut Dante"],
+["i_bo1ut9hv", "jp", "Hokkaido snowfield", "北海道雪原", "Kris Tian"],
+["i_d1kzb41y", "jp", "Snow path, Hokkaido", "北海道雪路", "Kris Tian"],
+["i_ergo8myb", "jp", "Winter coast, Hokkaido", "北海道冬日海岸", "Yi Syuan Li"],
+["i_ts3loylx", "jp", "Night train in snow", "雪夜列車", "Julien"],
+["i_dnfo2lwy", "jp", "Local line in snow", "雪中地方線", "Sam Lee"],
+["i_tzi6nyew", "jp", "Kyoto lantern street", "京都燈籠街", "Jay"],
+["i_zu91c8hu", "jp", "Kyoto shopping street", "京都商店街", "CK Yeo"],
+["i_w5d96snd", "jp", "Lanterns, Kyoto", "京都燈籠", "Zhuojun Yu"],
+["i_ikx6ktfw", "jp", "Kyoto blue hour", "京都藍調時刻", "Bo Zhang"],
+["i_4lbjpp5y", "jp", "Pagoda street, Kyoto", "京都五重塔街", "Jaipreet Singh"],
+["i_q3pek1iq", "jp", "Deer on the street", "街上的鹿", "Ken Cheung"],
+["i_gkj2y3vd", "jp", "Rainy neon street", "雨夜霓虹街", "Evgeny Matveev"],
+["i_xnygk246", "jp", "Sunset walk", "日落散步", "PJH"],
+["i_ioxxi1ox", "jp", "Pink umbrella", "粉紅雨傘", "masahiro miyagi"],
+["i_zfk49cdu", "jp", "Mt Fuji through a window", "窗外富士山", "Florencia Gonzalez Bazzano"],
+["i_9lxdga51", "jp", "Round window", "圓窗", "Jay"],
+["i_cubrwjyx", "jp", "Torii tunnel", "鳥居隧道", "PJH"],
+["i_ddqkvaqb", "hk", "Neon after rain", "雨後霓虹", "Nic Low"],
+["i_rh249bev", "hk", "Junk boat, Victoria Harbour", "維港帆船", "Juliia Abramova"],
+["i_bmxib8mx", "hk", "Neon and minibus", "霓虹與小巴", "Jamie Street"],
+["i_5waengfx", "hk", "Tenement façade", "唐樓外牆", "Dynamic Wang"],
+["i_dmqhxxsq", "hk", "Bus and signs", "巴士與招牌", "Taso Katsionis"],
+["i_h4oqdixc", "hk", "Red taxis", "紅的士", "John Mukiibi Elijah"],
+["i_koopvksc", "uk", "Red-brick street, London", "倫敦紅磚街", "Jac Alexandru"],
+["i_ndl8pitt", "uk", "Underground sign, London", "倫敦地鐵標誌", "Ole Witt"],
+["i_ijenu3bq", "uk", "Curving street, London", "倫敦彎街", "Lex Brogan"],
+["i_bpitdngu", "uk", "Bus light trail, London", "倫敦巴士光軌", "Paolo Feser"],
+["i_y1tpanko", "all", "Diagonal light", "斜光", "Darya Azokhava"],
+["i_dky8oigp", "all", "Crossing shadows from above", "俯拍斑馬線影子", "Darya Azokhava"]
+];
+function insp(f){const ls=INSP.filter(x=>f==='all'||x[1]===f||x[1]==='all');if(!ls.length)return'';
+return `<section class="insp"><div class="hd2"><span class="mono">${t(L('Mood board','靈感牆'))} · ${ls.length}</span><h3>${t(L('More ideas to try','更多可以試的畫面'))}</h3><p class="sub">${t(L('No settings here: just looks and places to collect for your trip.','這裏沒有設定：只是收集旅程的畫面和地點。'))}</p></div><div class="ib">${ls.map((x,i)=>`<figure style="--r:${((i%5)-2)*.6}deg"><img src="photos/${x[0]}.jpg" alt="${x[2]}" loading="lazy" decoding="async"><figcaption><b>${t(L(x[2],x[3]))}</b><span class="mono">${x[4]} / Unsplash</span></figcaption></figure>`).join('')}</div></section>`}

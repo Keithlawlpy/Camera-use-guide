@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20 with the XF16-50mm lens, styled like a Japanese printed guidebook with washi paper, vermilion seals and vertical kanji labels. Switch between Hong Kong, Japan and the UK and between photo and video; swipe a gallery of example shots and open the exact settings to recreate each one; illustrated scene tiles open one scene per screen with large starting settings, why they work and how to adjust. Also covers exposure basics, composition, a warm faded film-like look, weather care and a packing checklist, in English or Traditional Chinese.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=M+PLUS+1+Code:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
 <style>
 /* VOICE calm, premium Japanese editorial: ma (space), thin sumi rules, one idea per screen, still readable in snow glare
    IDEA a ryokan-style printed guidebook: washi paper, hanko seal, kanji section marks set vertically (tategaki)
@@ -413,6 +413,174 @@ table.lens2 td:first-child{font-weight:700;color:var(--mute);width:32%}
 @media(max-width:759px){.cover .vt{font-size:clamp(24px,6.5vw,40px);padding:10px 6px}}
 .cap b .t2{font-size:inherit;color:inherit;opacity:1}
 
+/* ===== Mockup B layer (Dec 2026): editorial type, ink rules, film boxes, mono labels ===== */
+:root{--mono:"M PLUS 1 Code",ui-monospace,"SFMono-Regular",monospace;--edge:light-dark(#857866,#857a6b);--acc-ink:light-dark(#a8321c,#ff7d5e)}
+:root[data-theme=light]{--edge:#857866;--acc-ink:#a8321c}:root[data-theme=dark]{--edge:#857a6b;--acc-ink:#ff7d5e}
+body{font-size:17px;line-height:1.6}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+/* top bar: single hairline, live clock */
+.bar{border-bottom:1px solid var(--line);box-shadow:none}
+.clk{flex:none;color:var(--mute);white-space:nowrap}
+@media(max-width:599px){body.hc .clk,.clk:empty{display:none}}
+/* headings: big editorial Mincho, ink rule above h3 */
+.sh h2{font-size:clamp(30px,7vw,52px);line-height:1.02;letter-spacing:-.005em}
+.sh .lead{color:var(--mute);max-width:46ch}
+.sh .tate{font-size:clamp(26px,6vw,40px)}
+h3{font-size:clamp(21px,4.6vw,26px);border-top:1px solid var(--ink);padding-top:14px;margin-top:34px}
+h3::before{width:8px;height:8px}
+h3::after{display:none}
+.now-h h3,.panel h3,.box h3,.setup h3,.reset h3,.gc h3,.sw h3,.lab-rec h3{border-top:0;padding-top:0}
+/* Shoot: full-screen opening */
+#v-shoot .cover{position:relative;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));height:calc(100svh - 62px);min-height:520px;max-height:none;border:0;background:#111;overflow:hidden}
+#v-shoot .cover .art{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;transform:scale(var(--z,1.12));animation:none;transform-origin:50% 60%}
+#v-shoot .cover::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0005 0,#0000 22%,#0000 40%,#000c 100%),linear-gradient(90deg,#0007,#0000 65%);pointer-events:none;z-index:1}
+#v-shoot .cover .vt{background:none;border:0;color:#fff;text-shadow:0 2px 12px #0008;top:18px;right:16px;padding:0;font-size:clamp(30px,7vw,60px);z-index:2}
+#v-shoot .cover .vt small{color:#ffd9cf}
+#v-shoot .cover .stamp{z-index:2}
+#v-shoot .cover .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(18px,env(safe-area-inset-left,0px)) 26px;border:0;margin:0;color:#fff}
+#v-shoot .cover .cap b{font:800 clamp(42px,11vw,112px)/.98 var(--min);max-width:11ch;margin:8px 0 0;text-shadow:0 2px 24px #0006;color:#fff}
+#v-shoot .cover .cap p{margin:14px 0 0;max-width:34ch;font-size:17px}
+#v-shoot .cover .cap .mono{color:#fff;opacity:.9}
+.cmeta{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:10px;border-top:1px solid #fff6;color:#fff}
+.scr{display:inline-flex;align-items:center;gap:8px}
+.scr i{width:1px;height:28px;background:#fff;animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:760px){#v-shoot .cover{margin:0;height:min(78svh,720px)}}
+/* scrolling band */
+.band{border-block:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)))}
+.band>div{display:inline-flex;animation:mq 42s linear infinite;font:800 clamp(22px,5vw,40px)/1 var(--min)}
+.band span{padding-right:28px;display:inline-block}
+.band em{font-style:normal;color:var(--acc);font-size:.55em;vertical-align:middle;margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(min-width:760px){.band{margin:0}}
+/* Right now + setup: the one boxed object, offset vermilion shadow */
+.now{border:1px solid var(--ink);box-shadow:6px 6px 0 var(--acc);background:var(--paper);margin-top:30px}
+.now-q{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.now-c button{background:none;border-color:var(--edge)}
+.now-set div{border-bottom:1px solid var(--line)}
+.now-set .k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.setupw{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);background:none}
+.setup summary .cnt,.reset li::before{font-family:var(--mono)}
+.reset{border:0;border-top:1px solid var(--ink);background:none;padding:14px 0 6px}
+.reset li::before{border:0;color:var(--acc);font-size:22px;width:auto;height:auto;content:"0" counter(r)}
+.hint{border:0;border-left:2px solid var(--acc);background:none}
+/* film-box tiles (scene grid, gallery rail) */
+.tile .print,.mini>img,.mini>svg{background:var(--paper);border:1px solid var(--ink);padding:8px;box-shadow:4px 4px 0 var(--ink);transform:none}
+.tile{transition:transform .3s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile .num{font:700 11px/1 var(--mono);letter-spacing:.05em;min-width:0;height:auto;padding:6px 7px;top:14px;left:14px;background:var(--acc)}
+.tile .num::before{content:"No."}
+.tile b{font-size:21px;border-bottom:1px solid var(--line)}
+.tile span:not(.num){font-size:14px}
+/* settings grid: ledger, mono labels */
+.set{border:0;border-block:1px solid var(--ink);background:none}
+.set>div{border-color:var(--line)!important;background:none}
+.set .k{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.set .v{font-size:clamp(20px,5vw,26px)}
+/* panels, boxes, accordions: flat on paper */
+.panel,.box,details.fix,.lab-rec,.notes>div{background:none!important;border:0!important;box-shadow:none!important}
+.panel,.box{border-top:1px solid var(--ink)!important;padding:14px 0!important;margin:18px 0}
+details.fix{border-bottom:1px solid var(--line)!important}
+details.fix summary{min-height:52px}
+.try{background:none;border:0;border-left:2px solid var(--acc);padding:4px 0 4px 16px}
+.local{background:none;border:0;border-left:2px solid var(--blue);padding:4px 0 4px 14px}
+.lab-rec{border-top:1px solid var(--ink)!important;box-shadow:6px 6px 0 var(--acc)!important;border:1px solid var(--ink)!important;background:var(--paper)!important;padding:14px!important}
+/* gallery cards */
+.gc{border:1px solid var(--ink)!important;box-shadow:5px 5px 0 var(--ink)!important;background:var(--paper)!important}
+.how{background:var(--ink);color:var(--bg)}
+/* sliders (Look preview) */
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+/* pack checklist tags in mono */
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.foot{font-size:13px;border-top:1px solid var(--ink);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.band>div,.scr i{animation:none}#v-shoot .cover .art{transform:none}}
+/* B layer, pass 2: unboxed controls */
+.seg,.lab-tabs{border:0;border-bottom:1px solid var(--line);background:none}
+.seg button,.lab-tabs button{background:none;color:var(--mute);border:0!important;border-bottom:2px solid transparent!important;font-weight:700}
+.seg button[aria-pressed=true],.lab-tabs button[aria-pressed=true],.lab-tabs button[aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--acc)!important}
+.ctl .bb#lang{border:0;background:none;font:700 13px var(--mono);letter-spacing:.05em;text-decoration:underline;text-underline-offset:4px}
+.bar .bb.chip,.bar .bb.thm,.bar #back{border-color:transparent;background:none}
+.bar .bb.chip{border-bottom:1px dotted var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.tile .num{display:block;white-space:nowrap;width:auto}
+.tri{border:0;border-block:1px solid var(--ink)}
+.tri div{background:none}
+.tri div+div{border-left-color:var(--line)}
+.sealc div{background:none;border:0;border-top:2px solid var(--line);padding:10px 0}
+.sealc .no{border-top-color:var(--acc)}.sealc .yes{border-top-color:var(--blue)}
+.lab-pk button,.lab-up{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.cards svg{border-color:var(--ink)}
+.opt{border-radius:0}
+@media(max-width:599px){.bar h1 .t2{display:none}}
+#v-shoot .cover{height:calc(100svh - 176px);min-height:480px}
+body.hc #v-shoot .cover{height:calc(100svh - 176px)}
+:root:lang(zh-Hant) #v-shoot .cover .cap b{font-size:clamp(34px,9vw,84px);line-height:1.1;max-width:9em}
+/* B layer, pass 3: per-page pieces */
+.view>.band{margin-top:6px;margin-bottom:6px}
+.mixer{display:grid;gap:16px;margin:10px 0 6px}
+.mx-pic{position:relative;border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--paper);padding:8px}
+.mx-pic svg{display:block;width:100%;height:auto}
+.mx-tag{position:absolute;top:16px;left:16px;background:var(--ink);color:var(--bg);padding:5px 8px}
+.mx-tag.off{background:var(--acc);color:#fff}
+.ax{border-top:1px solid var(--ink);padding:10px 0 2px}
+.ax .row{display:flex;justify-content:space-between;align-items:baseline}
+.ax .row b{font:800 20px var(--min)}
+.ax .row .mono{color:var(--acc-ink);font-size:14px}
+.ax input{width:100%;margin:6px 0 0}
+.ends{display:flex;justify-content:space-between;color:var(--mute)}
+.mx-say{margin:0;border-left:2px solid var(--acc);padding:2px 0 2px 14px}
+@media(min-width:900px){.mixer{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:16px 32px}.mx-say{grid-column:2}}
+.gtry{margin:10px 0 18px}
+.gtry-ph{position:relative;border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--paper);padding:8px;margin-bottom:10px}
+.gtry-ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.gtry-ph svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.cards{counter-reset:cd}
+.cards>div{counter-increment:cd;position:relative;border-top:1px solid var(--ink)}
+.cards>div::before{content:"0" counter(cd);display:block;font:700 34px/1 var(--mono);color:var(--acc);margin:12px 0 4px}
+.cards svg{box-shadow:4px 4px 0 var(--ink)}
+.sims{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px calc(-1*max(18px,env(safe-area-inset-left,0px))) 0;padding:6px max(18px,env(safe-area-inset-left,0px)) 16px}
+.sims::-webkit-scrollbar{display:none}
+.sim{flex:0 0 min(78%,300px);scroll-snap-align:start;border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--paper);padding:14px}
+.sim .mono{color:var(--acc-ink)}
+.sim b{display:block;font:800 21px/1.2 var(--min);margin:6px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sim p{margin:0;font-size:15px}
+.proute{margin:8px 0 18px;border-block:1px solid var(--ink);padding:12px 0}
+.proute .row{display:flex;justify-content:space-between}
+.proute .row .mono:last-child{color:var(--acc-ink);font-size:14px}
+.pbar{height:2px;background:var(--line);position:relative;margin:10px 0}
+.pbar i{position:absolute;inset:0 auto 0 0;background:var(--acc);transition:width .5s}
+.pstops{display:flex;justify-content:space-between;color:var(--mute)}
+.pstops span::before{content:"";display:block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--edge);margin:0 auto 4px;background:var(--bg);transition:background .3s}
+.pstops span.on{color:var(--ink)}.pstops span.on::before{background:var(--acc);border-color:var(--acc)}
+.sprog{margin:12px 0 0}
+.sprog .mono{color:var(--mute)}
+.sprog .pbar{margin:8px 0 0}
+.ax .row .mono,.mx-tag{text-transform:none}
+
+/* Frame tab: real example photo with the diagram pinned on it */
+.fph{position:relative;margin-top:10px}
+.fph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 1px 0 var(--line)}
+.cards .fph svg{position:absolute;left:8px;top:8px;width:28%;margin:0;opacity:.94;box-shadow:3px 3px 0 var(--ink)}
+.fph small{display:block;margin-top:4px;font-size:11px;color:var(--mute);text-transform:none}
+
+/* Mood board: pasted prints on the paper, no boxes */
+.insp{margin:44px 0 20px;border-top:1px solid var(--ink);padding-top:14px}
+.insp h3{font:800 clamp(24px,6vw,40px)/1.15 var(--min);margin:6px 0 4px}
+.insp .ib{columns:2 160px;column-gap:16px;margin-top:18px}
+.insp figure{break-inside:avoid;margin:0 0 22px;transform:rotate(var(--r))}
+.insp img{display:block;width:100%;height:auto;background:var(--panel);box-shadow:0 1px 0 var(--line),3px 3px 0 rgba(0,0,0,.08);border:5px solid var(--bg)}
+.insp figcaption{padding:6px 2px 0;line-height:1.35}
+.insp figcaption b{display:block;font:700 15px/1.35 var(--min)}
+.insp figcaption .mono{font-size:11px;color:var(--mute);text-transform:none}
+@media(min-width:820px){.insp .ib{columns:3}}
+@media(min-width:1200px){.insp .ib{columns:4}}
+@media(prefers-reduced-motion:reduce){.insp figure{transform:none}}
+@media(max-width:380px){.clk{display:none}}
+
 </style>
 </head>
 <body>
@@ -420,6 +588,7 @@ table.lens2 td:first-child{font-weight:700;color:var(--mute);width:32%}
 <button class="bb" id="back" type="button" hidden></button>
 <span class="seal" aria-hidden="true"><span>写</span><span>真</span><span>手</span><span>帖</span></span>
 <h1 id="bar-t"></h1>
+<span class="clk mono" id="clk" aria-hidden="true"></span>
 <button class="bb chip" id="chip" type="button" aria-label="Show settings"></button>
 <button class="bb" id="prev" type="button" hidden aria-label="Previous scene">‹</button>
 <button class="bb" id="next" type="button" hidden aria-label="Next scene">›</button>
@@ -605,6 +774,8 @@ const ANG=[
 [L('Through or past','穿過或擦過'),L('Shoot past a shoulder, a window edge, a branch. A blurry foreground adds depth and that "remembered" feeling.','擦過肩膀、窗框、樹枝拍攝。模糊前景增加層次和「回憶」的感覺。')]
 ];
 
+const FPH=[['f_thirds','Max Böhme'],['f_space','jegal gihwan'],['f_frame','Caleb Jack'],['f_lines','Terumi Tokino'],['f_person','Julien'],['f_wait','Matthew Jackson']];
+
 const LEV=[
 [L('White balance shift','白平衡微調'),L('Choose a WB, press MENU/OK, then move toward R (red) and away from B (blue). Warmer = nostalgic. Start R+2, B−2.','選好白平衡後按 MENU/OK，向 R（紅）移、遠離 B（藍）。越暖越懷舊。由 R+2、B−2 開始。'),'IMAGE QUALITY SETTING > WHITE BALANCE'],
 [L('Highlights & shadows','亮部與暗部'),L('Lower both (−1 to −2) and the picture gets softer, like an old print where nothing is harsh.','兩者調低（−1 至 −2），畫面變柔，像舊相片沒有刺眼的對比。'),'TONE CURVE (−2 to +4)'],
@@ -776,7 +947,7 @@ h:[L('In December the sun stays low all day: shoot with it to the side for long 
 w:L('Side light shows texture in the stone walls. Nostalgic Neg makes the honey-coloured stone glow.','側光顯出石牆質感。Nostalgic Neg 令蜜色石頭發光。')}
 ];
 
-const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan'},uk:{rain:'bus',arch:'terraces',night:'thames',walk:'village',overcast:'village'}};
+const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru',indoor:'j_cafe',move:'j_shinkansen',sun:'j_ninen'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan',night:'h_neonbus',walk:'h_tramstreet',rain:'h_rain',sun:'h_dusk'},uk:{rain:'bus',arch:'terraces',night:'u_neonalley',walk:'u_edinburgh',overcast:'village',indoor:'u_pub',move:'u_tube'}};
 const COV={jp:'biei',hk:'harbourphoto',uk:'thames'};
 const PHX={snow:'biei',night:'alley',arch:'inari',walk:'otaru',harbour:'harbourphoto',move:'tram',indoor:'chachaan',rain:'bus',overcast:'village',sun:'thames',family:'village'};
 
@@ -886,9 +1057,60 @@ _G('u_umbrella','uk','50230','Kevin Lang','',L('Umbrella in soft focus','柔焦�
  _R('A','150–200mm',L('widest','最大'),null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','AUTO','NOSTALGIC Neg.'),
  [L('Find a person with a bright umbrella 10m away.','找一個 10 米外撐鮮色雨傘的人。'),L('Zoom in and focus on the umbrella, not the background.','拉近對焦在雨傘上，不是背景。'),L('+⅓ keeps a grey day light and airy.','+⅓ 令陰天保持明亮輕盈。')],
  L('A long lens separates one person from a busy, grey city.','長焦把一個人從繁忙灰暗的城市中分離出來。'))
+,
+/* Dec 2026 additions: scene gaps */
+_G('j_cafe','jp','1650','Takafumi Yamashita','Fujifilm X-T3 · 24mm · f/6.4 · 1/125s · ISO 400',L('Quiet café by the window','窗邊安靜咖啡店'),L('Japanese café','日本咖啡店'),
+ _R('A','23mm','f/4',null,L('AUTO2 · min 1/60s','AUTO2 · 最慢 1/60 秒'),'+⅓','AUTO','CLASSIC Neg.'),
+ [L('Sit with the window to your side, not behind you.','坐在窗的側面，不要背向窗。'),L('+⅓ keeps the room bright; let the view outside go a little white.','+⅓ 令室內明亮；窗外稍白無妨。'),L('Keep the window frames straight: hold the camera level.','窗框要直：相機保持水平。')],
+ L('Indoors, window light does the work. Expose for the room, not the sky.','室內靠窗光。以室內曝光，不是以天空。')),
+_G('j_shinkansen','jp','1650','Fikri Rasyid','Sony A6000 · 35mm · f/1.8 · 1/400s · ISO 400',L('Shinkansen pulling in','新幹線進站'),L('JR station platform, Japan','日本 JR 月台'),
+ _R('S','35mm',null,'1/500',L('AUTO2','AUTO2'),'0','AUTO','PROVIA'),
+ [L('Stand behind the yellow line near the platform end.','在月台尾黃線後面站好。'),L('Use S mode at 1/500s so the nose stays sharp.','用 S 模式 1/500 秒，車頭才清晰。'),L('Set AF-C and half-press early so focus follows the train.','用 AF-C，提早半按，對焦會跟住列車。')],
+ L('A fast shutter freezes motion. The roof lines lead your eye to the train.','快快門凝住動態。月台頂的線條把視線帶到列車。')),
+_G('h_rain','hk','1650','Henry Martindale','',L('Umbrellas in heavy rain','大雨中的雨傘'),L('Hong Kong street','香港街頭'),
+ _R('A','35mm','f/4',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','AUTO','CLASSIC CHROME'),
+ [L('Shelter under an awning and shoot out into the rain.','在簷篷下避雨，向外拍雨景。'),L('Wait for a coloured umbrella to walk in front of the sign.','等一把彩色雨傘走到招牌前。'),L('1/250s or faster shows the rain as streaks, not a blur.','1/250 秒或更快，雨會變成一條條雨絲。')],
+ L('Rain softens a busy street. One colour against grey is the story.','雨令繁忙街道變柔和。灰中一點色就是故事。')),
+_G('u_pub','uk','1650','Mario Mesaglio','Nikon D7500 · 35mm · f/5 · 1/125s · ISO 800',L('Cosy pub, afternoon light','午後溫暖酒館'),L('London pub','倫敦酒館'),
+ _R('A','23mm','f/2.8',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'0','AUTO','NOSTALGIC Neg.'),
+ [L('Ask first, then shoot before the table fills up.','先問一聲，趁未坐滿就拍。'),L('Lowest f-number your zoom allows: gather light, keep ISO down.','用鏡頭最細 f 數：收更多光，ISO 保持低。'),L('Leave WB on AUTO so the warm lamps stay warm but not orange.','白平衡用 AUTO，燈光暖但不會太橙。')],
+ L('Dark wood and lamps look best a little dark. Don\'t brighten it into a canteen.','深色木與燈光略暗最好看。不要提亮到像飯堂。')),
+_G('u_tube','uk','1650','Belinda Fewings','Panasonic TZ70 · 1/15s · ISO 400',L('Tube train rushing in','地鐵列車飛馳入站'),L('London Underground platform','倫敦地鐵月台'),
+ _R('S','16mm',null,'1/15',L('AUTO2','AUTO2'),'0','AUTO','CLASSIC CHROME'),
+ [L('Stand well behind the yellow line and brace against a pillar.','站在黃線後很遠，靠住柱子。'),L('S mode, 1/15s: the platform stays sharp, the train streaks.','S 模式 1/15 秒：月台清晰，列車變拖影。'),L('Press as the first carriage passes you.','第一卡車廂經過時按快門。')],
+ L('Slow shutter + still camera = motion you can see. IBIS keeps the platform sharp.','慢快門加穩定相機 = 看得見的動感。機身防震令月台清晰。')),
+/* Dec 2026 batch 2 */
+_G('j_snowstation','jp','1650','lastmayday','',L('Local train in deep snow','大雪中的地方列車'),L('Hokkaido station','北海道車站'),
+ _R('A','16mm','f/8',null,L('AUTO1','AUTO1'),'+1','DAYLIGHT','CLASSIC CHROME'),
+ [L('Stand on the platform end and wait for the train to stop.','站在月台尾，等列車停定。'),L('Snow fools the meter: add +1 so it stays white, not grey.','雪地會騙測光：加 +1，雪才會白不會灰。'),L('Keep the roof line straight across the top.','月台頂的線要橫直。')],
+ L('Snow + one colour stripe = a quiet, simple frame. Bright exposure keeps it clean.','雪加一道色帶 = 安靜簡潔的畫面。曝光亮一點更乾淨。')),
+_G('j_swans','jp','50230','Kris Tian','',L('Whooper swans on a winter lake','冬湖上的大天鵝'),L('Hokkaido lake','北海道湖泊'),
+ _R('S','200–350mm',null,'1/1000',L('AUTO2','AUTO2'),'+⅔','DAYLIGHT','PROVIA'),
+ [L('Get low near the shore so the swans are at eye level.','在岸邊蹲低，與天鵝同一高度。'),L('Fast shutter for wings; AF-C keeps the nearest swan sharp.','快快門拍翅膀；AF-C 令最近的天鵝清晰。'),L('+⅔ stops white swans going grey against dark water.','+⅔ 令白天鵝在深色水面前不會變灰。')],
+ L('The long lens fills the frame from a distance, so the birds stay relaxed.','長焦遠距離填滿畫面，雀鳥不受驚擾。')),
+_G('j_gionnight','jp','1650','James Pere','',L('Back street after dark','入夜的橫街'),L('Kyoto back street','京都橫街'),
+ _R('A','23mm','f/2.8',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅔','AUTO','CLASSIC CHROME'),
+ [L('Find a lane where lamps light the ground.','找一條燈光照在地面的小巷。'),L('−⅔ keeps the night dark and the lamps from blowing out.','−⅔ 保持夜色，燈不會過曝。'),L('Wait for one walker to pass under a lamp.','等一個行人走過燈下。')],
+ L('Shadows make a night street feel like night. Do not brighten it to daytime.','陰影令夜街有夜的感覺。不要提亮成白天。')),
+_G('h_taxi','hk','1650','John Mukiibi Elijah','',L('Red taxi on a busy corner','繁忙街角的紅的士'),L('Hong Kong street','香港街頭'),
+ _R('S','23mm',null,'1/500',L('AUTO2','AUTO2'),'0','AUTO','CLASSIC CHROME'),
+ [L('Pre-focus on the spot where the taxi will turn.','預先對焦在的士轉彎的位置。'),L('1/500s freezes the car; use burst (CH) for a few tries.','1/500 秒凝住車輛；用連拍 (CH) 多試幾張。'),L('Let the signs fill the top of the frame.','讓招牌填滿畫面上方。')],
+ L('One red object in a busy scene pulls the eye straight to it.','繁忙畫面中一件紅色物件，會直接吸住視線。')),
+_G('h_tramlines','hk','50230','HANVIN CHEONG','',L('Tram street, stacked signs','電車路與層層招牌'),L('North Point','北角'),
+ _R('A','100–150mm','f/8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'0','AUTO','CLASSIC Neg.'),
+ [L('Stand on a footbridge or at the tram stop island.','站在天橋或電車站安全島上。'),L('Zoom in: the long lens squeezes the buildings together.','拉近：長焦把建築壓在一起。'),L('Wait for a tram to sit in the middle of the frame.','等一架電車停在畫面中間。')],
+ L('Telephoto compression makes Hong Kong look even denser.','長焦壓縮令香港看起來更密。')),
+_G('u_busblur','uk','1650','Bryan Brittos','',L('Buses blurring past','巴士飛馳而過'),L('London street','倫敦街頭'),
+ _R('S','16mm',null,'1/8',L('AUTO1','AUTO1'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Lean on a lamp post or wall to keep still.','靠住燈柱或牆，保持穩定。'),L('S mode at 1/8s: buildings sharp, buses streak.','S 模式 1/8 秒：建築清晰，巴士變拖影。'),L('Shoot as the bus fills one side of the frame.','巴士佔滿畫面一邊時按快門。')],
+ L('Slow shutter shows the city moving around a still street.','慢快門令城市在靜止的街道旁流動。')),
+_G('u_stpauls','uk','1650','SALEH','',L("St Paul's at blue hour",'藍調時刻的聖保羅'),L("St Paul's, London",'倫敦 聖保羅座堂'),
+ _R('A','23mm','f/4',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Find a straight path or bridge that points at the dome.','找一條直指圓頂的路或橋。'),L('Stand in the centre so the railings lead to the dome.','站在中間，讓欄杆引向圓頂。'),L('Go 20 minutes after sunset for the deep blue sky.','日落後 20 分鐘去，天空最藍。')],
+ L('Symmetry + leading lines + blue hour = a calm, classic city shot.','對稱加引導線加藍調時刻 = 平靜經典的城市照。'))
 );
 for(const g of G)if(!g.l)g.l='1650';
-const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11});
+const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11,j_cafe:8,j_shinkansen:11,h_rain:8,u_pub:6,u_tube:7,j_snowstation:13,j_swans:12,j_gionnight:4,h_taxi:11,h_tramlines:11,u_busblur:7,u_stpauls:6});
 
 /* ---- People shots: one-person portraits, groups, selfies, everyday moments (Unsplash, Dec 2026) ---- */
 G.push(
@@ -1295,11 +1517,98 @@ const jumpClick=e=>{const a=e.target.closest('[data-jump]');if(!a)return false;
  const [tab,id]=a.dataset.jump.split(':');go(tab);
  setTimeout(()=>{const el=$(id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);return true};
 
+/* ---- Mockup B pieces for every tab: scrolling band, exposure mixer, grid try-on, pack route, scene progress ---- */
+const band=words=>`<div class="band" aria-hidden="true"><div>${[0,1].map(()=>`<span>${words.map(([j,e,z])=>`${j} <em>●</em> ${lang==='z'?z:e} <em>●</em>`).join(' ')}</span>`).join('')}</div></div>`;
+
+/* Basics: three sliders, one picture. Each stop away from f/8 · 1/125 · ISO 400 changes brightness. */
+const MXA=[2.8,4,5.6,8,11,16],MXS=['1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8','1/4'],MXI=[160,200,400,800,1600,3200,6400,12800];
+let mx={a:3,s:3,i:2};
+const mixer=()=>`<div class="mixer" id="mixer"><div class="mx-pic"><svg viewBox="0 0 320 200" aria-hidden="true">
+<defs><filter id="mxb"><feGaussianBlur id="mxbg" stdDeviation="0"/></filter><filter id="mxm"><feGaussianBlur id="mxmv" stdDeviation="0 0"/></filter>
+<pattern id="mxn" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="none"/><circle cx="1" cy="2" r=".8" fill="#fff"/><circle cx="4" cy="5" r=".7" fill="#000"/><circle cx="5" cy="1" r=".6" fill="#fff"/></pattern></defs>
+<g id="mxall"><g filter="url(#mxb)"><rect width="320" height="200" fill="#9fb6c8"/><rect y="120" width="320" height="80" fill="#e8ecef"/>${[30,62,94,230,262,294].map((x,i)=>`<path d="M${x} 125 l-14 0 l14 -${40+i%3*12} l14 ${40+i%3*12}z" fill="#2f4a3c"/>`).join('')}<circle cx="250" cy="44" r="16" fill="#fff6d8"/></g>
+<g filter="url(#mxm)"><circle cx="160" cy="92" r="13" fill="#2a1f1a"/><path d="M144 108h32l6 52h-44z" fill="#c13b22"/><rect x="146" y="160" width="10" height="26" fill="#2a1f1a"/><rect x="164" y="160" width="10" height="26" fill="#2a1f1a"/></g></g>
+<rect id="mxnoise" width="320" height="200" fill="url(#mxn)" opacity="0"/></svg><span class="mono mx-tag" id="mxtag"></span></div>
+<div class="mx-ax">${[['a',L('Aperture','光圈'),L('More blur','背景更朦'),L('All sharp','全部清楚'),MXA.length],['s',L('Shutter','快門'),L('Freeze','凝住'),L('Motion blur','動態模糊'),MXS.length],['i',L('ISO','ISO'),L('Clean','乾淨'),L('Grainy','顆粒多'),MXI.length]].map(([k,n,a,b,len])=>`<div class="ax"><div class="row"><b>${t(n)}</b><span class="mono" id="mxv-${k}"></span></div><input type="range" min="0" max="${len-1}" step="1" value="${mx[k]}" data-mx="${k}" aria-label="${t(n)}"><div class="ends mono"><span>${t(a)}</span><span>${t(b)}</span></div></div>`).join('')}</div>
+<p class="mx-say" id="mxsay" aria-live="polite"></p></div>`;
+const mixDraw=()=>{const el=$('mixer');if(!el)return;
+ const ev=(mx.a-3)*-1+(mx.s-3)+(mx.i-2);/* stops brighter (+) or darker (−) than the middle */
+ const b=Math.min(2.4,Math.max(.15,Math.pow(2,ev*.45)));
+ $('mxall').style.filter=`brightness(${b.toFixed(2)})`;
+ $('mxbg').setAttribute('stdDeviation',Math.max(0,(3-mx.a)*1.6).toFixed(1));
+ $('mxmv').setAttribute('stdDeviation',`${Math.max(0,(mx.s-4)*2.2).toFixed(1)} 0`);
+ $('mxnoise').setAttribute('opacity',Math.max(0,(mx.i-3)*.09).toFixed(2));
+ $('mxv-a').textContent='f/'+MXA[mx.a];$('mxv-s').textContent=MXS[mx.s]+'s';$('mxv-i').textContent='ISO '+MXI[mx.i];
+ const r=Math.round(ev);$('mxtag').textContent=r===0?t(L('Just right','剛好')):(r>0?'+':'−')+Math.abs(r)+' '+t(L(Math.abs(r)===1?'stop':'stops','級'));
+ $('mxtag').classList.toggle('off',r!==0);
+ $('mxsay').textContent=r===0?t(L('Balanced. Now each slider trades one look for another: move one, then fix the brightness with another.','平衡了。每條滑桿都是取捨：移動一條，再用另一條補回亮度。')):r>0?t(L('Too bright. Close the aperture, use a faster shutter or a lower ISO.','太亮。收細光圈、用較快的快門或降低 ISO。')):t(L('Too dark. Open the aperture, slow the shutter or raise ISO: each has a side effect.','太暗。開大光圈、放慢快門或提高 ISO：每個都有副作用。'))};
+
+/* Frame: try the grid on a real photo */
+let gridMode='thirds';
+const gridTry=()=>`<div class="gtry"><div class="gtry-ph"><img src="photos/${COV[ctry]}.jpg" alt="" loading="lazy"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true" id="gsvg"></svg></div>
+<div class="seg" role="group">${[['thirds',L('Thirds','三分法')],['lines',L('Leading lines','引導線')],['center',L('Centre','置中')],['none',L('Off','關')]].map(([k,n])=>`<button type="button" data-grid="${k}" aria-pressed="${gridMode===k}">${t(n)}</button>`).join('')}</div></div>`;
+const gridDraw=()=>{const s=$('gsvg');if(!s)return;const c='stroke="#fff" stroke-width="1.2" vector-effect="non-scaling-stroke"';
+ s.innerHTML=gridMode==='thirds'?`<g ${c} stroke-dasharray="4 4"><line x1="100" y1="0" x2="100" y2="200"/><line x1="200" y1="0" x2="200" y2="200"/><line x1="0" y1="66.7" x2="300" y2="66.7"/><line x1="0" y1="133.3" x2="300" y2="133.3"/></g>${[[100,66.7],[200,66.7],[100,133.3],[200,133.3]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#c13b22" stroke-width="2"/>`).join('')}`
+ :gridMode==='lines'?`<g ${c}><line x1="0" y1="200" x2="150" y2="110"/><line x1="300" y1="200" x2="150" y2="110"/></g><circle cx="150" cy="110" r="6" fill="#c13b22"/>`
+ :gridMode==='center'?`<g ${c}><line x1="150" y1="0" x2="150" y2="200"/><line x1="0" y1="100" x2="300" y2="100"/></g><rect x="110" y="70" width="80" height="60" fill="none" stroke="#c13b22" stroke-width="2"/>`:'';
+ document.querySelectorAll('[data-grid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.grid===gridMode))};
+
+/* Pack: the route from home to the field, filling as you tick */
+const packRoute=()=>`<div class="proute"><div class="row"><span class="mono" id="prt"></span><span class="mono" id="prp"></span></div><div class="pbar"><i id="prb"></i></div><div class="pstops mono">${[L('Home','家'),L('Bag','袋'),L('Out','出發'),L('Snow','雪地'),L('Back','回程')].map(x=>`<span>${t(x)}</span>`).join('')}</div></div>`;
+const packDraw=()=>{const el=$('prb');if(!el)return;const all=[...document.querySelectorAll('#v-pack .ck input')],n=all.filter(x=>x.checked).length,p=all.length?Math.round(n/all.length*100):0;
+ el.style.width=p+'%';$('prt').textContent=t(L('Ready','準備好'))+` ${n} / ${all.length}`;$('prp').textContent=p+'%';
+ document.querySelectorAll('.pstops span').forEach((s,i)=>s.classList.toggle('on',p>=i*25))};
+
+/* Scene: stop n of N, like a player */
+const sceneProg=(i,n)=>`<div class="sprog"><span class="mono">${t(L('Scene','場景'))} ${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span><div class="pbar"><i style="width:${((i+1)/n*100).toFixed(1)}%"></i></div></div>`;
+
+const bxClick=e=>{const g=e.target.closest('[data-grid]');if(g){gridMode=g.dataset.grid;gridDraw();return true}return false};
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.mx;if(!k)return;mx[k]=+e.target.value;mixDraw()});
+
+/* ---- Mood board: extra Unsplash photos for ideas (no settings), Dec 2026 ---- */
+const INSP=[
+["i_bykprmvp", "jp", "Otaru canal, Hokkaido", "北海道 小樽運河", "KWON YOUN"],
+["i_nk6viyaa", "jp", "Caldera lake, Hokkaido", "北海道火山湖", "あま あわれ"],
+["i_urcinn3j", "jp", "Snowy volcano, Hokkaido", "北海道雪山", "Asmut Dante"],
+["i_bo1ut9hv", "jp", "Hokkaido snowfield", "北海道雪原", "Kris Tian"],
+["i_d1kzb41y", "jp", "Snow path, Hokkaido", "北海道雪路", "Kris Tian"],
+["i_ergo8myb", "jp", "Winter coast, Hokkaido", "北海道冬日海岸", "Yi Syuan Li"],
+["i_ts3loylx", "jp", "Night train in snow", "雪夜列車", "Julien"],
+["i_dnfo2lwy", "jp", "Local line in snow", "雪中地方線", "Sam Lee"],
+["i_tzi6nyew", "jp", "Kyoto lantern street", "京都燈籠街", "Jay"],
+["i_zu91c8hu", "jp", "Kyoto shopping street", "京都商店街", "CK Yeo"],
+["i_w5d96snd", "jp", "Lanterns, Kyoto", "京都燈籠", "Zhuojun Yu"],
+["i_ikx6ktfw", "jp", "Kyoto blue hour", "京都藍調時刻", "Bo Zhang"],
+["i_4lbjpp5y", "jp", "Pagoda street, Kyoto", "京都五重塔街", "Jaipreet Singh"],
+["i_q3pek1iq", "jp", "Deer on the street", "街上的鹿", "Ken Cheung"],
+["i_gkj2y3vd", "jp", "Rainy neon street", "雨夜霓虹街", "Evgeny Matveev"],
+["i_xnygk246", "jp", "Sunset walk", "日落散步", "PJH"],
+["i_ioxxi1ox", "jp", "Pink umbrella", "粉紅雨傘", "masahiro miyagi"],
+["i_zfk49cdu", "jp", "Mt Fuji through a window", "窗外富士山", "Florencia Gonzalez Bazzano"],
+["i_9lxdga51", "jp", "Round window", "圓窗", "Jay"],
+["i_cubrwjyx", "jp", "Torii tunnel", "鳥居隧道", "PJH"],
+["i_ddqkvaqb", "hk", "Neon after rain", "雨後霓虹", "Nic Low"],
+["i_rh249bev", "hk", "Junk boat, Victoria Harbour", "維港帆船", "Juliia Abramova"],
+["i_bmxib8mx", "hk", "Neon and minibus", "霓虹與小巴", "Jamie Street"],
+["i_5waengfx", "hk", "Tenement façade", "唐樓外牆", "Dynamic Wang"],
+["i_dmqhxxsq", "hk", "Bus and signs", "巴士與招牌", "Taso Katsionis"],
+["i_h4oqdixc", "hk", "Red taxis", "紅的士", "John Mukiibi Elijah"],
+["i_koopvksc", "uk", "Red-brick street, London", "倫敦紅磚街", "Jac Alexandru"],
+["i_ndl8pitt", "uk", "Underground sign, London", "倫敦地鐵標誌", "Ole Witt"],
+["i_ijenu3bq", "uk", "Curving street, London", "倫敦彎街", "Lex Brogan"],
+["i_bpitdngu", "uk", "Bus light trail, London", "倫敦巴士光軌", "Paolo Feser"],
+["i_y1tpanko", "all", "Diagonal light", "斜光", "Darya Azokhava"],
+["i_dky8oigp", "all", "Crossing shadows from above", "俯拍斑馬線影子", "Darya Azokhava"]
+];
+function insp(f){const ls=INSP.filter(x=>f==='all'||x[1]===f||x[1]==='all');if(!ls.length)return'';
+return `<section class="insp"><div class="hd2"><span class="mono">${t(L('Mood board','靈感牆'))} · ${ls.length}</span><h3>${t(L('More ideas to try','更多可以試的畫面'))}</h3><p class="sub">${t(L('No settings here: just looks and places to collect for your trip.','這裏沒有設定：只是收集旅程的畫面和地點。'))}</p></div><div class="ib">${ls.map((x,i)=>`<figure style="--r:${((i%5)-2)*.6}deg"><img src="photos/${x[0]}.jpg" alt="${x[2]}" loading="lazy" decoding="async"><figcaption><b>${t(L(x[2],x[3]))}</b><span class="mono">${x[4]} / Unsplash</span></figcaption></figure>`).join('')}</div></section>`}
+
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
-$('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div></div><div class="cap"><b>${t(UI.title)}</b><span>${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span></div>
+$('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div><div class="cap"><span class="mono">${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span><b>${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</b><p>${t(L('A pocket guide that turns the light in front of you into settings on your camera.','把眼前的光線，變成相機上的設定。'))}</p><div class="cmeta mono"><span class="scr"><i></i>${t(L('Scroll','向下'))}</span><span>${t(UI.title)}</span></div></div></div>
+<div class="band" aria-hidden="true"><div>${[0,1].map(()=>`<span>${[['光を読む','Read the light','讀光'],['撮る','Take the picture','拍下'],['思い出','Keep the memory','留住回憶']].map(([j,e,z])=>`${j} <em>●</em> ${lang==='z'?z:e} <em>●</em>`).join(' ')}</span>`).join('')}</div></div>
 ${nowCard()}
 ${setupCard()}
 <div class="sec2 rv"><h3>${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} →</button></div>
@@ -1316,7 +1625,7 @@ const ls_=list();let i=ls_.findIndex(x=>x.id===cur);if(i<0){i=0;cur=ls_[0].id}
 const sc=ls_[i],pv=ls_[(i+ls_.length-1)%ls_.length],nx=ls_[(i+1)%ls_.length];
 const vid=mode==='video',loc=LOC[sc.id]&&LOC[sc.id][ctry];
 $('v-scene').innerHTML=`<div class="scn"><div class="l">
-<div class="hero print">${phFor(sc)}</div>
+<div class="hero print">${phFor(sc)}</div>${sceneProg(i,ls_.length)}
 ${hd(`${t(ov(sc,'n'))}${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}`,t(ov(sc,'s')),'其の'+KN[i])}
 ${loc?`<div class="local"><b>${t(CT[ctry].n)}:</b> ${t(loc)}</div>`:''}
 </div><div class="r">
@@ -1342,7 +1651,7 @@ $('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe thr
 <div class="prog"><i id="gprog"></i></div>
 <div class="gal" id="gal">${gl.map((g,i)=>`<article class="gc"><div class="ph" role="button" tabindex="0" aria-label="${t(L('Flip for steps','翻轉看步驟'))}"><div class="fc"><div class="fr">${pic(g)}<span class="no">${KN[i]}</span><span class="fl">${t(L('Tap · steps','按 · 步驟'))} ↻</span></div><div class="bk"><b>${t(L('Do this','咁樣做'))}</b><ol>${g.h.map(x=>`<li>${t(x)}</li>`).join('')}</ol><span class="fl">↻</span></div></div></div><div class="bd"><span class="pl">${t(g.p)}</span><h4>${t(g.n)}</h4><div class="kv"><div><small>${t(L('Lens','焦距'))}</small><b>${t(key(g,['Zoom']))}</b></div><div><small>${t(L('Aperture','光圈'))}</small><b>${g.r.some(([k])=>k.e==='Aperture')?t(key(g,['Aperture'])):t(L('auto','自動'))}</b></div><div><small>${t(L('Shutter','快門'))}</small><b>${g.r.some(([k])=>k.e==='Shutter')?t(key(g,['Shutter'])):t(L('auto','自動'))}</b></div><div><small>ISO</small><b>${t(key(g,['ISO']))}</b></div></div><button class="how" type="button" data-g="${g.id}">${t(L('How to take it','點樣影'))}</button></div></article>`).join('')}</div>
 <p class="note">${G.some(g=>g.img)?'':t(L('Drawn placeholders for now: real photos drop into these same cards.','暫時用插畫代替：真實相片會放進同樣的卡片。'))}</p>`;
-gi=0;galUpd();
+$('v-photos').insertAdjacentHTML('beforeend',insp(f));gi=0;galUpd();
 const gal=$('gal');let tm,raf;const lean=()=>{raf=0;const gr=gal.getBoundingClientRect(),cx=gr.left+gr.width/2;for(const c of gal.children){const r=c.getBoundingClientRect();if(!r.width)continue;const d=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/r.width));c.style.transform=`rotate(${(d*2.2).toFixed(2)}deg) translateY(${(Math.abs(d)*8).toFixed(1)}px)`}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches){gal.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(lean)},{passive:true});requestAnimationFrame(lean)}
 gal.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=gal.querySelector('.gc');if(!c)return;gi=Math.round(gal.scrollLeft/(c.offsetWidth+16));galUpd()},60)},{passive:true});
 };
@@ -1369,11 +1678,12 @@ const VB=[
 ];
 const renderBasics=()=>{
 const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
-$('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the problem you see on the screen.','點選你在螢幕上看到的問題。')),'基本')+
+$('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the problem you see on the screen.','點選你在螢幕上看到的問題。')),'基本')+band([['光','Light','光'],['時','Time','時間'],['感度','Sensitivity','感光度']])+
 (mode==='video'?vb:'')+
 `${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
 <h3>${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
+<h3>${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
 <p>${t(L('Every brightness change costs something. Choose the side effect you mind least: on a still building, slow the shutter; with moving kids, raise ISO.','每次改變亮度都有代價。揀你最不介意的副作用：拍靜止建築就放慢快門；拍跑動的小朋友就提高 ISO。'))}</p>
 <div class="grid2"><div>
 <h3>${t(L('Your controls','你的按鈕'))}</h3>
@@ -1397,8 +1707,9 @@ $('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the probl
 };
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
-$('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図')+`
-<div class="cards">${COMP.map(([a,b],i)=>`<div>${dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
+$('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図')+band([['構図','Composition','構圖'],['間','Space','留白'],['線','Lines','線條']])+`
+<h3>${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
+<div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
 <h3>${t(L('Angles','角度'))}</h3>
 <div class="grid2"><div>${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div>
 <h3>${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
@@ -1422,7 +1733,7 @@ ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t
 <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v" style="font-size:19px">${t(v)}</span></div>`).join('')}</div>
 <p>${t(L('Tune one line at a time over a week of shooting. If skies feel too yellow, drop to R+1. If it feels dull, put Highlights back to 0. When it feels like yours, it is.','用一星期慢慢逐行調整。天空太黃就改 R+1；太悶就把亮部調回 0。覺得像你自己的，就是了。'))}</p>
 <h3>${t(L('Film simulations, explained','菲林模擬解說'))}</h3>
-${SIMS.map(([a,b])=>`<div class="box"><b>${a}</b><p style="margin:4px 0 0">${t(b)}</p></div>`).join('')}
+<div class="sims">${SIMS.map(([a,b],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b><p>${t(b)}</p></div>`).join('')}</div>
 </div></div>
 <div class="try"><b>${t(L('Try this','練習'))}:</b> ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
 };
@@ -1432,7 +1743,7 @@ const renderPack=()=>{
 const tagTxt=[L('to pack','待帶'),L('own','已有'),L('on list','清單內')];
 const care=CAREX[ctry],pre=ctry==='jp'?'c':ctry+'c';
 const wx={jp:L('Hokkaido often drops below 0°C. The camera usually still works, but batteries drain faster and the screen can respond slowly. That is a warning range, not a cliff.','北海道經常低於 0°C。相機通常仍能運作，但電池耗得快、螢幕可能反應慢。這是警示範圍，不是一過就壞。'),hk:L('Hong Kong\'s risk is humidity, not cold: sudden fogging and, over months, mould. A dry box at home is the single best protection.','香港的風險是潮濕而不是寒冷：鏡頭突然起霧，長期更會發霉。家中防潮箱是最好的保護。'),uk:L('The UK risk is steady drizzle. Light rain is fine with the hood on and a cloth in your pocket; heavier rain needs a cover.','英國的風險是長時間毛毛雨。小雨裝上遮光罩、帶塊布就夠；大雨要用防雨罩。')};
-$('v-pack').innerHTML=hd(t(L('Weather care','天氣護理'))+' · '+t(CT[ctry].n),'','支度')+`
+$('v-pack').innerHTML=hd(t(L('Weather care','天氣護理'))+' · '+t(CT[ctry].n),'','支度')+packRoute()+`
 ${SEALART}
 <div class="sealc">
 <div class="no"><b>${t(L('X-S20 body','X-S20 機身'))}</b>${t(L('Not weather sealed. Rated 0°C to 40°C.','沒有防滴防塵。官方操作溫度 0°C 至 40°C。'))}</div>
@@ -1468,6 +1779,7 @@ const sc=view==='scene';
 $('back').hidden=!sc&&view!=='photos';$('back').textContent=view==='photos'?t(L('‹ Shoot','‹ 拍攝')):t(UI.back);$('prev').hidden=!sc;$('next').hidden=!sc;
 $('bar-t').innerHTML=sc||view==='photos'?'':t(UI.title);
 reveal();
+mixDraw();gridDraw();packDraw();
 };
 const nr=$('noren');let first=true;
 const reveal=()=>{if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('rvon');const io=reveal.io||(reveal.io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'}));for(const el of document.querySelectorAll('.view:not([hidden]) .rv:not(.on),.view:not([hidden]) h3:not(.on)'))io.observe(el)};
@@ -1485,16 +1797,22 @@ document.documentElement.lang=lang==='z'?'zh-Hant':'en';
 $('t-foot').textContent=t(UI.foot);
 $('lang').textContent=t(UI.lang);
 $('back').textContent=t(UI.back);
-renderCtl();
+renderCtl();tickClk();
 $('tabs').innerHTML=UI.tabs.map(([v,i,n])=>`<button class="tab" type="button" data-v="${v}"><i aria-hidden="true">${i}</i><span>${t(n)}</span></button>`).join('');
 for(const k in VIEWS)if(k!=='scene')VIEWS[k]();
 route();
 };
 
+var TZ={jp:['Asia/Tokyo','Tokyo','東京'],hk:['Asia/Hong_Kong','Hong Kong','香港'],uk:['Europe/London','London','倫敦']};
+function tickClk(){if(typeof TZ==='undefined')return;const z=TZ[ctry]||TZ.jp,c=$('clk');if(!c)return;try{c.textContent=(lang==='z'?z[2]:z[1])+' '+new Intl.DateTimeFormat('en-GB',{timeZone:z[0],hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(_){c.textContent=''}}
+tickClk();setInterval(tickClk,20000);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+addEventListener('scroll',()=>{if(RM.matches||view!=='shoot')return;const im=document.querySelector('#v-shoot .cover img');if(!im)return;const h=innerHeight,y=scrollY;if(y<h)im.style.setProperty('--z',(1.12-Math.min(y/h,1)*.12).toFixed(3))},{passive:true});
 let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=document.body.classList;if(now<lk){ly=y;return}const d=y-ly;if(y<90){if(B.contains('hc')){B.remove('hc');lk=now+450}ly=y;return}if(d>12&&!B.contains('hc')){B.add('hc');lk=now+450}else if(d<-40&&B.contains('hc')){B.remove('hc');lk=now+450}if(Math.abs(d)>12)ly=y},{passive:true});
 document.addEventListener('click',e=>{
 if(nowClick(e))return;
 if(jumpClick(e))return;
+if(bxClick(e))return;
 if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}
@@ -1518,12 +1836,12 @@ if(id==='gprev'){galGo(-1);return}
 if(id==='gnext'){galGo(1);return}
 if(id==='thm'){theme=theme==='dark'?'light':'dark';ls.set('xs20-theme',theme);applyTheme();return}
 if(id==='lang'){lang=lang==='e'?'z':'e';ls.set('xs20-lang',lang);renderAll();return}
-if(id==='reset'){for(const k in ticks)if(!k.startsWith('su'))delete ticks[k];ls.set('xs20-ticks',JSON.stringify(ticks));renderPack()}
+if(id==='reset'){for(const k in ticks)if(!k.startsWith('su'))delete ticks[k];ls.set('xs20-ticks',JSON.stringify(ticks));renderPack();packDraw()}
 });
 document.addEventListener('change',e=>{
 const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
 ticks[k]=e.target.checked;ls.set('xs20-ticks',JSON.stringify(ticks));
-if(k.startsWith('su')){const c=document.querySelector('#setup .cnt');if(c)c.textContent=SETUP.filter((_,i)=>ticks['su'+i]).length+' / '+SETUP.length}
+packDraw();if(k.startsWith('su')){const c=document.querySelector('#setup .cnt');if(c)c.textContent=SETUP.filter((_,i)=>ticks['su'+i]).length+' / '+SETUP.length}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('open')){closeSheet();return}
 if(view==='photos'&&!$('sheet').classList.contains('open')){if(e.key==='ArrowLeft')galGo(-1);if(e.key==='ArrowRight')galGo(1);return}
