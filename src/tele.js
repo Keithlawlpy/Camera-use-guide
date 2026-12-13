@@ -11,7 +11,7 @@ why:L('A long lens squeezes distance: hills, buildings and crowds stack into fla
 ifs:[[L('Photo looks soft','相片唔夠銳'),L('use a faster shutter (1/500s) or rest on a wall; check focus landed on the detail','用更快快門（1/500 秒）或靠牆；檢查對焦是否落在細節上')],[L('Distant things look hazy','遠處朦朧'),L('that\'s air between you and them: shoot in the morning, or lean into it as atmosphere','那是空氣：早上拍，或當作氣氛')],[L('It won\'t focus','對唔到焦'),L('the 50-230 needs at least 1.1m: step back','50-230 最近要 1.1 米：退後一點')]]});
 for(const c in SCN){const a=SCN[c],i=a.indexOf('arch');if(!a.includes('far'))a.splice(i+1,0,'far')}
 if(typeof VR!=='undefined'&&!VR.far)VR.far={x:[[L('Aperture','光圈'),'f/8',''],[L('Stabiliser','防震'),'IBIS/OIS',L('Use a wall or tripod if you can','可以就靠牆或用腳架')]],t:L('Long-lens video shakes a lot handheld. Brace your elbows, or rest the camera, and keep clips short.','長焦錄影手持好易震。夾緊手肘或把相機放穩，片段拍短一點。')};
-if(typeof PHX!=='undefined')PHX.far='inari';
+if(typeof PHX!=='undefined'){PHX.far='j_fujipagoda';PH.jp.far='j_fujipagoda';PH.hk.far='p_hkzoom';PH.uk.far='u_stag'}
 /* what changes per scene with the 50-230 */
 const TELE={
 snow:{r:{Zoom:['100–230mm',L('Pick out one tree, fence or house','只拍一棵樹、一條圍欄或一間屋')],Aperture:['f/8',L('f/6.7 is the widest at 230mm','230mm 時最大只有 f/6.7')],ISO:[L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),L('Fast shutter beats shake','快門快過手震')]},t:L('Zoom in on one small subject in the white: the long lens flattens the hills into soft layers and makes very clean, minimal winter frames.','在一片白中只拍一個小主體：長焦把山丘壓成柔和的層次，畫面極簡乾淨。')},
