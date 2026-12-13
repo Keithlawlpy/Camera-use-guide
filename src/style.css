@@ -544,3 +544,9 @@ body.hc #v-shoot .cover{height:calc(100svh - 176px)}
 .sprog .mono{color:var(--mute)}
 .sprog .pbar{margin:8px 0 0}
 .ax .row .mono,.mx-tag{text-transform:none}
+
+/* Frame tab: real example photo with the diagram pinned on it */
+.fph{position:relative;margin-top:10px}
+.fph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 1px 0 var(--line)}
+.cards .fph svg{position:absolute;left:8px;top:8px;width:28%;margin:0;opacity:.94;box-shadow:3px 3px 0 var(--ink)}
+.fph small{display:block;margin-top:4px;font-size:11px;color:var(--mute);text-transform:none}

@@ -203,7 +203,7 @@ const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
 $('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図')+band([['構図','Composition','構圖'],['間','Space','留白'],['線','Lines','線條']])+`
 <h3>${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
-<div class="cards">${COMP.map(([a,b],i)=>`<div>${dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
+<div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
 <h3>${t(L('Angles','角度'))}</h3>
 <div class="grid2"><div>${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div>
 <h3>${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>

@@ -125,7 +125,36 @@ _G('u_pub','uk','1650','Mario Mesaglio','Nikon D7500 · 35mm · f/5 · 1/125s ·
 _G('u_tube','uk','1650','Belinda Fewings','Panasonic TZ70 · 1/15s · ISO 400',L('Tube train rushing in','地鐵列車飛馳入站'),L('London Underground platform','倫敦地鐵月台'),
  _R('S','16mm',null,'1/15',L('AUTO2','AUTO2'),'0','AUTO','CLASSIC CHROME'),
  [L('Stand well behind the yellow line and brace against a pillar.','站在黃線後很遠，靠住柱子。'),L('S mode, 1/15s: the platform stays sharp, the train streaks.','S 模式 1/15 秒：月台清晰，列車變拖影。'),L('Press as the first carriage passes you.','第一卡車廂經過時按快門。')],
- L('Slow shutter + still camera = motion you can see. IBIS keeps the platform sharp.','慢快門加穩定相機 = 看得見的動感。機身防震令月台清晰。'))
+ L('Slow shutter + still camera = motion you can see. IBIS keeps the platform sharp.','慢快門加穩定相機 = 看得見的動感。機身防震令月台清晰。')),
+/* Dec 2026 batch 2 */
+_G('j_snowstation','jp','1650','lastmayday','',L('Local train in deep snow','大雪中的地方列車'),L('Hokkaido station','北海道車站'),
+ _R('A','16mm','f/8',null,L('AUTO1','AUTO1'),'+1','DAYLIGHT','CLASSIC CHROME'),
+ [L('Stand on the platform end and wait for the train to stop.','站在月台尾，等列車停定。'),L('Snow fools the meter: add +1 so it stays white, not grey.','雪地會騙測光：加 +1，雪才會白不會灰。'),L('Keep the roof line straight across the top.','月台頂的線要橫直。')],
+ L('Snow + one colour stripe = a quiet, simple frame. Bright exposure keeps it clean.','雪加一道色帶 = 安靜簡潔的畫面。曝光亮一點更乾淨。')),
+_G('j_swans','jp','50230','Kris Tian','',L('Whooper swans on a winter lake','冬湖上的大天鵝'),L('Hokkaido lake','北海道湖泊'),
+ _R('S','200–350mm',null,'1/1000',L('AUTO2','AUTO2'),'+⅔','DAYLIGHT','PROVIA'),
+ [L('Get low near the shore so the swans are at eye level.','在岸邊蹲低，與天鵝同一高度。'),L('Fast shutter for wings; AF-C keeps the nearest swan sharp.','快快門拍翅膀；AF-C 令最近的天鵝清晰。'),L('+⅔ stops white swans going grey against dark water.','+⅔ 令白天鵝在深色水面前不會變灰。')],
+ L('The long lens fills the frame from a distance, so the birds stay relaxed.','長焦遠距離填滿畫面，雀鳥不受驚擾。')),
+_G('j_gionnight','jp','1650','James Pere','',L('Back street after dark','入夜的橫街'),L('Kyoto back street','京都橫街'),
+ _R('A','23mm','f/2.8',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅔','AUTO','CLASSIC CHROME'),
+ [L('Find a lane where lamps light the ground.','找一條燈光照在地面的小巷。'),L('−⅔ keeps the night dark and the lamps from blowing out.','−⅔ 保持夜色，燈不會過曝。'),L('Wait for one walker to pass under a lamp.','等一個行人走過燈下。')],
+ L('Shadows make a night street feel like night. Do not brighten it to daytime.','陰影令夜街有夜的感覺。不要提亮成白天。')),
+_G('h_taxi','hk','1650','John Mukiibi Elijah','',L('Red taxi on a busy corner','繁忙街角的紅的士'),L('Hong Kong street','香港街頭'),
+ _R('S','23mm',null,'1/500',L('AUTO2','AUTO2'),'0','AUTO','CLASSIC CHROME'),
+ [L('Pre-focus on the spot where the taxi will turn.','預先對焦在的士轉彎的位置。'),L('1/500s freezes the car; use burst (CH) for a few tries.','1/500 秒凝住車輛；用連拍 (CH) 多試幾張。'),L('Let the signs fill the top of the frame.','讓招牌填滿畫面上方。')],
+ L('One red object in a busy scene pulls the eye straight to it.','繁忙畫面中一件紅色物件，會直接吸住視線。')),
+_G('h_tramlines','hk','50230','HANVIN CHEONG','',L('Tram street, stacked signs','電車路與層層招牌'),L('North Point','北角'),
+ _R('A','100–150mm','f/8',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'0','AUTO','CLASSIC Neg.'),
+ [L('Stand on a footbridge or at the tram stop island.','站在天橋或電車站安全島上。'),L('Zoom in: the long lens squeezes the buildings together.','拉近：長焦把建築壓在一起。'),L('Wait for a tram to sit in the middle of the frame.','等一架電車停在畫面中間。')],
+ L('Telephoto compression makes Hong Kong look even denser.','長焦壓縮令香港看起來更密。')),
+_G('u_busblur','uk','1650','Bryan Brittos','',L('Buses blurring past','巴士飛馳而過'),L('London street','倫敦街頭'),
+ _R('S','16mm',null,'1/8',L('AUTO1','AUTO1'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Lean on a lamp post or wall to keep still.','靠住燈柱或牆，保持穩定。'),L('S mode at 1/8s: buildings sharp, buses streak.','S 模式 1/8 秒：建築清晰，巴士變拖影。'),L('Shoot as the bus fills one side of the frame.','巴士佔滿畫面一邊時按快門。')],
+ L('Slow shutter shows the city moving around a still street.','慢快門令城市在靜止的街道旁流動。')),
+_G('u_stpauls','uk','1650','SALEH','',L("St Paul's at blue hour",'藍調時刻的聖保羅'),L("St Paul's, London",'倫敦 聖保羅座堂'),
+ _R('A','23mm','f/4',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'−⅓','AUTO','CLASSIC CHROME'),
+ [L('Find a straight path or bridge that points at the dome.','找一條直指圓頂的路或橋。'),L('Stand in the centre so the railings lead to the dome.','站在中間，讓欄杆引向圓頂。'),L('Go 20 minutes after sunset for the deep blue sky.','日落後 20 分鐘去，天空最藍。')],
+ L('Symmetry + leading lines + blue hour = a calm, classic city shot.','對稱加引導線加藍調時刻 = 平靜經典的城市照。'))
 );
 for(const g of G)if(!g.l)g.l='1650';
-const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11,j_cafe:8,j_shinkansen:11,h_rain:8,u_pub:6,u_tube:7});
+const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11,j_cafe:8,j_shinkansen:11,h_rain:8,u_pub:6,u_tube:7,j_snowstation:13,j_swans:12,j_gionnight:4,h_taxi:11,h_tramlines:11,u_busblur:7,u_stpauls:6});
