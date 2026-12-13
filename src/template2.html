@@ -96,6 +96,7 @@ const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k
 
 /*NOW*/
 /*SETUP*/
+/*BX*/
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
@@ -118,7 +119,7 @@ const ls_=list();let i=ls_.findIndex(x=>x.id===cur);if(i<0){i=0;cur=ls_[0].id}
 const sc=ls_[i],pv=ls_[(i+ls_.length-1)%ls_.length],nx=ls_[(i+1)%ls_.length];
 const vid=mode==='video',loc=LOC[sc.id]&&LOC[sc.id][ctry];
 $('v-scene').innerHTML=`<div class="scn"><div class="l">
-<div class="hero print">${phFor(sc)}</div>
+<div class="hero print">${phFor(sc)}</div>${sceneProg(i,ls_.length)}
 ${hd(`${t(ov(sc,'n'))}${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}`,t(ov(sc,'s')),'其の'+KN[i])}
 ${loc?`<div class="local"><b>${t(CT[ctry].n)}:</b> ${t(loc)}</div>`:''}
 </div><div class="r">
@@ -171,11 +172,12 @@ const VB=[
 ];
 const renderBasics=()=>{
 const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
-$('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the problem you see on the screen.','點選你在螢幕上看到的問題。')),'基本')+
+$('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the problem you see on the screen.','點選你在螢幕上看到的問題。')),'基本')+band([['光','Light','光'],['時','Time','時間'],['感度','Sensitivity','感光度']])+
 (mode==='video'?vb:'')+
 `${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
 <h3>${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
+<h3>${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
 <p>${t(L('Every brightness change costs something. Choose the side effect you mind least: on a still building, slow the shutter; with moving kids, raise ISO.','每次改變亮度都有代價。揀你最不介意的副作用：拍靜止建築就放慢快門；拍跑動的小朋友就提高 ISO。'))}</p>
 <div class="grid2"><div>
 <h3>${t(L('Your controls','你的按鈕'))}</h3>
@@ -199,7 +201,8 @@ $('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the probl
 };
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
-$('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図')+`
+$('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図')+band([['構図','Composition','構圖'],['間','Space','留白'],['線','Lines','線條']])+`
+<h3>${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
 <h3>${t(L('Angles','角度'))}</h3>
 <div class="grid2"><div>${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div>
@@ -224,7 +227,7 @@ ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t
 <div class="set" style="grid-template-columns:repeat(2,minmax(0,1fr))">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v" style="font-size:19px">${t(v)}</span></div>`).join('')}</div>
 <p>${t(L('Tune one line at a time over a week of shooting. If skies feel too yellow, drop to R+1. If it feels dull, put Highlights back to 0. When it feels like yours, it is.','用一星期慢慢逐行調整。天空太黃就改 R+1；太悶就把亮部調回 0。覺得像你自己的，就是了。'))}</p>
 <h3>${t(L('Film simulations, explained','菲林模擬解說'))}</h3>
-${SIMS.map(([a,b])=>`<div class="box"><b>${a}</b><p style="margin:4px 0 0">${t(b)}</p></div>`).join('')}
+<div class="sims">${SIMS.map(([a,b],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b><p>${t(b)}</p></div>`).join('')}</div>
 </div></div>
 <div class="try"><b>${t(L('Try this','練習'))}:</b> ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
 };
@@ -234,7 +237,7 @@ const renderPack=()=>{
 const tagTxt=[L('to pack','待帶'),L('own','已有'),L('on list','清單內')];
 const care=CAREX[ctry],pre=ctry==='jp'?'c':ctry+'c';
 const wx={jp:L('Hokkaido often drops below 0°C. The camera usually still works, but batteries drain faster and the screen can respond slowly. That is a warning range, not a cliff.','北海道經常低於 0°C。相機通常仍能運作，但電池耗得快、螢幕可能反應慢。這是警示範圍，不是一過就壞。'),hk:L('Hong Kong\'s risk is humidity, not cold: sudden fogging and, over months, mould. A dry box at home is the single best protection.','香港的風險是潮濕而不是寒冷：鏡頭突然起霧，長期更會發霉。家中防潮箱是最好的保護。'),uk:L('The UK risk is steady drizzle. Light rain is fine with the hood on and a cloth in your pocket; heavier rain needs a cover.','英國的風險是長時間毛毛雨。小雨裝上遮光罩、帶塊布就夠；大雨要用防雨罩。')};
-$('v-pack').innerHTML=hd(t(L('Weather care','天氣護理'))+' · '+t(CT[ctry].n),'','支度')+`
+$('v-pack').innerHTML=hd(t(L('Weather care','天氣護理'))+' · '+t(CT[ctry].n),'','支度')+packRoute()+`
 ${SEALART}
 <div class="sealc">
 <div class="no"><b>${t(L('X-S20 body','X-S20 機身'))}</b>${t(L('Not weather sealed. Rated 0°C to 40°C.','沒有防滴防塵。官方操作溫度 0°C 至 40°C。'))}</div>
@@ -270,6 +273,7 @@ const sc=view==='scene';
 $('back').hidden=!sc&&view!=='photos';$('back').textContent=view==='photos'?t(L('‹ Shoot','‹ 拍攝')):t(UI.back);$('prev').hidden=!sc;$('next').hidden=!sc;
 $('bar-t').innerHTML=sc||view==='photos'?'':t(UI.title);
 reveal();
+mixDraw();gridDraw();packDraw();
 };
 const nr=$('noren');let first=true;
 const reveal=()=>{if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('rvon');const io=reveal.io||(reveal.io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'}));for(const el of document.querySelectorAll('.view:not([hidden]) .rv:not(.on),.view:not([hidden]) h3:not(.on)'))io.observe(el)};
@@ -302,6 +306,7 @@ let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=do
 document.addEventListener('click',e=>{
 if(nowClick(e))return;
 if(jumpClick(e))return;
+if(bxClick(e))return;
 if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}
@@ -325,12 +330,12 @@ if(id==='gprev'){galGo(-1);return}
 if(id==='gnext'){galGo(1);return}
 if(id==='thm'){theme=theme==='dark'?'light':'dark';ls.set('xs20-theme',theme);applyTheme();return}
 if(id==='lang'){lang=lang==='e'?'z':'e';ls.set('xs20-lang',lang);renderAll();return}
-if(id==='reset'){for(const k in ticks)if(!k.startsWith('su'))delete ticks[k];ls.set('xs20-ticks',JSON.stringify(ticks));renderPack()}
+if(id==='reset'){for(const k in ticks)if(!k.startsWith('su'))delete ticks[k];ls.set('xs20-ticks',JSON.stringify(ticks));renderPack();packDraw()}
 });
 document.addEventListener('change',e=>{
 const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
 ticks[k]=e.target.checked;ls.set('xs20-ticks',JSON.stringify(ticks));
-if(k.startsWith('su')){const c=document.querySelector('#setup .cnt');if(c)c.textContent=SETUP.filter((_,i)=>ticks['su'+i]).length+' / '+SETUP.length}
+packDraw();if(k.startsWith('su')){const c=document.querySelector('#setup .cnt');if(c)c.textContent=SETUP.filter((_,i)=>ticks['su'+i]).length+' / '+SETUP.length}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('open')){closeSheet();return}
 if(view==='photos'&&!$('sheet').classList.contains('open')){if(e.key==='ArrowLeft')galGo(-1);if(e.key==='ArrowRight')galGo(1);return}
