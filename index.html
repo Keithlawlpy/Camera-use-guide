@@ -567,6 +567,20 @@ body.hc #v-shoot .cover{height:calc(100svh - 176px)}
 .cards .fph svg{position:absolute;left:8px;top:8px;width:28%;margin:0;opacity:.94;box-shadow:3px 3px 0 var(--ink)}
 .fph small{display:block;margin-top:4px;font-size:11px;color:var(--mute);text-transform:none}
 
+/* Mood board: pasted prints on the paper, no boxes */
+.insp{margin:44px 0 20px;border-top:1px solid var(--ink);padding-top:14px}
+.insp h3{font:800 clamp(24px,6vw,40px)/1.15 var(--min);margin:6px 0 4px}
+.insp .ib{columns:2 160px;column-gap:16px;margin-top:18px}
+.insp figure{break-inside:avoid;margin:0 0 22px;transform:rotate(var(--r))}
+.insp img{display:block;width:100%;height:auto;background:var(--panel);box-shadow:0 1px 0 var(--line),3px 3px 0 rgba(0,0,0,.08);border:5px solid var(--bg)}
+.insp figcaption{padding:6px 2px 0;line-height:1.35}
+.insp figcaption b{display:block;font:700 15px/1.35 var(--min)}
+.insp figcaption .mono{font-size:11px;color:var(--mute);text-transform:none}
+@media(min-width:820px){.insp .ib{columns:3}}
+@media(min-width:1200px){.insp .ib{columns:4}}
+@media(prefers-reduced-motion:reduce){.insp figure{transform:none}}
+@media(max-width:380px){.clk{display:none}}
+
 </style>
 </head>
 <body>
@@ -1551,6 +1565,44 @@ const sceneProg=(i,n)=>`<div class="sprog"><span class="mono">${t(L('Scene','場
 const bxClick=e=>{const g=e.target.closest('[data-grid]');if(g){gridMode=g.dataset.grid;gridDraw();return true}return false};
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.mx;if(!k)return;mx[k]=+e.target.value;mixDraw()});
 
+/* ---- Mood board: extra Unsplash photos for ideas (no settings), Dec 2026 ---- */
+const INSP=[
+["i_bykprmvp", "jp", "Otaru canal, Hokkaido", "北海道 小樽運河", "KWON YOUN"],
+["i_nk6viyaa", "jp", "Caldera lake, Hokkaido", "北海道火山湖", "あま あわれ"],
+["i_urcinn3j", "jp", "Snowy volcano, Hokkaido", "北海道雪山", "Asmut Dante"],
+["i_bo1ut9hv", "jp", "Hokkaido snowfield", "北海道雪原", "Kris Tian"],
+["i_d1kzb41y", "jp", "Snow path, Hokkaido", "北海道雪路", "Kris Tian"],
+["i_ergo8myb", "jp", "Winter coast, Hokkaido", "北海道冬日海岸", "Yi Syuan Li"],
+["i_ts3loylx", "jp", "Night train in snow", "雪夜列車", "Julien"],
+["i_dnfo2lwy", "jp", "Local line in snow", "雪中地方線", "Sam Lee"],
+["i_tzi6nyew", "jp", "Kyoto lantern street", "京都燈籠街", "Jay"],
+["i_zu91c8hu", "jp", "Kyoto shopping street", "京都商店街", "CK Yeo"],
+["i_w5d96snd", "jp", "Lanterns, Kyoto", "京都燈籠", "Zhuojun Yu"],
+["i_ikx6ktfw", "jp", "Kyoto blue hour", "京都藍調時刻", "Bo Zhang"],
+["i_4lbjpp5y", "jp", "Pagoda street, Kyoto", "京都五重塔街", "Jaipreet Singh"],
+["i_q3pek1iq", "jp", "Deer on the street", "街上的鹿", "Ken Cheung"],
+["i_gkj2y3vd", "jp", "Rainy neon street", "雨夜霓虹街", "Evgeny Matveev"],
+["i_xnygk246", "jp", "Sunset walk", "日落散步", "PJH"],
+["i_ioxxi1ox", "jp", "Pink umbrella", "粉紅雨傘", "masahiro miyagi"],
+["i_zfk49cdu", "jp", "Mt Fuji through a window", "窗外富士山", "Florencia Gonzalez Bazzano"],
+["i_9lxdga51", "jp", "Round window", "圓窗", "Jay"],
+["i_cubrwjyx", "jp", "Torii tunnel", "鳥居隧道", "PJH"],
+["i_ddqkvaqb", "hk", "Neon after rain", "雨後霓虹", "Nic Low"],
+["i_rh249bev", "hk", "Junk boat, Victoria Harbour", "維港帆船", "Juliia Abramova"],
+["i_bmxib8mx", "hk", "Neon and minibus", "霓虹與小巴", "Jamie Street"],
+["i_5waengfx", "hk", "Tenement façade", "唐樓外牆", "Dynamic Wang"],
+["i_dmqhxxsq", "hk", "Bus and signs", "巴士與招牌", "Taso Katsionis"],
+["i_h4oqdixc", "hk", "Red taxis", "紅的士", "John Mukiibi Elijah"],
+["i_koopvksc", "uk", "Red-brick street, London", "倫敦紅磚街", "Jac Alexandru"],
+["i_ndl8pitt", "uk", "Underground sign, London", "倫敦地鐵標誌", "Ole Witt"],
+["i_ijenu3bq", "uk", "Curving street, London", "倫敦彎街", "Lex Brogan"],
+["i_bpitdngu", "uk", "Bus light trail, London", "倫敦巴士光軌", "Paolo Feser"],
+["i_y1tpanko", "all", "Diagonal light", "斜光", "Darya Azokhava"],
+["i_dky8oigp", "all", "Crossing shadows from above", "俯拍斑馬線影子", "Darya Azokhava"]
+];
+function insp(f){const ls=INSP.filter(x=>f==='all'||x[1]===f||x[1]==='all');if(!ls.length)return'';
+return `<section class="insp"><div class="hd2"><span class="mono">${t(L('Mood board','靈感牆'))} · ${ls.length}</span><h3>${t(L('More ideas to try','更多可以試的畫面'))}</h3><p class="sub">${t(L('No settings here: just looks and places to collect for your trip.','這裏沒有設定：只是收集旅程的畫面和地點。'))}</p></div><div class="ib">${ls.map((x,i)=>`<figure style="--r:${((i%5)-2)*.6}deg"><img src="photos/${x[0]}.jpg" alt="${x[2]}" loading="lazy" decoding="async"><figcaption><b>${t(L(x[2],x[3]))}</b><span class="mono">${x[4]} / Unsplash</span></figcaption></figure>`).join('')}</div></section>`}
+
 const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
@@ -1599,7 +1651,7 @@ $('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe thr
 <div class="prog"><i id="gprog"></i></div>
 <div class="gal" id="gal">${gl.map((g,i)=>`<article class="gc"><div class="ph" role="button" tabindex="0" aria-label="${t(L('Flip for steps','翻轉看步驟'))}"><div class="fc"><div class="fr">${pic(g)}<span class="no">${KN[i]}</span><span class="fl">${t(L('Tap · steps','按 · 步驟'))} ↻</span></div><div class="bk"><b>${t(L('Do this','咁樣做'))}</b><ol>${g.h.map(x=>`<li>${t(x)}</li>`).join('')}</ol><span class="fl">↻</span></div></div></div><div class="bd"><span class="pl">${t(g.p)}</span><h4>${t(g.n)}</h4><div class="kv"><div><small>${t(L('Lens','焦距'))}</small><b>${t(key(g,['Zoom']))}</b></div><div><small>${t(L('Aperture','光圈'))}</small><b>${g.r.some(([k])=>k.e==='Aperture')?t(key(g,['Aperture'])):t(L('auto','自動'))}</b></div><div><small>${t(L('Shutter','快門'))}</small><b>${g.r.some(([k])=>k.e==='Shutter')?t(key(g,['Shutter'])):t(L('auto','自動'))}</b></div><div><small>ISO</small><b>${t(key(g,['ISO']))}</b></div></div><button class="how" type="button" data-g="${g.id}">${t(L('How to take it','點樣影'))}</button></div></article>`).join('')}</div>
 <p class="note">${G.some(g=>g.img)?'':t(L('Drawn placeholders for now: real photos drop into these same cards.','暫時用插畫代替：真實相片會放進同樣的卡片。'))}</p>`;
-gi=0;galUpd();
+$('v-photos').insertAdjacentHTML('beforeend',insp(f));gi=0;galUpd();
 const gal=$('gal');let tm,raf;const lean=()=>{raf=0;const gr=gal.getBoundingClientRect(),cx=gr.left+gr.width/2;for(const c of gal.children){const r=c.getBoundingClientRect();if(!r.width)continue;const d=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/r.width));c.style.transform=`rotate(${(d*2.2).toFixed(2)}deg) translateY(${(Math.abs(d)*8).toFixed(1)}px)`}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches){gal.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(lean)},{passive:true});requestAnimationFrame(lean)}
 gal.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=gal.querySelector('.gc');if(!c)return;gi=Math.round(gal.scrollLeft/(c.offsetWidth+16));galUpd()},60)},{passive:true});
 };

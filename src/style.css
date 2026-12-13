@@ -550,3 +550,17 @@ body.hc #v-shoot .cover{height:calc(100svh - 176px)}
 .fph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;box-shadow:0 1px 0 var(--line)}
 .cards .fph svg{position:absolute;left:8px;top:8px;width:28%;margin:0;opacity:.94;box-shadow:3px 3px 0 var(--ink)}
 .fph small{display:block;margin-top:4px;font-size:11px;color:var(--mute);text-transform:none}
+
+/* Mood board: pasted prints on the paper, no boxes */
+.insp{margin:44px 0 20px;border-top:1px solid var(--ink);padding-top:14px}
+.insp h3{font:800 clamp(24px,6vw,40px)/1.15 var(--min);margin:6px 0 4px}
+.insp .ib{columns:2 160px;column-gap:16px;margin-top:18px}
+.insp figure{break-inside:avoid;margin:0 0 22px;transform:rotate(var(--r))}
+.insp img{display:block;width:100%;height:auto;background:var(--panel);box-shadow:0 1px 0 var(--line),3px 3px 0 rgba(0,0,0,.08);border:5px solid var(--bg)}
+.insp figcaption{padding:6px 2px 0;line-height:1.35}
+.insp figcaption b{display:block;font:700 15px/1.35 var(--min)}
+.insp figcaption .mono{font-size:11px;color:var(--mute);text-transform:none}
+@media(min-width:820px){.insp .ib{columns:3}}
+@media(min-width:1200px){.insp .ib{columns:4}}
+@media(prefers-reduced-motion:reduce){.insp figure{transform:none}}
+@media(max-width:380px){.clk{display:none}}
