@@ -104,6 +104,28 @@ _G('u_umbrella','uk','50230','Kevin Lang','',L('Umbrella in soft focus','柔焦�
  _R('A','150–200mm',L('widest','最大'),null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','AUTO','NOSTALGIC Neg.'),
  [L('Find a person with a bright umbrella 10m away.','找一個 10 米外撐鮮色雨傘的人。'),L('Zoom in and focus on the umbrella, not the background.','拉近對焦在雨傘上，不是背景。'),L('+⅓ keeps a grey day light and airy.','+⅓ 令陰天保持明亮輕盈。')],
  L('A long lens separates one person from a busy, grey city.','長焦把一個人從繁忙灰暗的城市中分離出來。'))
+,
+/* Dec 2026 additions: scene gaps */
+_G('j_cafe','jp','1650','Takafumi Yamashita','Fujifilm X-T3 · 24mm · f/6.4 · 1/125s · ISO 400',L('Quiet café by the window','窗邊安靜咖啡店'),L('Japanese café','日本咖啡店'),
+ _R('A','23mm','f/4',null,L('AUTO2 · min 1/60s','AUTO2 · 最慢 1/60 秒'),'+⅓','AUTO','CLASSIC Neg.'),
+ [L('Sit with the window to your side, not behind you.','坐在窗的側面，不要背向窗。'),L('+⅓ keeps the room bright; let the view outside go a little white.','+⅓ 令室內明亮；窗外稍白無妨。'),L('Keep the window frames straight: hold the camera level.','窗框要直：相機保持水平。')],
+ L('Indoors, window light does the work. Expose for the room, not the sky.','室內靠窗光。以室內曝光，不是以天空。')),
+_G('j_shinkansen','jp','1650','Fikri Rasyid','Sony A6000 · 35mm · f/1.8 · 1/400s · ISO 400',L('Shinkansen pulling in','新幹線進站'),L('JR station platform, Japan','日本 JR 月台'),
+ _R('S','35mm',null,'1/500',L('AUTO2','AUTO2'),'0','AUTO','PROVIA'),
+ [L('Stand behind the yellow line near the platform end.','在月台尾黃線後面站好。'),L('Use S mode at 1/500s so the nose stays sharp.','用 S 模式 1/500 秒，車頭才清晰。'),L('Set AF-C and half-press early so focus follows the train.','用 AF-C，提早半按，對焦會跟住列車。')],
+ L('A fast shutter freezes motion. The roof lines lead your eye to the train.','快快門凝住動態。月台頂的線條把視線帶到列車。')),
+_G('h_rain','hk','1650','Henry Martindale','',L('Umbrellas in heavy rain','大雨中的雨傘'),L('Hong Kong street','香港街頭'),
+ _R('A','35mm','f/4',null,L('AUTO2 · min 1/250s','AUTO2 · 最慢 1/250 秒'),'+⅓','AUTO','CLASSIC CHROME'),
+ [L('Shelter under an awning and shoot out into the rain.','在簷篷下避雨，向外拍雨景。'),L('Wait for a coloured umbrella to walk in front of the sign.','等一把彩色雨傘走到招牌前。'),L('1/250s or faster shows the rain as streaks, not a blur.','1/250 秒或更快，雨會變成一條條雨絲。')],
+ L('Rain softens a busy street. One colour against grey is the story.','雨令繁忙街道變柔和。灰中一點色就是故事。')),
+_G('u_pub','uk','1650','Mario Mesaglio','Nikon D7500 · 35mm · f/5 · 1/125s · ISO 800',L('Cosy pub, afternoon light','午後溫暖酒館'),L('London pub','倫敦酒館'),
+ _R('A','23mm','f/2.8',null,L('AUTO3 · up to 6400','AUTO3 · 上限 6400'),'0','AUTO','NOSTALGIC Neg.'),
+ [L('Ask first, then shoot before the table fills up.','先問一聲，趁未坐滿就拍。'),L('Lowest f-number your zoom allows: gather light, keep ISO down.','用鏡頭最細 f 數：收更多光，ISO 保持低。'),L('Leave WB on AUTO so the warm lamps stay warm but not orange.','白平衡用 AUTO，燈光暖但不會太橙。')],
+ L('Dark wood and lamps look best a little dark. Don\'t brighten it into a canteen.','深色木與燈光略暗最好看。不要提亮到像飯堂。')),
+_G('u_tube','uk','1650','Belinda Fewings','Panasonic TZ70 · 1/15s · ISO 400',L('Tube train rushing in','地鐵列車飛馳入站'),L('London Underground platform','倫敦地鐵月台'),
+ _R('S','16mm',null,'1/15',L('AUTO2','AUTO2'),'0','AUTO','CLASSIC CHROME'),
+ [L('Stand well behind the yellow line and brace against a pillar.','站在黃線後很遠，靠住柱子。'),L('S mode, 1/15s: the platform stays sharp, the train streaks.','S 模式 1/15 秒：月台清晰，列車變拖影。'),L('Press as the first carriage passes you.','第一卡車廂經過時按快門。')],
+ L('Slow shutter + still camera = motion you can see. IBIS keeps the platform sharp.','慢快門加穩定相機 = 看得見的動感。機身防震令月台清晰。'))
 );
 for(const g of G)if(!g.l)g.l='1650';
-const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11});
+const EVS_EXTRA=({j_ninen:7.5,j_nightsign:4,j_shibuya:5,j_yasaka:11,j_fujipagoda:13,j_fujilake:12,j_crowd:11,j_pagodahouses:13,h_minibus:6,h_neonbus:5,h_peak:11,h_tramstreet:11,h_tramnight:5,h_ifc:14,h_haze:13,h_dusk:4,u_phonebox:10,u_neonalley:4,u_edinburgh:8,u_millennium:12,u_towerbridge:4,u_deer:12,u_stag:12,u_umbrella:11,j_cafe:8,j_shinkansen:11,h_rain:8,u_pub:6,u_tube:7});

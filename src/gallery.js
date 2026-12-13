@@ -52,6 +52,6 @@ h:[L('In December the sun stays low all day: shoot with it to the side for long 
 w:L('Side light shows texture in the stone walls. Nostalgic Neg makes the honey-coloured stone glow.','側光顯出石牆質感。Nostalgic Neg 令蜜色石頭發光。')}
 ];
 
-const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan'},uk:{rain:'bus',arch:'terraces',night:'thames',walk:'village',overcast:'village'}};
+const PH={jp:{snow:'biei',night:'alley',arch:'inari',walk:'otaru',indoor:'j_cafe',move:'j_shinkansen',sun:'j_ninen'},hk:{harbour:'harbourphoto',arch:'monster',move:'tram',indoor:'chachaan',night:'h_neonbus',walk:'h_tramstreet',rain:'h_rain',sun:'h_dusk'},uk:{rain:'bus',arch:'terraces',night:'u_neonalley',walk:'u_edinburgh',overcast:'village',indoor:'u_pub',move:'u_tube'}};
 const COV={jp:'biei',hk:'harbourphoto',uk:'thames'};
 const PHX={snow:'biei',night:'alley',arch:'inari',walk:'otaru',harbour:'harbourphoto',move:'tram',indoor:'chachaan',rain:'bus',overcast:'village',sun:'thames',family:'village'};
