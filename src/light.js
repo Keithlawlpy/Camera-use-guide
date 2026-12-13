@@ -1,6 +1,6 @@
 /* ---- Light planner: golden + blue hour for the chosen city and day (idea from PhotoPills). Offline, NOAA sun maths. ---- */
-const LCITY={jp:[['Sapporo','札幌',43.06,141.35],['Tokyo','東京',35.68,139.69],['Kyoto','京都',35.01,135.77]],hk:[['Hong Kong','香港',22.30,114.17]],uk:[['London','倫敦',51.51,-0.13],['Edinburgh','愛丁堡',55.95,-3.19]]};
-let lcity=+(ls.get('xs20-lcity')||0),lday=0;
+const LCITY={jp:[['Tokyo','東京',35.68,139.69],['Hokkaido','北海道',43.06,141.35],['Kyoto','京都',35.01,135.77]],hk:[['Hong Kong','香港',22.30,114.17]],uk:[['London','倫敦',51.51,-0.13],['Bristol','布里斯托',51.45,-2.59],['Wales','威爾斯',51.48,-3.18],['Edinburgh','愛丁堡',55.95,-3.19]]};
+let lcity=+(ls.get('xs20-lcity2')||0),lday=0;
 const lTZ=()=>(TZ[ctry]||TZ.jp)[0];
 const lCity=()=>{const a=LCITY[ctry]||LCITY.jp;if(lcity>=a.length)lcity=0;return a[lcity]};
 /* Y-M-D today in the city's own time zone */
@@ -41,5 +41,5 @@ ${lNext(e)}
 <div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button><label class="ldate"><span class="mono">${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div></div>
 <p class="sub">${t(L('Golden hour: soft warm side light, set WB to DAYLIGHT so the camera keeps the warmth.','黃金時刻：柔和暖色側光，白平衡設 DAYLIGHT，相機才不會把暖色抵銷。'))} <a href="#s-sun" data-go="sun">${t(L('Golden light scene ›','黃金光線場景 ›'))}</a><br>${t(L('Blue hour: deep blue sky with lights on, brace the camera or raise ISO.','藍調時刻：深藍天空加燈光，相機要靠穩或提高 ISO。'))} <a href="#s-night" data-go="night">${t(L('Night scene ›','夜景場景 ›'))}</a></p>`}
 function lightClick(e){const a=e.target.closest('[data-lc],[data-ld]');if(!a||!a.closest('#light'))return false;
-if(a.dataset.lc!=null){lcity=+a.dataset.lc;ls.set('xs20-lcity',lcity)}else lday=+a.dataset.ld;lightDraw();return true}
+if(a.dataset.lc!=null){lcity=+a.dataset.lc;ls.set('xs20-lcity2',lcity)}else lday=+a.dataset.ld;lightDraw();return true}
 document.addEventListener('change',e=>{if(e.target.id!=='ldate'||!e.target.value)return;const t0=new Date(lToday()+'T12:00:00Z'),t1=new Date(e.target.value+'T12:00:00Z');lday=Math.round((t1-t0)/864e5);lightDraw()});
