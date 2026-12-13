@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20 with the XF16-50mm lens, styled like a Japanese printed guidebook with washi paper, vermilion seals and vertical kanji labels. Switch between Hong Kong, Japan and the UK and between photo and video; swipe a gallery of example shots and open the exact settings to recreate each one; illustrated scene tiles open one scene per screen with large starting settings, why they work and how to adjust. Also covers exposure basics, composition, a warm faded film-like look, weather care and a packing checklist, in English or Traditional Chinese.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=M+PLUS+1+Code:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
 <style>
 /* VOICE calm, premium Japanese editorial: ma (space), thin sumi rules, one idea per screen, still readable in snow glare
    IDEA a ryokan-style printed guidebook: washi paper, hanko seal, kanji section marks set vertically (tategaki)
@@ -413,6 +413,113 @@ table.lens2 td:first-child{font-weight:700;color:var(--mute);width:32%}
 @media(max-width:759px){.cover .vt{font-size:clamp(24px,6.5vw,40px);padding:10px 6px}}
 .cap b .t2{font-size:inherit;color:inherit;opacity:1}
 
+/* ===== Mockup B layer (Dec 2026): editorial type, ink rules, film boxes, mono labels ===== */
+:root{--mono:"M PLUS 1 Code",ui-monospace,"SFMono-Regular",monospace;--edge:light-dark(#857866,#857a6b);--acc-ink:light-dark(#a8321c,#ff7d5e)}
+:root[data-theme=light]{--edge:#857866;--acc-ink:#a8321c}:root[data-theme=dark]{--edge:#857a6b;--acc-ink:#ff7d5e}
+body{font-size:17px;line-height:1.6}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+/* top bar: single hairline, live clock */
+.bar{border-bottom:1px solid var(--line);box-shadow:none}
+.clk{flex:none;color:var(--mute);white-space:nowrap}
+@media(max-width:599px){body.hc .clk,.clk:empty{display:none}}
+/* headings: big editorial Mincho, ink rule above h3 */
+.sh h2{font-size:clamp(30px,7vw,52px);line-height:1.02;letter-spacing:-.005em}
+.sh .lead{color:var(--mute);max-width:46ch}
+.sh .tate{font-size:clamp(26px,6vw,40px)}
+h3{font-size:clamp(21px,4.6vw,26px);border-top:1px solid var(--ink);padding-top:14px;margin-top:34px}
+h3::before{width:8px;height:8px}
+h3::after{display:none}
+.now-h h3,.panel h3,.box h3,.setup h3,.reset h3,.gc h3,.sw h3,.lab-rec h3{border-top:0;padding-top:0}
+/* Shoot: full-screen opening */
+#v-shoot .cover{position:relative;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)));height:calc(100svh - 62px);min-height:520px;max-height:none;border:0;background:#111;overflow:hidden}
+#v-shoot .cover .art{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;transform:scale(var(--z,1.12));animation:none;transform-origin:50% 60%}
+#v-shoot .cover::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0005 0,#0000 22%,#0000 40%,#000c 100%),linear-gradient(90deg,#0007,#0000 65%);pointer-events:none;z-index:1}
+#v-shoot .cover .vt{background:none;border:0;color:#fff;text-shadow:0 2px 12px #0008;top:18px;right:16px;padding:0;font-size:clamp(30px,7vw,60px);z-index:2}
+#v-shoot .cover .vt small{color:#ffd9cf}
+#v-shoot .cover .stamp{z-index:2}
+#v-shoot .cover .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(18px,env(safe-area-inset-left,0px)) 26px;border:0;margin:0;color:#fff}
+#v-shoot .cover .cap b{font:800 clamp(42px,11vw,112px)/.98 var(--min);max-width:11ch;margin:8px 0 0;text-shadow:0 2px 24px #0006;color:#fff}
+#v-shoot .cover .cap p{margin:14px 0 0;max-width:34ch;font-size:17px}
+#v-shoot .cover .cap .mono{color:#fff;opacity:.9}
+.cmeta{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:10px;border-top:1px solid #fff6;color:#fff}
+.scr{display:inline-flex;align-items:center;gap:8px}
+.scr i{width:1px;height:28px;background:#fff;animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:760px){#v-shoot .cover{margin:0;height:min(78svh,720px)}}
+/* scrolling band */
+.band{border-block:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0;margin:0 calc(-1*max(18px,env(safe-area-inset-left,0px)))}
+.band>div{display:inline-flex;animation:mq 42s linear infinite;font:800 clamp(22px,5vw,40px)/1 var(--min)}
+.band span{padding-right:28px;display:inline-block}
+.band em{font-style:normal;color:var(--acc);font-size:.55em;vertical-align:middle;margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(min-width:760px){.band{margin:0}}
+/* Right now + setup: the one boxed object, offset vermilion shadow */
+.now{border:1px solid var(--ink);box-shadow:6px 6px 0 var(--acc);background:var(--paper);margin-top:30px}
+.now-q{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.now-c button{background:none;border-color:var(--edge)}
+.now-set div{border-bottom:1px solid var(--line)}
+.now-set .k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.setupw{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);background:none}
+.setup summary .cnt,.reset li::before{font-family:var(--mono)}
+.reset{border:0;border-top:1px solid var(--ink);background:none;padding:14px 0 6px}
+.reset li::before{border:0;color:var(--acc);font-size:22px;width:auto;height:auto;content:"0" counter(r)}
+.hint{border:0;border-left:2px solid var(--acc);background:none}
+/* film-box tiles (scene grid, gallery rail) */
+.tile .print,.mini>img,.mini>svg{background:var(--paper);border:1px solid var(--ink);padding:8px;box-shadow:4px 4px 0 var(--ink);transform:none}
+.tile{transition:transform .3s}
+.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tile .num{font:700 11px/1 var(--mono);letter-spacing:.05em;min-width:0;height:auto;padding:6px 7px;top:14px;left:14px;background:var(--acc)}
+.tile .num::before{content:"No."}
+.tile b{font-size:21px;border-bottom:1px solid var(--line)}
+.tile span:not(.num){font-size:14px}
+/* settings grid: ledger, mono labels */
+.set{border:0;border-block:1px solid var(--ink);background:none}
+.set>div{border-color:var(--line)!important;background:none}
+.set .k{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.set .v{font-size:clamp(20px,5vw,26px)}
+/* panels, boxes, accordions: flat on paper */
+.panel,.box,details.fix,.lab-rec,.notes>div{background:none!important;border:0!important;box-shadow:none!important}
+.panel,.box{border-top:1px solid var(--ink)!important;padding:14px 0!important;margin:18px 0}
+details.fix{border-bottom:1px solid var(--line)!important}
+details.fix summary{min-height:52px}
+.try{background:none;border:0;border-left:2px solid var(--acc);padding:4px 0 4px 16px}
+.local{background:none;border:0;border-left:2px solid var(--blue);padding:4px 0 4px 14px}
+.lab-rec{border-top:1px solid var(--ink)!important;box-shadow:6px 6px 0 var(--acc)!important;border:1px solid var(--ink)!important;background:var(--paper)!important;padding:14px!important}
+/* gallery cards */
+.gc{border:1px solid var(--ink)!important;box-shadow:5px 5px 0 var(--ink)!important;background:var(--paper)!important}
+.how{background:var(--ink);color:var(--bg)}
+/* sliders (Look preview) */
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--acc)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+/* pack checklist tags in mono */
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.foot{font-size:13px;border-top:1px solid var(--ink);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.band>div,.scr i{animation:none}#v-shoot .cover .art{transform:none}}
+/* B layer, pass 2: unboxed controls */
+.seg,.lab-tabs{border:0;border-bottom:1px solid var(--line);background:none}
+.seg button,.lab-tabs button{background:none;color:var(--mute);border:0!important;border-bottom:2px solid transparent!important;font-weight:700}
+.seg button[aria-pressed=true],.lab-tabs button[aria-pressed=true],.lab-tabs button[aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--acc)!important}
+.ctl .bb#lang{border:0;background:none;font:700 13px var(--mono);letter-spacing:.05em;text-decoration:underline;text-underline-offset:4px}
+.bar .bb.chip,.bar .bb.thm,.bar #back{border-color:transparent;background:none}
+.bar .bb.chip{border-bottom:1px dotted var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.tile .num{display:block;white-space:nowrap;width:auto}
+.tri{border:0;border-block:1px solid var(--ink)}
+.tri div{background:none}
+.tri div+div{border-left-color:var(--line)}
+.sealc div{background:none;border:0;border-top:2px solid var(--line);padding:10px 0}
+.sealc .no{border-top-color:var(--acc)}.sealc .yes{border-top-color:var(--blue)}
+.lab-pk button,.lab-up{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.cards svg{border-color:var(--ink)}
+.opt{border-radius:0}
+@media(max-width:599px){.bar h1 .t2{display:none}}
+#v-shoot .cover{height:calc(100svh - 176px);min-height:480px}
+body.hc #v-shoot .cover{height:calc(100svh - 176px)}
+:root:lang(zh-Hant) #v-shoot .cover .cap b{font-size:clamp(34px,9vw,84px);line-height:1.1;max-width:9em}
+
 </style>
 </head>
 <body>
@@ -420,6 +527,7 @@ table.lens2 td:first-child{font-weight:700;color:var(--mute);width:32%}
 <button class="bb" id="back" type="button" hidden></button>
 <span class="seal" aria-hidden="true"><span>写</span><span>真</span><span>手</span><span>帖</span></span>
 <h1 id="bar-t"></h1>
+<span class="clk mono" id="clk" aria-hidden="true"></span>
 <button class="bb chip" id="chip" type="button" aria-label="Show settings"></button>
 <button class="bb" id="prev" type="button" hidden aria-label="Previous scene">‹</button>
 <button class="bb" id="next" type="button" hidden aria-label="Next scene">›</button>
@@ -1299,7 +1407,8 @@ const renderShoot=()=>{
 const C=CT[ctry];
 const cv={jp:['snow','冬・北海道'],hk:['harbour','香港・夜景'],uk:['rain','英国・雨']}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
-$('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div></div><div class="cap"><b>${t(UI.title)}</b><span>${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span></div>
+$('v-shoot').innerHTML=`<div class="cover"><img class="art photo" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high">${ctry==='jp'?`<div class="flk">${Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.7+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}<span class="stamp" aria-hidden="true">冬<br>${CT[ctry].sh}</span><div class="vt" aria-hidden="true">写真手帖<small>${cv[1]}</small></div><div class="cap"><span class="mono">${t(CT[ctry].n)} · ${mode==='video'?t(L('Video','影片')):t(L('Photo','相片'))} · Fujifilm X-S20 · ${LENSES[lens].n}</span><b>${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</b><p>${t(L('A pocket guide that turns the light in front of you into settings on your camera.','把眼前的光線，變成相機上的設定。'))}</p><div class="cmeta mono"><span class="scr"><i></i>${t(L('Scroll','向下'))}</span><span>${t(UI.title)}</span></div></div></div>
+<div class="band" aria-hidden="true"><div>${[0,1].map(()=>`<span>${[['光を読む','Read the light','讀光'],['撮る','Take the picture','拍下'],['思い出','Keep the memory','留住回憶']].map(([j,e,z])=>`${j} <em>●</em> ${lang==='z'?z:e} <em>●</em>`).join(' ')}</span>`).join('')}</div></div>
 ${nowCard()}
 ${setupCard()}
 <div class="sec2 rv"><h3>${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} →</button></div>
@@ -1485,12 +1594,17 @@ document.documentElement.lang=lang==='z'?'zh-Hant':'en';
 $('t-foot').textContent=t(UI.foot);
 $('lang').textContent=t(UI.lang);
 $('back').textContent=t(UI.back);
-renderCtl();
+renderCtl();tickClk();
 $('tabs').innerHTML=UI.tabs.map(([v,i,n])=>`<button class="tab" type="button" data-v="${v}"><i aria-hidden="true">${i}</i><span>${t(n)}</span></button>`).join('');
 for(const k in VIEWS)if(k!=='scene')VIEWS[k]();
 route();
 };
 
+var TZ={jp:['Asia/Tokyo','Tokyo','東京'],hk:['Asia/Hong_Kong','Hong Kong','香港'],uk:['Europe/London','London','倫敦']};
+function tickClk(){if(typeof TZ==='undefined')return;const z=TZ[ctry]||TZ.jp,c=$('clk');if(!c)return;try{c.textContent=(lang==='z'?z[2]:z[1])+' '+new Intl.DateTimeFormat('en-GB',{timeZone:z[0],hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(_){c.textContent=''}}
+tickClk();setInterval(tickClk,20000);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+addEventListener('scroll',()=>{if(RM.matches||view!=='shoot')return;const im=document.querySelector('#v-shoot .cover img');if(!im)return;const h=innerHeight,y=scrollY;if(y<h)im.style.setProperty('--z',(1.12-Math.min(y/h,1)*.12).toFixed(3))},{passive:true});
 let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=document.body.classList;if(now<lk){ly=y;return}const d=y-ly;if(y<90){if(B.contains('hc')){B.remove('hc');lk=now+450}ly=y;return}if(d>12&&!B.contains('hc')){B.add('hc');lk=now+450}else if(d<-40&&B.contains('hc')){B.remove('hc');lk=now+450}if(Math.abs(d)>12)ly=y},{passive:true});
 document.addEventListener('click',e=>{
 if(nowClick(e))return;
