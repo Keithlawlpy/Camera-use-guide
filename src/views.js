@@ -26,22 +26,22 @@ const VB=[
 ];
 const renderBasics=()=>{
 const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
-$('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the problem you see on the screen.','點選你在螢幕上看到的問題。')),'基本','一',t(L('Basics','基礎')))+
+$('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本','一',t(L('Basics','基礎')))+
 (mode==='video'?vb:'')+
 `${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
-<h3>${t(L('Exposure triangle','曝光三角'))}</h3>
+<h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
-<h3>${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
-<p>${t(L('Every brightness change costs something. Choose the side effect you mind least: on a still building, slow the shutter; with moving kids, raise ISO.','每次改變亮度都有代價。揀你最不介意的副作用：拍靜止建築就放慢快門；拍跑動的小朋友就提高 ISO。'))}</p>
+<h3>🎚️ ${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
+
 <div class="grid2"><div>
-<h3>${t(L('Your controls','你的按鈕'))}</h3>
-<table><tbody>${CTRL.map(([a,b])=>`<tr><td><b>${t(a)}</b><br>${t(b)}</td></tr>`).join('')}</tbody></table>
+<details class="fold"><summary>🎛️ ${t(L('Your controls','你的按鈕'))}</summary>
+<table><tbody>${CTRL.map(([a,b])=>`<tr><td><b>${t(a)}</b><br>${t(b)}</td></tr>`).join('')}</tbody></table></details>
 </div><div>
-<div class="box" id="isoauto"><h3>${t(L('Set up ISO AUTO once','一次過設定 ISO AUTO'))}</h3>
+<details class="fold box" id="isoauto"><summary>⚙️ ${t(L('Set up ISO AUTO once','一次過設定 ISO AUTO'))}</summary>
 <p class="path">MENU > SHOOTING SETTING > ISO</p>
-<p>${t(L('Each of AUTO1, 2, 3 has DEFAULT SENSITIVITY, MAX. SENSITIVITY and MIN. SHUTTER SPEED. Suggested: AUTO1 max 800 · AUTO2 max 3200, min 1/125s · AUTO3 max 12800, min 1/30s. Then pick one with the ISO button.','AUTO1、2、3 各有 DEFAULT SENSITIVITY、MAX. SENSITIVITY、MIN. SHUTTER SPEED。建議：AUTO1 上限 800 · AUTO2 上限 3200、最慢 1/125 秒 · AUTO3 上限 12800、最慢 1/30 秒。之後用 ISO 按鈕揀其中一個。'))}</p></div>
-<div class="box"><h3>${t(L('Stabiliser','防震'))}</h3><p>${t(lens==='50230'?L('The XC50-230 has its own stabiliser (OIS, about 3.5 stops) and works together with the body\'s IBIS. Leave SHOOTING SETTING > IS MODE on. Still use 1/250s or faster at the long end: stabilisation can\'t stop a moving subject. On a railing or tripod, turn IS MODE off.','XC50-230 有自己的光學防震（OIS，約 3.5 級），會與機身 IBIS 一齊運作。SHOOTING SETTING > IS MODE 保持開啟。長焦端仍要用 1/250 秒或更快：防震救不了移動的主體。放在欄杆或腳架上時關掉 IS MODE。'):L('The XF16-50mm has no stabiliser; the X-S20 body does it for you. Leave SHOOTING SETTING > IS MODE on. On a railing or tripod for long exposures, turn it off.','XF16-50mm 沒有防震，由 X-S20 機身負責。SHOOTING SETTING > IS MODE 保持開啟；放在欄杆或腳架做長曝光時才關掉。'))}</p></div>
-<div class="box"><h3>${t(L('Your two lenses','你的兩支鏡'))}</h3><table class="lens2"><thead><tr><th></th><th>XF16-50</th><th>XC50-230</th></tr></thead><tbody>
+<p>${t(L('Each of AUTO1, 2, 3 has DEFAULT SENSITIVITY, MAX. SENSITIVITY and MIN. SHUTTER SPEED. Suggested: AUTO1 max 800 · AUTO2 max 3200, min 1/125s · AUTO3 max 12800, min 1/30s. Then pick one with the ISO button.','AUTO1、2、3 各有 DEFAULT SENSITIVITY、MAX. SENSITIVITY、MIN. SHUTTER SPEED。建議：AUTO1 上限 800 · AUTO2 上限 3200、最慢 1/125 秒 · AUTO3 上限 12800、最慢 1/30 秒。之後用 ISO 按鈕揀其中一個。'))}</p></details>
+<details class="fold box"><summary>🤚 ${t(L('Stabiliser','防震'))}</summary><p>${t(lens==='50230'?L('The XC50-230 has its own stabiliser (OIS, about 3.5 stops) and works together with the body\'s IBIS. Leave SHOOTING SETTING > IS MODE on. Still use 1/250s or faster at the long end: stabilisation can\'t stop a moving subject. On a railing or tripod, turn IS MODE off.','XC50-230 有自己的光學防震（OIS，約 3.5 級），會與機身 IBIS 一齊運作。SHOOTING SETTING > IS MODE 保持開啟。長焦端仍要用 1/250 秒或更快：防震救不了移動的主體。放在欄杆或腳架上時關掉 IS MODE。'):L('The XF16-50mm has no stabiliser; the X-S20 body does it for you. Leave SHOOTING SETTING > IS MODE on. On a railing or tripod for long exposures, turn it off.','XF16-50mm 沒有防震，由 X-S20 機身負責。SHOOTING SETTING > IS MODE 保持開啟；放在欄杆或腳架做長曝光時才關掉。'))}</p></details>
+<details class="fold box"><summary>🔭 ${t(L('Your two lenses','你的兩支鏡'))}</summary><table class="lens2"><thead><tr><th></th><th>XF16-50</th><th>XC50-230</th></tr></thead><tbody>
 <tr><td>${t(L('Feels like','等效'))}</td><td>24–75mm</td><td>76–350mm</td></tr>
 <tr><td>${t(L('Brightest','最大光圈'))}</td><td>f/2.8–4.8</td><td>f/4.5–6.7</td></tr>
 <tr><td>${t(L('Aperture set by','光圈設定'))}</td><td>${t(L('ring on lens (A switch off)','鏡頭光圈環（A 掣關）'))}</td><td>${t(L('front command dial (no ring)','前指令撥盤（沒有光圈環）'))}</td></tr>
@@ -49,39 +49,39 @@ $('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the probl
 <tr><td>${t(L('Weather sealed','防滴防塵'))}</td><td>${t(L('yes (WR, −10°C)','有（WR，−10°C）'))}</td><td>${t(L('no','沒有'))}</td></tr>
 <tr><td>${t(L('Closest focus','最近對焦'))}</td><td>${t(L('very close','很近'))}</td><td>1.1m</td></tr>
 <tr><td>${t(L('Filter','濾鏡'))}</td><td>58mm</td><td>${t(L('58mm (same UV fits)','58mm（同一塊 UV 用得）'))}</td></tr></tbody></table>
-<p>${t(L('Rule of thumb: 16-50 for places and people near you; 50-230 for things far away, details, and candid people.','簡單規則：16-50 拍身邊的地方和人；50-230 拍遠處、細節和自然的人像。'))}</p></div>
+<p>${t(L('Rule of thumb: 16-50 for places and people near you; 50-230 for things far away, details, and candid people.','簡單規則：16-50 拍身邊的地方和人；50-230 拍遠處、細節和自然的人像。'))}</p></details>
 </div></div>
 `;
 };
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
-$('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図','一',t(L('Frame','構圖')))+`
-<h3>${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
+$('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'','構図','一',t(L('Frame','構圖')))+`
+<h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
-<h3>${t(L('Angles','角度'))}</h3>
-<div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div>
-<h3>${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
+<details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
+<div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div></details>
+<h3>🔍 ${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
 <p>${t(L('16mm: stand close, the place surrounds the person, near things look big. 50mm: stand back, the background comes closer and simpler. Decide where to stand first, then zoom.','16mm：站近，環境包圍人物，近物顯得大。50mm：退後，背景被拉近、變簡潔。先決定站在哪，再變焦。'))}</p>
 ${mode==='video'?`<div class="box"><b>${t(L('For video','拍影片時'))}:</b> ${t(L('The same rules apply to each clip. Hold every composition still for 5–10 seconds; let movement happen inside the frame instead of moving the camera.','每段片同樣適用。每個構圖定住 5 至 10 秒；讓畫面內的事物移動，而不是移動相機。'))}</div>`:''}
-<div class="try"><b>${t(L('Try this','練習'))}:</b> ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
+<div class="try">🎯 ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
 };
 const renderLook=()=>{
-$('v-look').innerHTML=hd(t(L('Photos that feel like memories','像回憶一樣的相片')),t(L('Warm, soft, slightly faded. See what each change does, then learn the lever behind it.','溫暖、柔和、略帶褪色。先看每個改變的效果，再學背後的控制。')),'思出','一',t(L('Look','風格')))+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
+$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶一樣的相片')),'','思出','一',t(L('Look','風格')))+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
 <div class="lab" id="lab"></div>
 ${mode==='video'?`<div class="box"><b>${t(L('In video','影片模式'))}:</b> ${t(L('Film simulation, white balance and tone settings all apply to video. Grain effect does not, so the video look will be a little cleaner.','菲林模擬、白平衡和色調設定都適用於影片；顆粒效果則不適用，所以影片會乾淨一點。'))}</div>`:''}
 <div class="grid2"><div>
-<h3>${t(L('Light comes first','光線最重要'))}</h3>
+<h3>💡 ${t(L('Light comes first','光線最重要'))}</h3>
 <p>${t(L('No setting beats warm, low, side light. Morning, late afternoon, window light, lamps. Look for it before touching menus.','任何設定都比不上溫暖、低角度、側面的光：清晨、黃昏、窗光、燈光。先找光，再碰選單。'))}</p>
-<h3>${t(L('The levers','控制桿'))}</h3>
+<h3>🎚️ ${t(L('The levers','控制桿'))}</h3>
 ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t(b)}</p><p class="path">${t(c)}</p></div></details>`).join('')}
-<p class="why">${t(L('A truly lifted, matte black (the classic "faded" print) can\'t be made fully in-camera; that is a small edit later in Lightroom or the app. FINE+RAW keeps that door open.','真正「發白、啞黑」的褪色效果機內做不到百分百，要之後用 Lightroom 或手機程式輕微調整。用 FINE+RAW 就保留這個可能。'))}</p>
+
 </div><div>
-<h3 id="recipe">${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
+<h3 id="recipe">🧪 ${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
 <p class="note">${t(L('Save: IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1','儲存：IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1'))}</p>
 <div class="recipe">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${t(v)}</span></div>`).join('')}</div>
-<p>${t(L('Tune one line at a time over a week of shooting. If skies feel too yellow, drop to R+1. If it feels dull, put Highlights back to 0. When it feels like yours, it is.','用一星期慢慢逐行調整。天空太黃就改 R+1；太悶就把亮部調回 0。覺得像你自己的，就是了。'))}</p>
-<h3 id="sims">${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
+
+<h3 id="sims">🎞️ ${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
 <div class="sims">${SIMS.map(([a,b,c],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b>${c?`<span class="best mono">${t(c)}</span>`:''}<p>${t(b)}</p></div>`).join('')}</div>
 </div></div>
-<div class="try"><b>${t(L('Try this','練習'))}:</b> ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
+<div class="try">🎯 ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
 };

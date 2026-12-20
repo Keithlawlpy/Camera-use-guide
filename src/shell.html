@@ -61,7 +61,10 @@ const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]??o.e));
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* section heading: kanji mark, small label, big title (inked in), vertical word */
-const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div><div class="mk"><i>${mark||''}</i>${kick?`<span class="lab-k">${kick}</span>`:''}</div><h2 class="ink">${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div>${kick?`<span class="lab-k">${kick}</span>`:''}<h2 class="ink">${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+/* one emoji per scene, so the eye finds it before the words */
+const EMO={snow:'❄️',night:'🌃',indoor:'🏠',family:'👨‍👩‍👧',portrait:'🧑',group:'👥',selfie:'🤳',arch:'⛩️',move:'🚃',walk:'🚶',sun:'🌅',harbour:'🌉',rain:'☔',overcast:'☁️'};
+const emo=id=>EMO[id]||'📷';
 
 /*ART*/
 /*SCENES*/
@@ -90,7 +93,7 @@ const list=()=>SCN[ctry].map(id=>S.find(x=>x.id===id)).filter(Boolean);
 const phFor=(sc,eager)=>{const k=(PH[ctry]&&PH[ctry][sc.id])||PHX[sc.id];return k?`<img class="art photo" src="photos/${k}.jpg" alt="" ${eager?'':'loading="lazy" '}decoding="async">`:art(ov(sc,'a'))};
 const ov=(sc,k)=>(OV[ctry]&&OV[ctry][sc.id]&&OV[ctry][sc.id][k])||sc[k==='a'?'id':k];
 let cur=SCN[ctry][0];
-const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
+const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div${t(n)?' class="has" tabindex="0" role="button" aria-expanded="false"':''}><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
 let ticks={};
 try{ticks=JSON.parse(ls.get('xs20-ticks')||'{}')||{}}catch(_){ticks={}}
 
@@ -111,19 +114,17 @@ const cv={jp:'冬・北海道',hk:'香港・夜景',uk:'英国・雨'}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
-<div class="vt" aria-hidden="true">写真手帖</div>
-<div class="cap"><div class="ed">Fujifilm X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><p>${t(L('A pocket book that turns the light in front of you into settings on your camera.','一本口袋手帖，把眼前的光線，變成相機上的設定。'))}</p><div class="lt" id="covlt"><i></i><span></span></div></div></section>
+<div class="vt" aria-hidden="true">${t(L('写真手帖','寫真手帖'))}</div>
+</section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
 ${nowCard()}
 ${lightCard()}
-${hd(t(L('What are you shooting?','你在拍甚麼？')),`${t(C.n)} · ${mode==='video'?t(L('video settings. ','影片設定。')):t(L('photo settings. ','相片設定。'))}${t(L('Tap a frame.','點一格。'))}`,'撮影','四',t(L('Contact sheet','樣片'))) }
+${hd(t(L('What are you shooting?','你在拍甚麼？')),'','撮影')}
 <div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
-<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b>${t(ov(x,'n'))}</b><span class="s">${t(ov(x,'s'))}</span></button>`).join('')}</div></div>
-<p class="hint">${t(L('Not sure? Start with the circled frame and save it as C1.','不確定？由圈起的那一格開始，並存成 C1。'))}</p>
-${gl.length?`<div class="sec2"><h3 class="ink">${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))}</button></div>
-<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b><span>${t(g.p)}</span></button>`).join('')}</div>`:''}
+<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>
+${gl.length?`<div class="sec2"><h3 class="ink">📸 ${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))}</button></div>
+<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div>`:''}
 <div class="twin">${setupCard()}${resetCard()}</div>
-${hd(t(L('Local notes','當地須知'))+' · '+t(C.n),'','','五')}
-<div class="notes">${C.notes.map(([a,b])=>`<div class="rv"><b>${t(a)}</b>${t(b)}</div>`).join('')}</div>`;
+<details class="fold rv"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`;
 };
 const covLight=()=>{const el=$('covlt');if(!el||typeof lEvents!=='function')return;const sv=lday;lday=0;const n=lNext(lEvents());lday=sv;const c=lCity();
 el.querySelector('i').className=n.k==='blue'?'blue':n.k==='off'?'off':'';el.querySelector('span').textContent=`${t(L(c[0],c[1]))} · ${n.short||''}`};
@@ -136,15 +137,15 @@ const vid=mode==='video',loc=LOC[sc.id]&&LOC[sc.id][ctry];
 $('v-scene').innerHTML=`<div class="scn"><div class="l">
 <span class="hero" id="hero">${phFor(sc,1)}</span>
 <div class="meta"><span>${t(L('Scene','場景'))} ${KN[i]}</span><span class="pbar"><i style="width:${((i+1)/ls_.length*100).toFixed(1)}%"></i></span><span>${String(i+1).padStart(2,'0')} / ${String(ls_.length).padStart(2,'0')}</span></div>
-<div class="tt"><div><h2 class="ink">${t(ov(sc,'n'))}</h2>${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}<p class="lead">${t(ov(sc,'s'))}</p></div><span class="tate" aria-hidden="true">其の${KN[i]}</span></div>
+<div class="tt"><div><span class="bigem" aria-hidden="true">${emo(sc.id)}</span><h2 class="ink">${t(ov(sc,'n'))}</h2>${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}<p class="lead">${t(ov(sc,'s'))}</p></div><span class="tate" aria-hidden="true">其の${KN[i]}</span></div>
 ${loc?`<p class="local"><b>${t(CT[ctry].n)}</b> · ${t(loc)}</p>`:''}
 </div><div class="r">
 ${lens==='50230'&&TELE[sc.id]?`<p class="local"><b>XC50-230</b> · ${t(TELE[sc.id].t)}</p>`:''}
 ${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}
-${vid?`<p class="note">${t(CT[ctry].fpsN)}</p><div class="panel"><h3>${t(L('Video','影片'))}</h3><p>${t(VR[sc.id].t)}</p></div>`:''}
-<div class="panel"><h3>${t(L('Why','原因'))}</h3><p>${t(sc.why)}</p></div>
-<div class="panel"><h3>${t(L('If…','如果…'))}</h3><ul class="ifs">${sc.ifs.map(([a,b])=>`<li><b>${t(a)}</b>${t(b)}</li>`).join('')}</ul></div>
-<p class="try"><b>${t(L('Try','練習'))}</b>${t(sc.tr)}</p>
+${vid?`<details class="fold"><summary>🎬 ${t(L('Video tip','影片提示'))}</summary><p class="whyp">${t(VR[sc.id].t)} ${t(CT[ctry].fpsN)}</p></details>`:''}
+<details class="fold"><summary>💡 ${t(L('Why this works','為甚麼這樣設定'))}</summary><p class="whyp">${t(sc.why)}</p></details>
+<details class="fold"><summary>🤔 ${t(L('Not looking right?','效果不對？'))}</summary><ul class="ifs">${sc.ifs.map(([a,b])=>`<li><b>${t(a)}</b>${t(b)}</li>`).join('')}</ul></details>
+<p class="try">🎯 ${t(sc.tr)}</p>
 <div class="pn"><button type="button" data-go="${pv.id}"><small>${t(L('Previous','上一個'))}</small>${t(ov(pv,'n'))}</button><button type="button" data-go="${nx.id}"><small>${t(L('Next','下一個'))}</small>${t(ov(nx,'n'))}</button></div>
 </div></div>`;
 };
@@ -181,7 +182,7 @@ let view='shoot';
 const kick=()=>{const tb=UI.tabs.find(x=>x[0]===view);
  if(view==='scene'){const l=list(),i=Math.max(0,l.findIndex(x=>x.id===cur));return `<b>其の${KN[i]}</b><span>${t(ov(l[i],'n'))}</span>`}
  if(view==='photos')return `<b>${t(L('Recreate','照住拍'))}</b><span>${t(CT[ctry].n)}</span>`;
- return `<b>${tb?t(tb[2]):''}</b><span>${t(CT[ctry].n)} · ${t(mode==='video'?L('Video','影片'):L('Photo','相片'))} · ${lens==='50230'?'50-230':'16-50'}</span>`};
+ return `<b>${tb?t(tb[2]):''}</b><span>${CT[ctry].sh} · ${mode==='video'?'🎬':'📷'} · ${lens==='50230'?'50-230':'16-50'}</span>`};
 const route=()=>{
 const h=(location.hash||'').slice(1);
 if(h.startsWith('s-')&&S.find(x=>x.id===h.slice(2))){cur=h.slice(2);if(!SCN[ctry].includes(cur))cur=SCN[ctry][0];view='scene'}
@@ -213,7 +214,7 @@ const go=(h,el)=>VT(()=>{if(location.hash!=='#'+h)history.pushState(null,'','#'+
 const step=d=>{const l=list(),i=Math.max(0,l.findIndex(x=>x.id===cur));go('s-'+l[(i+d+l.length)%l.length].id)};
 const renderAll=()=>{
 applyTheme();
-$('t-foot').innerHTML=`<p>${t(UI.foot)}</p><div class="colophon">${$('home').innerHTML}<span>写真手帖 · ${t(L('made for one camera, one family, a few trips','為一部相機、一個家庭、幾次旅程而寫'))}</span></div>`;
+$('t-foot').innerHTML=`<div class="colophon">${$('home').innerHTML}<span>写真手帖 · ${t(L('Photos by Unsplash photographers. Settings are starting points.','相片來自 Unsplash 攝影師。設定只是起點。'))}</span></div>`;
 $('tabs').innerHTML=UI.tabs.map(([v,i,n])=>`<button class="tab" type="button" data-v="${v}"><i aria-hidden="true">${i}</i><span>${t(n)}</span></button>`).join('');
 for(const k in VIEWS)if(k!=='scene')VIEWS[k]();
 route();
@@ -236,6 +237,7 @@ if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}
 const lt=e.target.closest('[data-tab]');if(lt){e.preventDefault();go(lt.dataset.tab);return}
+const sr=e.target.closest('.set>.has');if(sr){const o=sr.classList.toggle('open');sr.setAttribute('aria-expanded',o);return}
 const fp=e.target.closest('.gc .ph');if(fp){fp.classList.toggle('flip');return}
 const gb=e.target.closest('[data-g]');if(gb){openSheet(gb.dataset.g);return}
 const gfb=e.target.closest('[data-gf]');if(gfb){gf=gfb.dataset.gf;renderPhotos();reveal();return}

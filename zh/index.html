@@ -547,6 +547,112 @@ input[type=range]:disabled{opacity:.4}
 :is(#v-basics,#v-frame,#v-look)>h3,:is(#v-basics,#v-frame,#v-look) .grid2>div>h3{margin:64px 0 14px;padding-top:16px;border-top:1px solid var(--ink)}
 .grid2>div>h3:first-child{margin-top:64px}
 
+/* ===== flow pass (Dec 20, keith: "everything feels boxed in") =====
+   no rules between sections, no filled panels: space, staggered photos and fades carry the eye */
+.top::after{display:none}
+nav.tabs{border-top:0;box-shadow:0 -18px 30px -24px var(--shade)}
+.sh{margin:120px 0 26px}
+.sh .tate{border:0;padding-left:0}
+.sh .lab-k{display:block;margin-bottom:10px}
+/* cover: photo dissolves into the paper, the title sits across the seam */
+.cover{height:min(76svh,820px);min-height:440px;background:none}
+.cover img.bgp{-webkit-mask-image:linear-gradient(#000 52%,transparent 97%);mask-image:linear-gradient(#000 52%,transparent 97%)}
+.cover::after{background:linear-gradient(180deg,rgba(10,8,6,.32) 0,rgba(10,8,6,0) 28%)}
+#v-shoot>.cap{position:relative;z-index:2;margin:-118px 0 0}
+#v-shoot>.cap .ed{font:500 13px/1.4 var(--goth);letter-spacing:.1em;color:var(--ink2)}
+#v-shoot>.cap h2{font-weight:500;font-size:clamp(46px,13vw,124px);line-height:.98;letter-spacing:-.02em;margin:10px 0 0;max-width:9.5ch}
+:lang(zh-Hant) #v-shoot>.cap h2{font-size:clamp(38px,10.5vw,96px);line-height:1.18;max-width:7.5em;letter-spacing:.04em}
+#v-shoot>.cap .lt{display:flex;align-items:center;gap:10px;margin-top:20px;font:500 14px/1.4 var(--goth);color:var(--ink2)}
+#v-shoot>.cap .lt i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--kin);box-shadow:0 0 0 4px color-mix(in srgb,var(--kin) 25%,transparent)}
+#v-shoot>.cap .lt i.blue{background:#5d7fb3;box-shadow:0 0 0 4px rgba(93,127,179,.25)}
+#v-shoot>.cap .lt i.off{background:var(--hair);box-shadow:none}
+@media(prefers-reduced-motion:no-preference){#v-shoot>.cap .lt i{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}}
+/* right now: words, then numbers straight on the paper */
+.today{margin:96px 0 0}
+.words .q:first-child{margin-top:0}
+.vf{background:none;color:var(--ink);margin:30px 0 0;padding:0}
+.vf::before,.vf::after{display:none}
+.vf-row>div{border-left:0;padding:0 8px 0 0}
+.vf .k{color:var(--ink2)}
+.vf .v{color:var(--ink);font-size:clamp(32px,9.6vw,58px)}
+.vf .v small{color:var(--ink2)}
+.vf .scale{border-top-color:var(--hair);color:var(--ink2)}
+.vf .scale i{background:var(--shu)}
+@media(min-width:900px){.vf{margin:0;padding:0}}
+/* light */
+.light{margin:110px 0 0}
+.light .lab-k{grid-column:1/-1;margin:0 0 4px}
+.lrows li{border-top:0;padding:6px 0}
+.lrows li.gold .mono::before,.lrows li.blue .mono::before{display:none}
+.sky-read b{font-size:34px}
+/* contact sheet becomes a loose, staggered spread */
+.sheetc{background:none;box-shadow:none;margin:0;padding:0}
+.sheetc::before,.sheetc .edge{display:none}
+.frames{gap:34px 18px}
+.frames .frame:nth-child(2n){margin-top:56px}
+@media(min-width:700px){.frames .frame:nth-child(2n){margin-top:0}.frames .frame:nth-child(3n+2){margin-top:70px}}
+@media(min-width:1100px){.frames .frame:nth-child(3n+2){margin-top:0}.frames .frame:nth-child(4n+2),.frames .frame:nth-child(4n+4){margin-top:70px}}
+.frame .no{color:var(--ink2);opacity:.7}
+.frame b{font-size:17px;display:flex;gap:.4em;align-items:baseline}
+.frame .em,.bigem{font-style:normal}
+.rvon .frame.rv:nth-child(2n).on{transition-delay:.12s}
+.sec2{margin:110px 0 0}
+.mini b{font-size:16px}
+/* folded extras: one line each until you open them */
+.twin{margin-top:90px;gap:0 56px}
+.fold{margin:6px 0}
+.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:6px 0;font:500 clamp(18px,4.8vw,22px)/1.4 var(--min);border:0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--shu),var(--shu)) center/100% 1.5px no-repeat,linear-gradient(var(--shu),var(--shu)) center/1.5px 100% no-repeat;transition:transform .45s var(--ease)}
+.fold[open]>summary::after{transform:rotate(45deg)}
+.fold[open]>*:not(summary){animation:fin .5s var(--ease)}@keyframes fin{from{opacity:0;transform:translateY(-6px)}}
+.setup summary{border-bottom:0;padding-bottom:6px}
+.setup summary b{font:500 clamp(18px,4.8vw,22px)/1.4 var(--min)}
+.setup summary .cnt{margin-left:auto}
+.ck li,.reset li,.notes>div,ul.ifs li,.easy li,.recipe>div,.lab-rec dl div{border:0}
+.ck li{padding:0}
+.reset li{padding:10px 0}
+.reset ol{margin:4px 0 10px}
+.setupw,.reset{margin:0}
+.notes>div{padding:10px 0}
+.foot{border-top:0;margin-top:100px}
+/* scene page */
+.bigem{display:block;font-size:46px;line-height:1;margin:0 0 14px}
+.scn .tt{margin-top:26px}
+.scn .meta .pbar{background:var(--hair2)}
+.set{border-top:0;margin-top:28px}
+.set>div{border-bottom:0;padding:9px 0}
+.set .n{display:none}
+.set .has{cursor:pointer}
+.set .has .k::after{content:" ＋";color:var(--shu-ink)}
+.set .has.open .k::after{content:" －"}
+.set .has.open .n{display:block;animation:fin .4s var(--ease)}
+.whyp{font:400 clamp(17px,4.4vw,20px)/1.8 var(--min);margin:2px 0 14px;max-width:34em}
+ul.ifs li{padding:8px 0}
+.try{margin:26px 0 0;padding:0;font:500 17px/1.6 var(--min)}
+.pn{border-top:0;margin-top:70px}
+.pn button+button{border-left:0}
+.scn .fold{margin-top:18px}
+/* basics / frame / look: no ruled boxes */
+:is(#v-basics,#v-frame,#v-look)>h3,:is(#v-basics,#v-frame,#v-look) .grid2>div>h3,.grid2>div>h3:first-child{border-top:0;padding-top:0;margin-top:96px}
+.box>h3,.box>b:first-child{border-top:0;padding-top:0}
+.fix,.fix:first-of-type{border:0}
+.fix summary{min-height:52px}
+.tri>div{border-top:0}
+.sim{border-top:0}
+.cards>div::before{display:none}
+.recipe{border-top:0}
+.lab-tabs{border-bottom:0}
+th,td{border-bottom-color:var(--hair2)}
+.vf-row{grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(22px,7vw,56px)}
+.vf-row>div{padding:0}
+.vf .v{font-size:clamp(30px,8.4vw,54px);white-space:nowrap}
+.easy>.sub{display:none}
+.easy li p{font-size:14.5px}
+.box.fold{margin:8px 0}
+.box.fold>summary{font-size:clamp(18px,4.8vw,22px)}
+.lab-intro{margin-top:80px}
+
 </style>
 </head>
 <body>
@@ -589,7 +695,10 @@ const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]??o.e));
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* section heading: kanji mark, small label, big title (inked in), vertical word */
-const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div><div class="mk"><i>${mark||''}</i>${kick?`<span class="lab-k">${kick}</span>`:''}</div><h2 class="ink">${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div>${kick?`<span class="lab-k">${kick}</span>`:''}<h2 class="ink">${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+/* one emoji per scene, so the eye finds it before the words */
+const EMO={snow:'❄️',night:'🌃',indoor:'🏠',family:'👨‍👩‍👧',portrait:'🧑',group:'👥',selfie:'🤳',arch:'⛩️',move:'🚃',walk:'🚶',sun:'🌅',harbour:'🌉',rain:'☔',overcast:'☁️'};
+const emo=id=>EMO[id]||'📷';
 
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-52L16-20H-16zM0-36L20 0H-20z" fill="#23413a"/><path d="M0-52L7-38L0-41L-7-38zM0-36L9-20L0-23L-9-20z" fill="#fff"/><rect x="-2.5" width="5" height="6" fill="#3a2a20"/></g>`;
@@ -1390,13 +1499,13 @@ const list=()=>SCN[ctry].map(id=>S.find(x=>x.id===id)).filter(Boolean);
 const phFor=(sc,eager)=>{const k=(PH[ctry]&&PH[ctry][sc.id])||PHX[sc.id];return k?`<img class="art photo" src="../photos/${k}.jpg" alt="" ${eager?'':'loading="lazy" '}decoding="async">`:art(ov(sc,'a'))};
 const ov=(sc,k)=>(OV[ctry]&&OV[ctry][sc.id]&&OV[ctry][sc.id][k])||sc[k==='a'?'id':k];
 let cur=SCN[ctry][0];
-const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
+const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div${t(n)?' class="has" tabindex="0" role="button" aria-expanded="false"':''}><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
 let ticks={};
 try{ticks=JSON.parse(ls.get('xs20-ticks')||'{}')||{}}catch(_){ticks={}}
 
 /* ---- "Right now" card: pick the light and the subject, get 3 big settings ---- */
-const NOWL=[['sun',L('Sun','晴')],['shade',L('Cloud / shade','陰 / 陰影')],['snow',L('Snow','雪')],['dusk',L('Dusk / night','黃昏 / 夜')],['indoor',L('Indoors','室內')]];
-const NOWS=[['place',L('Place','景物')],['people',L('People','人物')],['move',L('Moving','移動')]];
+const NOWL=[['sun',L('☀️ Sunny','☀️ 晴')],['shade',L('☁️ Cloudy','☁️ 陰')],['snow',L('❄️ Snow','❄️ 雪')],['dusk',L('🌙 Night','🌙 夜')],['indoor',L('🏠 Indoors','🏠 室內')]];
+const NOWS=[['place',L('🏞️ A place','🏞️ 景物')],['people',L('🧑 People','🧑 人物')],['move',L('🏃 Something moving','🏃 移動中')]];
 let nowL=ls.get('xs20-nowl')||'sun',nowS=ls.get('xs20-nows')||'place';
 const nowRows=()=>{
  const tele=lens==='50230',vid=mode==='video',dark=nowL==='dusk'||nowL==='indoor';
@@ -1423,11 +1532,11 @@ const nowScene=()=>{const id=nowS==='move'?'move':nowS==='people'&&(nowL==='sun'
 const BRUSH='<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 8.5C14 6.2 27 9.6 41 7.4S70 5.6 84 7.2 96 6 99 5.2"/></svg>';
 const nowEv=v=>{const m=String(v).replace('−','-').match(/^([+-]?)(\d*)([⅓⅔]?)/);if(!m)return 0;let x=(+m[2]||0)+(m[3]==='⅓'?1/3:m[3]==='⅔'?2/3:0);return m[1]==='-'?-x:x};
 const nowVf=()=>{const rows=nowRows(),ev=nowEv(t(rows[2][1]));
- return `<div class="vf-row">${rows.map(([k,v,n])=>{const p=t(v).split(' · ');return `<div><span class="k">${t(k)}</span><span class="v">${p.length>1?`<small>${p[0]}</small>${p[1]}`:p[0]}</span><span class="n">${t(n)}</span></div>`}).join('')}</div>
+ return `<div class="vf-row">${rows.map(([k,v,n])=>{const p=t(v).split(' · ');return `<div><span class="k">${t(k)}</span><span class="v">${p.length>1?`<small>${p[0]}</small>${p[1]}`:p[0]}</span></div>`}).join('')}</div>
 <div class="scale" aria-hidden="true">${['−3','−2','−1','0','+1','+2','+3'].map(x=>`<span>${x}</span>`).join('')}<i style="left:${(50+ev/6*100).toFixed(1)}%"></i></div>`};
-const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<button class="now-go" type="button" data-go="${sc}">${t(L('Open the whole scene','打開整個場景'))}: ${t(ov(o,'n'))}</button>`:''};
-const nowInner=()=>`${hd(t(L('What should I set, right now?','現在該怎樣設定？')),'',t(L('即今','即今')),'二',t(L('Right now','此時此地')))}
-<div class="words"><span class="q">${t(L('The light is','光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
+const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<button class="now-go" type="button" data-go="${sc}">${t(L('More for','更多：'))} ${t(ov(o,'n'))} ›</button>`:''};
+const nowInner=()=>`
+<div class="words"><span class="q">${t(L('Right now, the light is','此刻，光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
 <span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div></div>
 <div><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
 const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
@@ -1444,8 +1553,7 @@ const SETUP=[
 ];
 const setupInner=()=>{
  const done=SETUP.filter((_,i)=>ticks['su'+i]).length,all=done===SETUP.length;
- return `<details class="setup"${all?'':' open'}><summary><b>${t(all?L('Camera set up','相機已設定好'):L('Set up once','先設定一次'))}</b><span class="cnt">${done} / ${SETUP.length}</span></summary>
-<p class="why">${t(L('Do this at home before the trip. After that, every scene in this guide assumes C1 and ISO AUTO.','出發前在家做好。之後本指南每個場景都假設你用 C1 和 ISO AUTO。'))}</p>
+ return `<details class="setup fold"><summary><b>🛠️ ${t(all?L('Camera set up','相機已設定好'):L('Set up once, at home','在家先設定一次'))}</b><span class="cnt">${done} / ${SETUP.length}</span></summary>
 <ul class="ck">${SETUP.map(([a,b,j],i)=>`<li><label><input type="checkbox" data-k="su${i}" ${ticks['su'+i]?'checked':''}><span>${t(a)}<small>${t(b)}</small></span></label>${j?`<button class="lnk" type="button" data-jump="${j}">${t(L('Show me how','看做法'))}</button>`:''}</li>`).join('')}</ul></details>`};
 const setupCard=()=>`<section class="setupw rv" id="setup">${setupInner()}</section>`;
 const RESET=[
@@ -1455,9 +1563,8 @@ const RESET=[
  [L('Mode dial back to C1','模式轉盤轉回 C1'),L('So tomorrow starts from your look','明天就由你的風格開始')],
  [L('Charge both batteries, copy the photos','兩粒電池充電，備份相片'),L('Tonight, not tomorrow morning','今晚做，不要等明早')]
 ];
-const resetCard=()=>`<section class="reset rv"><div class="now-h"><h3>${t(L('Before you put it away','收機之前'))}</h3><span class="tate" aria-hidden="true">片付</span></div>
-<p class="why">${t(L('20 seconds. Settings left over from last night are the most common reason the next day\'s photos look wrong.','只需 20 秒。昨晚留下的設定，是第二天相片出錯最常見的原因。'))}</p>
-<ol>${RESET.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ol></section>`;
+const resetCard=()=>`<details class="reset fold"><summary>🌙 ${t(L('Before you put it away','收機之前'))}</summary>
+<ol>${RESET.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ol></details>`;
 const jumpClick=e=>{const a=e.target.closest('[data-jump]');if(!a)return false;
  const [tab,id]=a.dataset.jump.split(':');go(tab);
  setTimeout(()=>{const el=$(id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);return true};
@@ -1590,7 +1697,7 @@ let off=lPos(new Date(b))*1440;if(off>720)off-=1440;
 const alt=m=>sunAlt(d,lat,lon,m-off);let mx=-90;for(let m=0;m<=1440;m+=10)mx=Math.max(mx,alt(m));
 const top=Math.max(mx+4,12),bot=-24,y=a=>LTOP+(top-a)/(top-bot)*(LBOT-LTOP);
 return{alt,y,x:m=>m/1440*LW}}
-function lPhase(a){return a>6?L('Daylight · hard light, find shade or side light','日光 · 光線硬，找陰影或側光'):a>-4?L('Golden hour · warm, low side light','黃金時刻 · 溫暖低角度側光'):a>-6?L('Blue hour · deep blue sky, lights on','藍調時刻 · 深藍天空，燈光亮起'):L('Night · brace the camera, raise ISO','夜晚 · 靠穩相機，提高 ISO')}
+function lPhase(a){return a>6?L('☀️ Daylight','☀️ 日光'):a>-4?L('🌅 Golden hour','🌅 黃金時刻'):a>-6?L('🌌 Blue hour','🌌 藍調時刻'):L('🌙 Night','🌙 夜晚')}
 function lFmtM(m){m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function lSkySvg(){const G=lGeo(),{y,x,alt}=G;let p='';for(let m=0;m<=1440;m+=8)p+=(m?'L':'M')+x(m).toFixed(1)+' '+y(alt(m)).toFixed(1);
 const band=(a,b,c)=>`<rect class="${c}" x="0" y="${y(b).toFixed(1)}" width="${LW}" height="${(y(a)-y(b)).toFixed(1)}"/>`;
@@ -1610,14 +1717,14 @@ function lightDraw(){const el=$('light');if(!el)return;const e=lEvents(),cs=LCIT
 const day=new Intl.DateTimeFormat(lang==='z'?'zh-Hant':'en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(d);
 const row=(k,a,b,lab)=>`<li class="${k}"><span class="mono">${lFmt(a)}–${lFmt(b)}</span><b>${t(lab)}</b></li>`;
 const iso=d.toISOString().slice(0,10),nx=lNext(e);
-el.innerHTML=hd(t(L('When is the good light?','幾時有靚光？')),'',t(L('光','光')),'三',`${t(L(c[0],c[1]))} · ${day}`)+
+el.innerHTML=`<p class="lab-k">🌅 ${t(L(c[0],c[1]))} · ${day}</p>`+
 `<div class="ll"><p class="lnow">${nx.html}</p>
 <div class="sky" id="sky">${lSkySvg()}</div><div class="sky-read" aria-live="polite"></div>
-<p class="note">${t(L('Drag along the curve to see the light at any time.','沿曲線拖動，看任何時間的光線。'))}</p></div>
-<div class="lright"><ol class="lrows">${row('blue',e.b1,e.g1,L('Blue hour','藍調時刻'))}${row('gold',e.g1,e.g1e,L('Golden · sunrise '+lFmt(e.rise),'黃金 · 日出 '+lFmt(e.rise)))}${row('gold',e.g2,e.g2e,L('Golden · sunset '+lFmt(e.set),'黃金 · 日落 '+lFmt(e.set)))}${row('blue',e.g2e,e.b2e,L('Blue hour','藍調時刻'))}</ol>
+<p class="note">👆 ${t(L('Drag the sun','拖動太陽'))}</p></div>
+<div class="lright"><ol class="lrows">${row('blue',e.b1,e.g1,L('🌌 Blue','🌌 藍調'))}${row('gold',e.g1,e.g1e,L('🌅 Golden','🌅 黃金'))}${row('gold',e.g2,e.g2e,L('🌇 Golden','🌇 黃金'))}${row('blue',e.g2e,e.b2e,L('🌌 Blue','🌌 藍調'))}</ol>
 <div class="lctl">${cs.length>1?`<div class="seg" role="group" aria-label="${t(L('City','城市'))}">${cs.map((x,i)=>`<button type="button" data-lc="${i}" aria-pressed="${i===lcity}">${t(L(x[0],x[1]))}</button>`).join('')}</div>`:''}
 <div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button></div><label class="ldate"><span>${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div>
-<p class="sub">${t(L('Golden hour: set WB to DAYLIGHT so the camera keeps the warmth.','黃金時刻：白平衡設 DAYLIGHT，相機才不會把暖色抵銷。'))} <a href="#s-sun" data-go="sun">${t(L('Golden light scene','黃金光線場景'))}</a><br>${t(L('Blue hour: brace the camera or raise ISO.','藍調時刻：相機要靠穩或提高 ISO。'))} <a href="#s-night" data-go="night">${t(L('Night scene','夜景場景'))}</a></p></div>`;
+</div>`;
 const m0=lday===0?lNowM():(lsel??(lPos(e.g2)*1440||960));if(lday===0){const nl=el.querySelector('#lnowl');if(nl){const x=(lNowM()/1440*LW).toFixed(1);nl.setAttribute('x1',x);nl.setAttribute('x2',x)}}
 lMoveSun(lsel??m0);if(el.classList.contains('on')||!document.documentElement.classList.contains('rvon'))el.querySelectorAll('.ink').forEach(x=>x.classList.add('on'));
 const sky=el.querySelector('#sky');let drag=false;const pick=ev=>{const r=sky.getBoundingClientRect();const m=Math.max(0,Math.min(1440,(ev.clientX-r.left)/r.width*1440));lsel=m;lMoveSun(m)};
@@ -1640,19 +1747,17 @@ const cv={jp:'冬・北海道',hk:'香港・夜景',uk:'英国・雨'}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="../photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
-<div class="vt" aria-hidden="true">写真手帖</div>
-<div class="cap"><div class="ed">Fujifilm X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><p>${t(L('A pocket book that turns the light in front of you into settings on your camera.','一本口袋手帖，把眼前的光線，變成相機上的設定。'))}</p><div class="lt" id="covlt"><i></i><span></span></div></div></section>
+<div class="vt" aria-hidden="true">${t(L('写真手帖','寫真手帖'))}</div>
+</section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
 ${nowCard()}
 ${lightCard()}
-${hd(t(L('What are you shooting?','你在拍甚麼？')),`${t(C.n)} · ${mode==='video'?t(L('video settings. ','影片設定。')):t(L('photo settings. ','相片設定。'))}${t(L('Tap a frame.','點一格。'))}`,'撮影','四',t(L('Contact sheet','樣片'))) }
+${hd(t(L('What are you shooting?','你在拍甚麼？')),'','撮影')}
 <div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
-<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b>${t(ov(x,'n'))}</b><span class="s">${t(ov(x,'s'))}</span></button>`).join('')}</div></div>
-<p class="hint">${t(L('Not sure? Start with the circled frame and save it as C1.','不確定？由圈起的那一格開始，並存成 C1。'))}</p>
-${gl.length?`<div class="sec2"><h3 class="ink">${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))}</button></div>
-<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b><span>${t(g.p)}</span></button>`).join('')}</div>`:''}
+<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>
+${gl.length?`<div class="sec2"><h3 class="ink">📸 ${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))}</button></div>
+<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div>`:''}
 <div class="twin">${setupCard()}${resetCard()}</div>
-${hd(t(L('Local notes','當地須知'))+' · '+t(C.n),'','','五')}
-<div class="notes">${C.notes.map(([a,b])=>`<div class="rv"><b>${t(a)}</b>${t(b)}</div>`).join('')}</div>`;
+<details class="fold rv"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`;
 };
 const covLight=()=>{const el=$('covlt');if(!el||typeof lEvents!=='function')return;const sv=lday;lday=0;const n=lNext(lEvents());lday=sv;const c=lCity();
 el.querySelector('i').className=n.k==='blue'?'blue':n.k==='off'?'off':'';el.querySelector('span').textContent=`${t(L(c[0],c[1]))} · ${n.short||''}`};
@@ -1665,15 +1770,15 @@ const vid=mode==='video',loc=LOC[sc.id]&&LOC[sc.id][ctry];
 $('v-scene').innerHTML=`<div class="scn"><div class="l">
 <span class="hero" id="hero">${phFor(sc,1)}</span>
 <div class="meta"><span>${t(L('Scene','場景'))} ${KN[i]}</span><span class="pbar"><i style="width:${((i+1)/ls_.length*100).toFixed(1)}%"></i></span><span>${String(i+1).padStart(2,'0')} / ${String(ls_.length).padStart(2,'0')}</span></div>
-<div class="tt"><div><h2 class="ink">${t(ov(sc,'n'))}</h2>${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}<p class="lead">${t(ov(sc,'s'))}</p></div><span class="tate" aria-hidden="true">其の${KN[i]}</span></div>
+<div class="tt"><div><span class="bigem" aria-hidden="true">${emo(sc.id)}</span><h2 class="ink">${t(ov(sc,'n'))}</h2>${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}<p class="lead">${t(ov(sc,'s'))}</p></div><span class="tate" aria-hidden="true">其の${KN[i]}</span></div>
 ${loc?`<p class="local"><b>${t(CT[ctry].n)}</b> · ${t(loc)}</p>`:''}
 </div><div class="r">
 ${lens==='50230'&&TELE[sc.id]?`<p class="local"><b>XC50-230</b> · ${t(TELE[sc.id].t)}</p>`:''}
 ${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}
-${vid?`<p class="note">${t(CT[ctry].fpsN)}</p><div class="panel"><h3>${t(L('Video','影片'))}</h3><p>${t(VR[sc.id].t)}</p></div>`:''}
-<div class="panel"><h3>${t(L('Why','原因'))}</h3><p>${t(sc.why)}</p></div>
-<div class="panel"><h3>${t(L('If…','如果…'))}</h3><ul class="ifs">${sc.ifs.map(([a,b])=>`<li><b>${t(a)}</b>${t(b)}</li>`).join('')}</ul></div>
-<p class="try"><b>${t(L('Try','練習'))}</b>${t(sc.tr)}</p>
+${vid?`<details class="fold"><summary>🎬 ${t(L('Video tip','影片提示'))}</summary><p class="whyp">${t(VR[sc.id].t)} ${t(CT[ctry].fpsN)}</p></details>`:''}
+<details class="fold"><summary>💡 ${t(L('Why this works','為甚麼這樣設定'))}</summary><p class="whyp">${t(sc.why)}</p></details>
+<details class="fold"><summary>🤔 ${t(L('Not looking right?','效果不對？'))}</summary><ul class="ifs">${sc.ifs.map(([a,b])=>`<li><b>${t(a)}</b>${t(b)}</li>`).join('')}</ul></details>
+<p class="try">🎯 ${t(sc.tr)}</p>
 <div class="pn"><button type="button" data-go="${pv.id}"><small>${t(L('Previous','上一個'))}</small>${t(ov(pv,'n'))}</button><button type="button" data-go="${nx.id}"><small>${t(L('Next','下一個'))}</small>${t(ov(nx,'n'))}</button></div>
 </div></div>`;
 };
@@ -1706,22 +1811,22 @@ const VB=[
 ];
 const renderBasics=()=>{
 const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
-$('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the problem you see on the screen.','點選你在螢幕上看到的問題。')),'基本','一',t(L('Basics','基礎')))+
+$('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本','一',t(L('Basics','基礎')))+
 (mode==='video'?vb:'')+
 `${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
-<h3>${t(L('Exposure triangle','曝光三角'))}</h3>
+<h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
-<h3>${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
-<p>${t(L('Every brightness change costs something. Choose the side effect you mind least: on a still building, slow the shutter; with moving kids, raise ISO.','每次改變亮度都有代價。揀你最不介意的副作用：拍靜止建築就放慢快門；拍跑動的小朋友就提高 ISO。'))}</p>
+<h3>🎚️ ${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
+
 <div class="grid2"><div>
-<h3>${t(L('Your controls','你的按鈕'))}</h3>
-<table><tbody>${CTRL.map(([a,b])=>`<tr><td><b>${t(a)}</b><br>${t(b)}</td></tr>`).join('')}</tbody></table>
+<details class="fold"><summary>🎛️ ${t(L('Your controls','你的按鈕'))}</summary>
+<table><tbody>${CTRL.map(([a,b])=>`<tr><td><b>${t(a)}</b><br>${t(b)}</td></tr>`).join('')}</tbody></table></details>
 </div><div>
-<div class="box" id="isoauto"><h3>${t(L('Set up ISO AUTO once','一次過設定 ISO AUTO'))}</h3>
+<details class="fold box" id="isoauto"><summary>⚙️ ${t(L('Set up ISO AUTO once','一次過設定 ISO AUTO'))}</summary>
 <p class="path">MENU > SHOOTING SETTING > ISO</p>
-<p>${t(L('Each of AUTO1, 2, 3 has DEFAULT SENSITIVITY, MAX. SENSITIVITY and MIN. SHUTTER SPEED. Suggested: AUTO1 max 800 · AUTO2 max 3200, min 1/125s · AUTO3 max 12800, min 1/30s. Then pick one with the ISO button.','AUTO1、2、3 各有 DEFAULT SENSITIVITY、MAX. SENSITIVITY、MIN. SHUTTER SPEED。建議：AUTO1 上限 800 · AUTO2 上限 3200、最慢 1/125 秒 · AUTO3 上限 12800、最慢 1/30 秒。之後用 ISO 按鈕揀其中一個。'))}</p></div>
-<div class="box"><h3>${t(L('Stabiliser','防震'))}</h3><p>${t(lens==='50230'?L('The XC50-230 has its own stabiliser (OIS, about 3.5 stops) and works together with the body\'s IBIS. Leave SHOOTING SETTING > IS MODE on. Still use 1/250s or faster at the long end: stabilisation can\'t stop a moving subject. On a railing or tripod, turn IS MODE off.','XC50-230 有自己的光學防震（OIS，約 3.5 級），會與機身 IBIS 一齊運作。SHOOTING SETTING > IS MODE 保持開啟。長焦端仍要用 1/250 秒或更快：防震救不了移動的主體。放在欄杆或腳架上時關掉 IS MODE。'):L('The XF16-50mm has no stabiliser; the X-S20 body does it for you. Leave SHOOTING SETTING > IS MODE on. On a railing or tripod for long exposures, turn it off.','XF16-50mm 沒有防震，由 X-S20 機身負責。SHOOTING SETTING > IS MODE 保持開啟；放在欄杆或腳架做長曝光時才關掉。'))}</p></div>
-<div class="box"><h3>${t(L('Your two lenses','你的兩支鏡'))}</h3><table class="lens2"><thead><tr><th></th><th>XF16-50</th><th>XC50-230</th></tr></thead><tbody>
+<p>${t(L('Each of AUTO1, 2, 3 has DEFAULT SENSITIVITY, MAX. SENSITIVITY and MIN. SHUTTER SPEED. Suggested: AUTO1 max 800 · AUTO2 max 3200, min 1/125s · AUTO3 max 12800, min 1/30s. Then pick one with the ISO button.','AUTO1、2、3 各有 DEFAULT SENSITIVITY、MAX. SENSITIVITY、MIN. SHUTTER SPEED。建議：AUTO1 上限 800 · AUTO2 上限 3200、最慢 1/125 秒 · AUTO3 上限 12800、最慢 1/30 秒。之後用 ISO 按鈕揀其中一個。'))}</p></details>
+<details class="fold box"><summary>🤚 ${t(L('Stabiliser','防震'))}</summary><p>${t(lens==='50230'?L('The XC50-230 has its own stabiliser (OIS, about 3.5 stops) and works together with the body\'s IBIS. Leave SHOOTING SETTING > IS MODE on. Still use 1/250s or faster at the long end: stabilisation can\'t stop a moving subject. On a railing or tripod, turn IS MODE off.','XC50-230 有自己的光學防震（OIS，約 3.5 級），會與機身 IBIS 一齊運作。SHOOTING SETTING > IS MODE 保持開啟。長焦端仍要用 1/250 秒或更快：防震救不了移動的主體。放在欄杆或腳架上時關掉 IS MODE。'):L('The XF16-50mm has no stabiliser; the X-S20 body does it for you. Leave SHOOTING SETTING > IS MODE on. On a railing or tripod for long exposures, turn it off.','XF16-50mm 沒有防震，由 X-S20 機身負責。SHOOTING SETTING > IS MODE 保持開啟；放在欄杆或腳架做長曝光時才關掉。'))}</p></details>
+<details class="fold box"><summary>🔭 ${t(L('Your two lenses','你的兩支鏡'))}</summary><table class="lens2"><thead><tr><th></th><th>XF16-50</th><th>XC50-230</th></tr></thead><tbody>
 <tr><td>${t(L('Feels like','等效'))}</td><td>24–75mm</td><td>76–350mm</td></tr>
 <tr><td>${t(L('Brightest','最大光圈'))}</td><td>f/2.8–4.8</td><td>f/4.5–6.7</td></tr>
 <tr><td>${t(L('Aperture set by','光圈設定'))}</td><td>${t(L('ring on lens (A switch off)','鏡頭光圈環（A 掣關）'))}</td><td>${t(L('front command dial (no ring)','前指令撥盤（沒有光圈環）'))}</td></tr>
@@ -1729,41 +1834,41 @@ $('v-basics').innerHTML=hd(t(L('Quick fixes','即時解決')),t(L('Tap the probl
 <tr><td>${t(L('Weather sealed','防滴防塵'))}</td><td>${t(L('yes (WR, −10°C)','有（WR，−10°C）'))}</td><td>${t(L('no','沒有'))}</td></tr>
 <tr><td>${t(L('Closest focus','最近對焦'))}</td><td>${t(L('very close','很近'))}</td><td>1.1m</td></tr>
 <tr><td>${t(L('Filter','濾鏡'))}</td><td>58mm</td><td>${t(L('58mm (same UV fits)','58mm（同一塊 UV 用得）'))}</td></tr></tbody></table>
-<p>${t(L('Rule of thumb: 16-50 for places and people near you; 50-230 for things far away, details, and candid people.','簡單規則：16-50 拍身邊的地方和人；50-230 拍遠處、細節和自然的人像。'))}</p></div>
+<p>${t(L('Rule of thumb: 16-50 for places and people near you; 50-230 for things far away, details, and candid people.','簡單規則：16-50 拍身邊的地方和人；50-230 拍遠處、細節和自然的人像。'))}</p></details>
 </div></div>
 `;
 };
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
-$('v-frame').innerHTML=hd(t(L('Composition','構圖')),t(L('Settings make a photo correct. Where you stand makes it yours.','設定令相片正確，你站的位置令相片屬於你。')),'構図','一',t(L('Frame','構圖')))+`
-<h3>${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
+$('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'','構図','一',t(L('Frame','構圖')))+`
+<h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="../photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
-<h3>${t(L('Angles','角度'))}</h3>
-<div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div>
-<h3>${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
+<details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
+<div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div></details>
+<h3>🔍 ${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
 <p>${t(L('16mm: stand close, the place surrounds the person, near things look big. 50mm: stand back, the background comes closer and simpler. Decide where to stand first, then zoom.','16mm：站近，環境包圍人物，近物顯得大。50mm：退後，背景被拉近、變簡潔。先決定站在哪，再變焦。'))}</p>
 ${mode==='video'?`<div class="box"><b>${t(L('For video','拍影片時'))}:</b> ${t(L('The same rules apply to each clip. Hold every composition still for 5–10 seconds; let movement happen inside the frame instead of moving the camera.','每段片同樣適用。每個構圖定住 5 至 10 秒；讓畫面內的事物移動，而不是移動相機。'))}</div>`:''}
-<div class="try"><b>${t(L('Try this','練習'))}:</b> ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
+<div class="try">🎯 ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
 };
 const renderLook=()=>{
-$('v-look').innerHTML=hd(t(L('Photos that feel like memories','像回憶一樣的相片')),t(L('Warm, soft, slightly faded. See what each change does, then learn the lever behind it.','溫暖、柔和、略帶褪色。先看每個改變的效果，再學背後的控制。')),'思出','一',t(L('Look','風格')))+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
+$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶一樣的相片')),'','思出','一',t(L('Look','風格')))+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
 <div class="lab" id="lab"></div>
 ${mode==='video'?`<div class="box"><b>${t(L('In video','影片模式'))}:</b> ${t(L('Film simulation, white balance and tone settings all apply to video. Grain effect does not, so the video look will be a little cleaner.','菲林模擬、白平衡和色調設定都適用於影片；顆粒效果則不適用，所以影片會乾淨一點。'))}</div>`:''}
 <div class="grid2"><div>
-<h3>${t(L('Light comes first','光線最重要'))}</h3>
+<h3>💡 ${t(L('Light comes first','光線最重要'))}</h3>
 <p>${t(L('No setting beats warm, low, side light. Morning, late afternoon, window light, lamps. Look for it before touching menus.','任何設定都比不上溫暖、低角度、側面的光：清晨、黃昏、窗光、燈光。先找光，再碰選單。'))}</p>
-<h3>${t(L('The levers','控制桿'))}</h3>
+<h3>🎚️ ${t(L('The levers','控制桿'))}</h3>
 ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t(b)}</p><p class="path">${t(c)}</p></div></details>`).join('')}
-<p class="why">${t(L('A truly lifted, matte black (the classic "faded" print) can\'t be made fully in-camera; that is a small edit later in Lightroom or the app. FINE+RAW keeps that door open.','真正「發白、啞黑」的褪色效果機內做不到百分百，要之後用 Lightroom 或手機程式輕微調整。用 FINE+RAW 就保留這個可能。'))}</p>
+
 </div><div>
-<h3 id="recipe">${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
+<h3 id="recipe">🧪 ${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
 <p class="note">${t(L('Save: IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1','儲存：IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1'))}</p>
 <div class="recipe">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${t(v)}</span></div>`).join('')}</div>
-<p>${t(L('Tune one line at a time over a week of shooting. If skies feel too yellow, drop to R+1. If it feels dull, put Highlights back to 0. When it feels like yours, it is.','用一星期慢慢逐行調整。天空太黃就改 R+1；太悶就把亮部調回 0。覺得像你自己的，就是了。'))}</p>
-<h3 id="sims">${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
+
+<h3 id="sims">🎞️ ${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
 <div class="sims">${SIMS.map(([a,b,c],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b>${c?`<span class="best mono">${t(c)}</span>`:''}<p>${t(b)}</p></div>`).join('')}</div>
 </div></div>
-<div class="try"><b>${t(L('Try this','練習'))}:</b> ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
+<div class="try">🎯 ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
 };
 
 
@@ -1797,7 +1902,7 @@ let view='shoot';
 const kick=()=>{const tb=UI.tabs.find(x=>x[0]===view);
  if(view==='scene'){const l=list(),i=Math.max(0,l.findIndex(x=>x.id===cur));return `<b>其の${KN[i]}</b><span>${t(ov(l[i],'n'))}</span>`}
  if(view==='photos')return `<b>${t(L('Recreate','照住拍'))}</b><span>${t(CT[ctry].n)}</span>`;
- return `<b>${tb?t(tb[2]):''}</b><span>${t(CT[ctry].n)} · ${t(mode==='video'?L('Video','影片'):L('Photo','相片'))} · ${lens==='50230'?'50-230':'16-50'}</span>`};
+ return `<b>${tb?t(tb[2]):''}</b><span>${CT[ctry].sh} · ${mode==='video'?'🎬':'📷'} · ${lens==='50230'?'50-230':'16-50'}</span>`};
 const route=()=>{
 const h=(location.hash||'').slice(1);
 if(h.startsWith('s-')&&S.find(x=>x.id===h.slice(2))){cur=h.slice(2);if(!SCN[ctry].includes(cur))cur=SCN[ctry][0];view='scene'}
@@ -1829,7 +1934,7 @@ const go=(h,el)=>VT(()=>{if(location.hash!=='#'+h)history.pushState(null,'','#'+
 const step=d=>{const l=list(),i=Math.max(0,l.findIndex(x=>x.id===cur));go('s-'+l[(i+d+l.length)%l.length].id)};
 const renderAll=()=>{
 applyTheme();
-$('t-foot').innerHTML=`<p>${t(UI.foot)}</p><div class="colophon">${$('home').innerHTML}<span>写真手帖 · ${t(L('made for one camera, one family, a few trips','為一部相機、一個家庭、幾次旅程而寫'))}</span></div>`;
+$('t-foot').innerHTML=`<div class="colophon">${$('home').innerHTML}<span>写真手帖 · ${t(L('Photos by Unsplash photographers. Settings are starting points.','相片來自 Unsplash 攝影師。設定只是起點。'))}</span></div>`;
 $('tabs').innerHTML=UI.tabs.map(([v,i,n])=>`<button class="tab" type="button" data-v="${v}"><i aria-hidden="true">${i}</i><span>${t(n)}</span></button>`).join('');
 for(const k in VIEWS)if(k!=='scene')VIEWS[k]();
 route();
@@ -1852,6 +1957,7 @@ if(e.target.closest('[data-close]')){closeSheet();return}
 const tr=e.target.closest('[data-try]');if(tr){const id=tr.dataset.try;closeSheet();LAB.pick(id);go('look');setTimeout(()=>{const l=$('lab');if(l)l.scrollIntoView({block:'start'})},80);return}
 const tab=e.target.closest('.tab');if(tab){go(tab.dataset.v);return}
 const lt=e.target.closest('[data-tab]');if(lt){e.preventDefault();go(lt.dataset.tab);return}
+const sr=e.target.closest('.set>.has');if(sr){const o=sr.classList.toggle('open');sr.setAttribute('aria-expanded',o);return}
 const fp=e.target.closest('.gc .ph');if(fp){fp.classList.toggle('flip');return}
 const gb=e.target.closest('[data-g]');if(gb){openSheet(gb.dataset.g);return}
 const gfb=e.target.closest('[data-gf]');if(gfb){gf=gfb.dataset.gf;renderPhotos();reveal();return}

@@ -526,3 +526,109 @@ input[type=range]:disabled{opacity:.4}
 
 :is(#v-basics,#v-frame,#v-look)>h3,:is(#v-basics,#v-frame,#v-look) .grid2>div>h3{margin:64px 0 14px;padding-top:16px;border-top:1px solid var(--ink)}
 .grid2>div>h3:first-child{margin-top:64px}
+
+/* ===== flow pass (Dec 20, keith: "everything feels boxed in") =====
+   no rules between sections, no filled panels: space, staggered photos and fades carry the eye */
+.top::after{display:none}
+nav.tabs{border-top:0;box-shadow:0 -18px 30px -24px var(--shade)}
+.sh{margin:120px 0 26px}
+.sh .tate{border:0;padding-left:0}
+.sh .lab-k{display:block;margin-bottom:10px}
+/* cover: photo dissolves into the paper, the title sits across the seam */
+.cover{height:min(76svh,820px);min-height:440px;background:none}
+.cover img.bgp{-webkit-mask-image:linear-gradient(#000 52%,transparent 97%);mask-image:linear-gradient(#000 52%,transparent 97%)}
+.cover::after{background:linear-gradient(180deg,rgba(10,8,6,.32) 0,rgba(10,8,6,0) 28%)}
+#v-shoot>.cap{position:relative;z-index:2;margin:-118px 0 0}
+#v-shoot>.cap .ed{font:500 13px/1.4 var(--goth);letter-spacing:.1em;color:var(--ink2)}
+#v-shoot>.cap h2{font-weight:500;font-size:clamp(46px,13vw,124px);line-height:.98;letter-spacing:-.02em;margin:10px 0 0;max-width:9.5ch}
+:lang(zh-Hant) #v-shoot>.cap h2{font-size:clamp(38px,10.5vw,96px);line-height:1.18;max-width:7.5em;letter-spacing:.04em}
+#v-shoot>.cap .lt{display:flex;align-items:center;gap:10px;margin-top:20px;font:500 14px/1.4 var(--goth);color:var(--ink2)}
+#v-shoot>.cap .lt i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--kin);box-shadow:0 0 0 4px color-mix(in srgb,var(--kin) 25%,transparent)}
+#v-shoot>.cap .lt i.blue{background:#5d7fb3;box-shadow:0 0 0 4px rgba(93,127,179,.25)}
+#v-shoot>.cap .lt i.off{background:var(--hair);box-shadow:none}
+@media(prefers-reduced-motion:no-preference){#v-shoot>.cap .lt i{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}}
+/* right now: words, then numbers straight on the paper */
+.today{margin:96px 0 0}
+.words .q:first-child{margin-top:0}
+.vf{background:none;color:var(--ink);margin:30px 0 0;padding:0}
+.vf::before,.vf::after{display:none}
+.vf-row>div{border-left:0;padding:0 8px 0 0}
+.vf .k{color:var(--ink2)}
+.vf .v{color:var(--ink);font-size:clamp(32px,9.6vw,58px)}
+.vf .v small{color:var(--ink2)}
+.vf .scale{border-top-color:var(--hair);color:var(--ink2)}
+.vf .scale i{background:var(--shu)}
+@media(min-width:900px){.vf{margin:0;padding:0}}
+/* light */
+.light{margin:110px 0 0}
+.light .lab-k{grid-column:1/-1;margin:0 0 4px}
+.lrows li{border-top:0;padding:6px 0}
+.lrows li.gold .mono::before,.lrows li.blue .mono::before{display:none}
+.sky-read b{font-size:34px}
+/* contact sheet becomes a loose, staggered spread */
+.sheetc{background:none;box-shadow:none;margin:0;padding:0}
+.sheetc::before,.sheetc .edge{display:none}
+.frames{gap:34px 18px}
+.frames .frame:nth-child(2n){margin-top:56px}
+@media(min-width:700px){.frames .frame:nth-child(2n){margin-top:0}.frames .frame:nth-child(3n+2){margin-top:70px}}
+@media(min-width:1100px){.frames .frame:nth-child(3n+2){margin-top:0}.frames .frame:nth-child(4n+2),.frames .frame:nth-child(4n+4){margin-top:70px}}
+.frame .no{color:var(--ink2);opacity:.7}
+.frame b{font-size:17px;display:flex;gap:.4em;align-items:baseline}
+.frame .em,.bigem{font-style:normal}
+.rvon .frame.rv:nth-child(2n).on{transition-delay:.12s}
+.sec2{margin:110px 0 0}
+.mini b{font-size:16px}
+/* folded extras: one line each until you open them */
+.twin{margin-top:90px;gap:0 56px}
+.fold{margin:6px 0}
+.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:6px 0;font:500 clamp(18px,4.8vw,22px)/1.4 var(--min);border:0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--shu),var(--shu)) center/100% 1.5px no-repeat,linear-gradient(var(--shu),var(--shu)) center/1.5px 100% no-repeat;transition:transform .45s var(--ease)}
+.fold[open]>summary::after{transform:rotate(45deg)}
+.fold[open]>*:not(summary){animation:fin .5s var(--ease)}@keyframes fin{from{opacity:0;transform:translateY(-6px)}}
+.setup summary{border-bottom:0;padding-bottom:6px}
+.setup summary b{font:500 clamp(18px,4.8vw,22px)/1.4 var(--min)}
+.setup summary .cnt{margin-left:auto}
+.ck li,.reset li,.notes>div,ul.ifs li,.easy li,.recipe>div,.lab-rec dl div{border:0}
+.ck li{padding:0}
+.reset li{padding:10px 0}
+.reset ol{margin:4px 0 10px}
+.setupw,.reset{margin:0}
+.notes>div{padding:10px 0}
+.foot{border-top:0;margin-top:100px}
+/* scene page */
+.bigem{display:block;font-size:46px;line-height:1;margin:0 0 14px}
+.scn .tt{margin-top:26px}
+.scn .meta .pbar{background:var(--hair2)}
+.set{border-top:0;margin-top:28px}
+.set>div{border-bottom:0;padding:9px 0}
+.set .n{display:none}
+.set .has{cursor:pointer}
+.set .has .k::after{content:" ＋";color:var(--shu-ink)}
+.set .has.open .k::after{content:" －"}
+.set .has.open .n{display:block;animation:fin .4s var(--ease)}
+.whyp{font:400 clamp(17px,4.4vw,20px)/1.8 var(--min);margin:2px 0 14px;max-width:34em}
+ul.ifs li{padding:8px 0}
+.try{margin:26px 0 0;padding:0;font:500 17px/1.6 var(--min)}
+.pn{border-top:0;margin-top:70px}
+.pn button+button{border-left:0}
+.scn .fold{margin-top:18px}
+/* basics / frame / look: no ruled boxes */
+:is(#v-basics,#v-frame,#v-look)>h3,:is(#v-basics,#v-frame,#v-look) .grid2>div>h3,.grid2>div>h3:first-child{border-top:0;padding-top:0;margin-top:96px}
+.box>h3,.box>b:first-child{border-top:0;padding-top:0}
+.fix,.fix:first-of-type{border:0}
+.fix summary{min-height:52px}
+.tri>div{border-top:0}
+.sim{border-top:0}
+.cards>div::before{display:none}
+.recipe{border-top:0}
+.lab-tabs{border-bottom:0}
+th,td{border-bottom-color:var(--hair2)}
+.vf-row{grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(22px,7vw,56px)}
+.vf-row>div{padding:0}
+.vf .v{font-size:clamp(30px,8.4vw,54px);white-space:nowrap}
+.easy>.sub{display:none}
+.easy li p{font-size:14.5px}
+.box.fold{margin:8px 0}
+.box.fold>summary{font-size:clamp(18px,4.8vw,22px)}
+.lab-intro{margin-top:80px}

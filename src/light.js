@@ -40,7 +40,7 @@ let off=lPos(new Date(b))*1440;if(off>720)off-=1440;
 const alt=m=>sunAlt(d,lat,lon,m-off);let mx=-90;for(let m=0;m<=1440;m+=10)mx=Math.max(mx,alt(m));
 const top=Math.max(mx+4,12),bot=-24,y=a=>LTOP+(top-a)/(top-bot)*(LBOT-LTOP);
 return{alt,y,x:m=>m/1440*LW}}
-function lPhase(a){return a>6?L('Daylight · hard light, find shade or side light','日光 · 光線硬，找陰影或側光'):a>-4?L('Golden hour · warm, low side light','黃金時刻 · 溫暖低角度側光'):a>-6?L('Blue hour · deep blue sky, lights on','藍調時刻 · 深藍天空，燈光亮起'):L('Night · brace the camera, raise ISO','夜晚 · 靠穩相機，提高 ISO')}
+function lPhase(a){return a>6?L('☀️ Daylight','☀️ 日光'):a>-4?L('🌅 Golden hour','🌅 黃金時刻'):a>-6?L('🌌 Blue hour','🌌 藍調時刻'):L('🌙 Night','🌙 夜晚')}
 function lFmtM(m){m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function lSkySvg(){const G=lGeo(),{y,x,alt}=G;let p='';for(let m=0;m<=1440;m+=8)p+=(m?'L':'M')+x(m).toFixed(1)+' '+y(alt(m)).toFixed(1);
 const band=(a,b,c)=>`<rect class="${c}" x="0" y="${y(b).toFixed(1)}" width="${LW}" height="${(y(a)-y(b)).toFixed(1)}"/>`;
@@ -60,14 +60,14 @@ function lightDraw(){const el=$('light');if(!el)return;const e=lEvents(),cs=LCIT
 const day=new Intl.DateTimeFormat(lang==='z'?'zh-Hant':'en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(d);
 const row=(k,a,b,lab)=>`<li class="${k}"><span class="mono">${lFmt(a)}–${lFmt(b)}</span><b>${t(lab)}</b></li>`;
 const iso=d.toISOString().slice(0,10),nx=lNext(e);
-el.innerHTML=hd(t(L('When is the good light?','幾時有靚光？')),'',t(L('光','光')),'三',`${t(L(c[0],c[1]))} · ${day}`)+
+el.innerHTML=`<p class="lab-k">🌅 ${t(L(c[0],c[1]))} · ${day}</p>`+
 `<div class="ll"><p class="lnow">${nx.html}</p>
 <div class="sky" id="sky">${lSkySvg()}</div><div class="sky-read" aria-live="polite"></div>
-<p class="note">${t(L('Drag along the curve to see the light at any time.','沿曲線拖動，看任何時間的光線。'))}</p></div>
-<div class="lright"><ol class="lrows">${row('blue',e.b1,e.g1,L('Blue hour','藍調時刻'))}${row('gold',e.g1,e.g1e,L('Golden · sunrise '+lFmt(e.rise),'黃金 · 日出 '+lFmt(e.rise)))}${row('gold',e.g2,e.g2e,L('Golden · sunset '+lFmt(e.set),'黃金 · 日落 '+lFmt(e.set)))}${row('blue',e.g2e,e.b2e,L('Blue hour','藍調時刻'))}</ol>
+<p class="note">👆 ${t(L('Drag the sun','拖動太陽'))}</p></div>
+<div class="lright"><ol class="lrows">${row('blue',e.b1,e.g1,L('🌌 Blue','🌌 藍調'))}${row('gold',e.g1,e.g1e,L('🌅 Golden','🌅 黃金'))}${row('gold',e.g2,e.g2e,L('🌇 Golden','🌇 黃金'))}${row('blue',e.g2e,e.b2e,L('🌌 Blue','🌌 藍調'))}</ol>
 <div class="lctl">${cs.length>1?`<div class="seg" role="group" aria-label="${t(L('City','城市'))}">${cs.map((x,i)=>`<button type="button" data-lc="${i}" aria-pressed="${i===lcity}">${t(L(x[0],x[1]))}</button>`).join('')}</div>`:''}
 <div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button></div><label class="ldate"><span>${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div>
-<p class="sub">${t(L('Golden hour: set WB to DAYLIGHT so the camera keeps the warmth.','黃金時刻：白平衡設 DAYLIGHT，相機才不會把暖色抵銷。'))} <a href="#s-sun" data-go="sun">${t(L('Golden light scene','黃金光線場景'))}</a><br>${t(L('Blue hour: brace the camera or raise ISO.','藍調時刻：相機要靠穩或提高 ISO。'))} <a href="#s-night" data-go="night">${t(L('Night scene','夜景場景'))}</a></p></div>`;
+</div>`;
 const m0=lday===0?lNowM():(lsel??(lPos(e.g2)*1440||960));if(lday===0){const nl=el.querySelector('#lnowl');if(nl){const x=(lNowM()/1440*LW).toFixed(1);nl.setAttribute('x1',x);nl.setAttribute('x2',x)}}
 lMoveSun(lsel??m0);if(el.classList.contains('on')||!document.documentElement.classList.contains('rvon'))el.querySelectorAll('.ink').forEach(x=>x.classList.add('on'));
 const sky=el.querySelector('#sky');let drag=false;const pick=ev=>{const r=sky.getBoundingClientRect();const m=Math.max(0,Math.min(1440,(ev.clientX-r.left)/r.width*1440));lsel=m;lMoveSun(m)};

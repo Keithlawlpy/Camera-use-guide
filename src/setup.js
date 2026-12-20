@@ -6,8 +6,7 @@ const SETUP=[
 ];
 const setupInner=()=>{
  const done=SETUP.filter((_,i)=>ticks['su'+i]).length,all=done===SETUP.length;
- return `<details class="setup"${all?'':' open'}><summary><b>${t(all?L('Camera set up','相機已設定好'):L('Set up once','先設定一次'))}</b><span class="cnt">${done} / ${SETUP.length}</span></summary>
-<p class="why">${t(L('Do this at home before the trip. After that, every scene in this guide assumes C1 and ISO AUTO.','出發前在家做好。之後本指南每個場景都假設你用 C1 和 ISO AUTO。'))}</p>
+ return `<details class="setup fold"><summary><b>🛠️ ${t(all?L('Camera set up','相機已設定好'):L('Set up once, at home','在家先設定一次'))}</b><span class="cnt">${done} / ${SETUP.length}</span></summary>
 <ul class="ck">${SETUP.map(([a,b,j],i)=>`<li><label><input type="checkbox" data-k="su${i}" ${ticks['su'+i]?'checked':''}><span>${t(a)}<small>${t(b)}</small></span></label>${j?`<button class="lnk" type="button" data-jump="${j}">${t(L('Show me how','看做法'))}</button>`:''}</li>`).join('')}</ul></details>`};
 const setupCard=()=>`<section class="setupw rv" id="setup">${setupInner()}</section>`;
 const RESET=[
@@ -17,9 +16,8 @@ const RESET=[
  [L('Mode dial back to C1','模式轉盤轉回 C1'),L('So tomorrow starts from your look','明天就由你的風格開始')],
  [L('Charge both batteries, copy the photos','兩粒電池充電，備份相片'),L('Tonight, not tomorrow morning','今晚做，不要等明早')]
 ];
-const resetCard=()=>`<section class="reset rv"><div class="now-h"><h3>${t(L('Before you put it away','收機之前'))}</h3><span class="tate" aria-hidden="true">片付</span></div>
-<p class="why">${t(L('20 seconds. Settings left over from last night are the most common reason the next day\'s photos look wrong.','只需 20 秒。昨晚留下的設定，是第二天相片出錯最常見的原因。'))}</p>
-<ol>${RESET.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ol></section>`;
+const resetCard=()=>`<details class="reset fold"><summary>🌙 ${t(L('Before you put it away','收機之前'))}</summary>
+<ol>${RESET.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ol></details>`;
 const jumpClick=e=>{const a=e.target.closest('[data-jump]');if(!a)return false;
  const [tab,id]=a.dataset.jump.split(':');go(tab);
  setTimeout(()=>{const el=$(id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);return true};

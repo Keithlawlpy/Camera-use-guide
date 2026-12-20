@@ -1,6 +1,6 @@
 /* ---- "Right now" card: pick the light and the subject, get 3 big settings ---- */
-const NOWL=[['sun',L('Sun','晴')],['shade',L('Cloud / shade','陰 / 陰影')],['snow',L('Snow','雪')],['dusk',L('Dusk / night','黃昏 / 夜')],['indoor',L('Indoors','室內')]];
-const NOWS=[['place',L('Place','景物')],['people',L('People','人物')],['move',L('Moving','移動')]];
+const NOWL=[['sun',L('☀️ Sunny','☀️ 晴')],['shade',L('☁️ Cloudy','☁️ 陰')],['snow',L('❄️ Snow','❄️ 雪')],['dusk',L('🌙 Night','🌙 夜')],['indoor',L('🏠 Indoors','🏠 室內')]];
+const NOWS=[['place',L('🏞️ A place','🏞️ 景物')],['people',L('🧑 People','🧑 人物')],['move',L('🏃 Something moving','🏃 移動中')]];
 let nowL=ls.get('xs20-nowl')||'sun',nowS=ls.get('xs20-nows')||'place';
 const nowRows=()=>{
  const tele=lens==='50230',vid=mode==='video',dark=nowL==='dusk'||nowL==='indoor';
@@ -27,11 +27,11 @@ const nowScene=()=>{const id=nowS==='move'?'move':nowS==='people'&&(nowL==='sun'
 const BRUSH='<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 8.5C14 6.2 27 9.6 41 7.4S70 5.6 84 7.2 96 6 99 5.2"/></svg>';
 const nowEv=v=>{const m=String(v).replace('−','-').match(/^([+-]?)(\d*)([⅓⅔]?)/);if(!m)return 0;let x=(+m[2]||0)+(m[3]==='⅓'?1/3:m[3]==='⅔'?2/3:0);return m[1]==='-'?-x:x};
 const nowVf=()=>{const rows=nowRows(),ev=nowEv(t(rows[2][1]));
- return `<div class="vf-row">${rows.map(([k,v,n])=>{const p=t(v).split(' · ');return `<div><span class="k">${t(k)}</span><span class="v">${p.length>1?`<small>${p[0]}</small>${p[1]}`:p[0]}</span><span class="n">${t(n)}</span></div>`}).join('')}</div>
+ return `<div class="vf-row">${rows.map(([k,v,n])=>{const p=t(v).split(' · ');return `<div><span class="k">${t(k)}</span><span class="v">${p.length>1?`<small>${p[0]}</small>${p[1]}`:p[0]}</span></div>`}).join('')}</div>
 <div class="scale" aria-hidden="true">${['−3','−2','−1','0','+1','+2','+3'].map(x=>`<span>${x}</span>`).join('')}<i style="left:${(50+ev/6*100).toFixed(1)}%"></i></div>`};
-const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<button class="now-go" type="button" data-go="${sc}">${t(L('Open the whole scene','打開整個場景'))}: ${t(ov(o,'n'))}</button>`:''};
-const nowInner=()=>`${hd(t(L('What should I set, right now?','現在該怎樣設定？')),'',t(L('即今','即今')),'二',t(L('Right now','此時此地')))}
-<div class="words"><span class="q">${t(L('The light is','光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
+const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<button class="now-go" type="button" data-go="${sc}">${t(L('More for','更多：'))} ${t(ov(o,'n'))} ›</button>`:''};
+const nowInner=()=>`
+<div class="words"><span class="q">${t(L('Right now, the light is','此刻，光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
 <span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div></div>
 <div><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
 const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
