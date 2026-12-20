@@ -8,7 +8,7 @@ const setupInner=()=>{
  const done=SETUP.filter((_,i)=>ticks['su'+i]).length,all=done===SETUP.length;
  return `<details class="setup"${all?'':' open'}><summary><b>${t(all?L('Camera set up','相機已設定好'):L('Set up once','先設定一次'))}</b><span class="cnt">${done} / ${SETUP.length}</span></summary>
 <p class="why">${t(L('Do this at home before the trip. After that, every scene in this guide assumes C1 and ISO AUTO.','出發前在家做好。之後本指南每個場景都假設你用 C1 和 ISO AUTO。'))}</p>
-<ul class="ck">${SETUP.map(([a,b,j],i)=>`<li><label><input type="checkbox" data-k="su${i}" ${ticks['su'+i]?'checked':''}><span>${t(a)}<small>${t(b)}</small></span></label>${j?`<button class="lnk" type="button" data-jump="${j}">${t(L('How','做法'))} →</button>`:''}</li>`).join('')}</ul></details>`};
+<ul class="ck">${SETUP.map(([a,b,j],i)=>`<li><label><input type="checkbox" data-k="su${i}" ${ticks['su'+i]?'checked':''}><span>${t(a)}<small>${t(b)}</small></span></label>${j?`<button class="lnk" type="button" data-jump="${j}">${t(L('Show me how','看做法'))}</button>`:''}</li>`).join('')}</ul></details>`};
 const setupCard=()=>`<section class="setupw rv" id="setup">${setupInner()}</section>`;
 const RESET=[
  [L('Exposure comp. back to 0','曝光補償調回 0'),L('Rear command dial','後撥盤')],

@@ -63,10 +63,3 @@ overcast:{x:[[L('White bal.','白平衡'),'SHADE',''],[L('Exp. comp','曝光補�
 rain:{x:[[L('Exp. comp','曝光補償'),'−⅓',''],[L('Wind','風聲'),L('WIND FILTER ON','WIND FILTER 開'),''],[L('Protect','保護'),L('Shoot from shelter','在遮擋處拍'),'']],t:L('The sound of rain is half the memory. Record a few clips just for the sound.','雨聲是回憶的一半，專門錄幾段聲音。')}
 };
 const vidRows=(id,c)=>{const v=VR[id],C=CT[c],slow=v.fps==='slow';return [[L('Mode dial','模式轉盤'),v.dial||L('Movie','錄影'),v.dial?L('Turn the mode dial to Vlog','把模式轉盤轉到 Vlog'):L('MOVIE SETTING > SHOOTING MODE: A','MOVIE SETTING > SHOOTING MODE：A')],[L('Format','格式'),`4K ${slow?C.slow:C.fps}`,L('MOVIE SETTING > MOVIE MODE','MOVIE SETTING > MOVIE MODE')],[L('Shutter','快門'),slow?'1/100s':C.sh50,slow?L('Double the frame rate','幀率的兩倍'):L('Double the frame rate: natural motion','幀率的兩倍：動作自然')],...v.x]};
-/* ---- care lists by country ---- */
-const CAREX={
-jp:CARE,
-hk:[[L('Air-con to outside: lens fogs up','冷氣地方出街：鏡頭起霧'),L('Keep the camera in its bag for 10–20 minutes outdoors before taking it out','出街後先讓相機留在袋內 10 至 20 分鐘')],[L('Dry box (防潮箱) at home, 40–50% humidity','家中防潮箱，濕度 40–50%'),L('Hong Kong humidity grows mould inside lenses','香港濕氣會令鏡頭發霉')],[L('Rain or typhoon signal: rain cover','落雨或颱風：用防雨罩'),L('The lens is WR; the body is not','鏡頭有 WR；機身沒有')],[L('Never leave it in a hot car or in direct sun','不要放在熱車廂或猛烈陽光下'),L('Rated up to 40°C','官方上限 40°C')],[L('Spare battery charged','後備電池充滿電'),L('Charge both every night','每晚兩粒都充電')],[L('Wipe dry with microfibre at day\'s end','收工用超細纖維布抹乾'),'']],
-uk:[[L('Lens hood on in drizzle','毛毛雨時裝上遮光罩'),L('Keeps drops off the filter','擋住水點')],[L('Microfibre cloth in a dry pocket','超細纖維布放在乾的口袋'),L('Wipe the filter between shots','每拍幾張抹濾鏡')],[L('Rain cover or shelter in real rain','大雨用防雨罩或避雨'),L('The body is not sealed','機身沒有防滴防塵')],[L('Change battery and card under cover','在遮擋處換電池和記憶卡'),'']
-,[L('After a wet day: let it air-dry, bag open','濕了一天：打開袋讓它自然風乾'),L('Don\'t seal moisture inside a bag overnight','不要把濕氣封在袋內過夜')],[L('Spare battery charged','後備電池充滿電'),L('Cold days drain it faster','冷天耗電較快')]]
-};

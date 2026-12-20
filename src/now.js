@@ -24,13 +24,18 @@ const nowRows=()=>{
  return [first,[L('ISO','ISO'),iso,L('ISO button','ISO 按鈕')],[L('Exp. comp','曝光補償'),ec[0],ec[1]]];
 };
 const nowScene=()=>{const id=nowS==='move'?'move':nowS==='people'&&(nowL==='sun'||nowL==='shade')?'family':{sun:'sun',shade:'overcast',snow:'snow',dusk:'night',indoor:'indoor'}[nowL];return SCN[ctry].includes(id)?id:null};
-const nowInner=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);
- return `<div class="now-h"><h3>${t(L('Right now','現在就拍'))}</h3><span class="tate" aria-hidden="true">即</span></div>
-<div class="now-q">${t(L('Light','光線'))}</div><div class="now-c" role="group">${NOWL.map(([k,n])=>`<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}</button>`).join('')}</div>
-<div class="now-q">${t(L('Subject','主體'))}</div><div class="now-c" role="group">${NOWS.map(([k,n])=>`<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}</button>`).join('')}</div>
-<div class="now-set" aria-live="polite">${nowRows().map(([k,v,n])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span><span class="n">${t(n)}</span></div>`).join('')}</div>
-${o?`<button class="lnk now-go" type="button" data-go="${sc}">${t(L('More for','更多：'))} ${t(ov(o,'n'))} →</button>`:''}`};
-const nowCard=()=>`<section class="now rv" id="now">${nowInner()}</section>`;
+const BRUSH='<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1 8.5C14 6.2 27 9.6 41 7.4S70 5.6 84 7.2 96 6 99 5.2"/></svg>';
+const nowEv=v=>{const m=String(v).replace('−','-').match(/^([+-]?)(\d*)([⅓⅔]?)/);if(!m)return 0;let x=(+m[2]||0)+(m[3]==='⅓'?1/3:m[3]==='⅔'?2/3:0);return m[1]==='-'?-x:x};
+const nowVf=()=>{const rows=nowRows(),ev=nowEv(t(rows[2][1]));
+ return `<div class="vf-row">${rows.map(([k,v,n])=>{const p=t(v).split(' · ');return `<div><span class="k">${t(k)}</span><span class="v">${p.length>1?`<small>${p[0]}</small>${p[1]}`:p[0]}</span><span class="n">${t(n)}</span></div>`}).join('')}</div>
+<div class="scale" aria-hidden="true">${['−3','−2','−1','0','+1','+2','+3'].map(x=>`<span>${x}</span>`).join('')}<i style="left:${(50+ev/6*100).toFixed(1)}%"></i></div>`};
+const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<button class="now-go" type="button" data-go="${sc}">${t(L('Open the whole scene','打開整個場景'))}: ${t(ov(o,'n'))}</button>`:''};
+const nowInner=()=>`${hd(t(L('What should I set, right now?','現在該怎樣設定？')),'',t(L('即今','即今')),'二',t(L('Right now','此時此地')))}
+<div class="words"><span class="q">${t(L('The light is','光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
+<span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div></div>
+<div><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
+const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
 const nowClick=e=>{const a=e.target.closest('[data-nl],[data-ns]');if(!a)return false;
  if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
- const n=$('now');if(n)n.innerHTML=nowInner();return true};
+ for(const b of a.parentNode.querySelectorAll('button'))b.setAttribute('aria-pressed',b===a);
+ const v=$('vf');if(v){v.innerHTML=nowVf();v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash')}const g=$('nowgo');if(g)g.innerHTML=nowGo();return true};
