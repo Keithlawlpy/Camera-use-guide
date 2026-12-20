@@ -632,3 +632,38 @@ th,td{border-bottom-color:var(--hair2)}
 .box.fold{margin:8px 0}
 .box.fold>summary{font-size:clamp(18px,4.8vw,22px)}
 .lab-intro{margin-top:80px}
+
+/* ===== grouping pass (keith: "can't tell which belongs to which"; Laws of UX: common region, proximity, similarity) =====
+   every part of the Shoot page is one band: title on top, its controls and results close together inside,
+   a wide gap and a change of paper tone between bands */
+.blk{position:relative;margin:0 calc(-1*var(--pad));padding:52px var(--pad) 60px}
+.blk.tint{background:color-mix(in srgb,var(--ink) 5%,var(--paper))}
+:root[data-theme=dark] .blk.tint{background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+#v-shoot>.cap+.blk{margin-top:70px}
+.bh{display:flex;gap:14px;align-items:flex-start;margin:0 0 26px}
+.bem{flex:none;font-size:30px;line-height:1.2}
+.bh h2{font-size:clamp(28px,7.4vw,44px);line-height:1.15}
+.bh p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+.glab{font:500 13px/1.4 var(--goth);letter-spacing:.08em;color:var(--ink2);margin:0 0 8px}
+.glab span{letter-spacing:.02em;opacity:.8;margin-left:6px}
+/* the parts inside a band sit close to each other */
+.today,.light{margin:0}
+.today .words .q:first-child{margin-top:0}
+.vfw{margin-top:30px;padding-top:22px;border-top:1px solid var(--hair)}
+.vfw .vf{margin-top:4px}
+.light .lctl{grid-column:1/-1;margin:0 0 12px}
+.light .lab-k{margin:0 0 6px}
+.blk .sheetc{margin-top:0}
+.blk .rail{padding-top:4px}
+.blk .lnk{margin-top:4px}
+.blk .setupw,.blk .reset,.blk .fold{margin:0}
+.blk .fold+.fold,.blk .setupw+.fold{border-top:1px solid var(--hair)}
+@media(min-width:900px){.blk{margin:0;padding-left:48px;padding-right:48px}.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 56px;align-items:start}.vfw{margin-top:0;border-top:0;padding-top:0}}
+/* scene page: two labelled groups */
+.scn .glab{margin-top:30px}
+.scn .set{margin-top:0}
+.more{margin-top:44px}
+.more .fold{border-top:1px solid var(--hair)}
+.more .glab{margin-bottom:2px}
+.blk.tint{background:color-mix(in srgb,var(--ink) 7%,var(--paper)) var(--tex)}
+:root[data-theme=dark] .blk.tint{background:color-mix(in srgb,var(--ink) 7%,var(--paper)) var(--tex)}

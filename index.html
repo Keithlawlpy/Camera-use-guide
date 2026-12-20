@@ -653,6 +653,41 @@ th,td{border-bottom-color:var(--hair2)}
 .box.fold>summary{font-size:clamp(18px,4.8vw,22px)}
 .lab-intro{margin-top:80px}
 
+/* ===== grouping pass (keith: "can't tell which belongs to which"; Laws of UX: common region, proximity, similarity) =====
+   every part of the Shoot page is one band: title on top, its controls and results close together inside,
+   a wide gap and a change of paper tone between bands */
+.blk{position:relative;margin:0 calc(-1*var(--pad));padding:52px var(--pad) 60px}
+.blk.tint{background:color-mix(in srgb,var(--ink) 5%,var(--paper))}
+:root[data-theme=dark] .blk.tint{background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+#v-shoot>.cap+.blk{margin-top:70px}
+.bh{display:flex;gap:14px;align-items:flex-start;margin:0 0 26px}
+.bem{flex:none;font-size:30px;line-height:1.2}
+.bh h2{font-size:clamp(28px,7.4vw,44px);line-height:1.15}
+.bh p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
+.glab{font:500 13px/1.4 var(--goth);letter-spacing:.08em;color:var(--ink2);margin:0 0 8px}
+.glab span{letter-spacing:.02em;opacity:.8;margin-left:6px}
+/* the parts inside a band sit close to each other */
+.today,.light{margin:0}
+.today .words .q:first-child{margin-top:0}
+.vfw{margin-top:30px;padding-top:22px;border-top:1px solid var(--hair)}
+.vfw .vf{margin-top:4px}
+.light .lctl{grid-column:1/-1;margin:0 0 12px}
+.light .lab-k{margin:0 0 6px}
+.blk .sheetc{margin-top:0}
+.blk .rail{padding-top:4px}
+.blk .lnk{margin-top:4px}
+.blk .setupw,.blk .reset,.blk .fold{margin:0}
+.blk .fold+.fold,.blk .setupw+.fold{border-top:1px solid var(--hair)}
+@media(min-width:900px){.blk{margin:0;padding-left:48px;padding-right:48px}.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 56px;align-items:start}.vfw{margin-top:0;border-top:0;padding-top:0}}
+/* scene page: two labelled groups */
+.scn .glab{margin-top:30px}
+.scn .set{margin-top:0}
+.more{margin-top:44px}
+.more .fold{border-top:1px solid var(--hair)}
+.more .glab{margin-bottom:2px}
+.blk.tint{background:color-mix(in srgb,var(--ink) 7%,var(--paper)) var(--tex)}
+:root[data-theme=dark] .blk.tint{background:color-mix(in srgb,var(--ink) 7%,var(--paper)) var(--tex)}
+
 </style>
 </head>
 <body>
@@ -699,6 +734,8 @@ const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div>${kick?`<span class=
 /* one emoji per scene, so the eye finds it before the words */
 const EMO={snow:'❄️',night:'🌃',indoor:'🏠',family:'👨‍👩‍👧',portrait:'🧑',group:'👥',selfie:'🤳',arch:'⛩️',move:'🚃',walk:'🚶',sun:'🌅',harbour:'🌉',rain:'☔',overcast:'☁️'};
 const emo=id=>EMO[id]||'📷';
+/* a block: one soft band of paper holding a title and everything that belongs to it (common region + proximity) */
+const blk=(cls,em,title,sub,body)=>`<section class="blk ${cls}"><header class="bh"><span class="bem" aria-hidden="true">${em}</span><div><h2 class="ink">${title}</h2>${sub?`<p>${sub}</p>`:''}</div></header>${body}</section>`;
 
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-52L16-20H-16zM0-36L20 0H-20z" fill="#23413a"/><path d="M0-52L7-38L0-41L-7-38zM0-36L9-20L0-23L-9-20z" fill="#fff"/><rect x="-2.5" width="5" height="6" fill="#3a2a20"/></g>`;
@@ -1538,7 +1575,7 @@ const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<butto
 const nowInner=()=>`
 <div class="words"><span class="q">${t(L('Right now, the light is','此刻，光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
 <span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div></div>
-<div><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
+<div class="vfw"><p class="glab">📷 ${t(L('Your settings','你的設定'))}</p><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
 const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
 const nowClick=e=>{const a=e.target.closest('[data-nl],[data-ns]');if(!a)return false;
  if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
@@ -1717,13 +1754,12 @@ function lightDraw(){const el=$('light');if(!el)return;const e=lEvents(),cs=LCIT
 const day=new Intl.DateTimeFormat(lang==='z'?'zh-Hant':'en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(d);
 const row=(k,a,b,lab)=>`<li class="${k}"><span class="mono">${lFmt(a)}–${lFmt(b)}</span><b>${t(lab)}</b></li>`;
 const iso=d.toISOString().slice(0,10),nx=lNext(e);
-el.innerHTML=`<p class="lab-k">🌅 ${t(L(c[0],c[1]))} · ${day}</p>`+
-`<div class="ll"><p class="lnow">${nx.html}</p>
+el.innerHTML=`<div class="lctl">${cs.length>1?`<div class="seg" role="group" aria-label="${t(L('City','城市'))}">${cs.map((x,i)=>`<button type="button" data-lc="${i}" aria-pressed="${i===lcity}">${t(L(x[0],x[1]))}</button>`).join('')}</div>`:''}
+<div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button></div><label class="ldate"><span>${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div><div class="ll"><p class="lab-k">${t(L(c[0],c[1]))} · ${day}</p><p class="lnow">${nx.html}</p>
 <div class="sky" id="sky">${lSkySvg()}</div><div class="sky-read" aria-live="polite"></div>
 <p class="note">👆 ${t(L('Drag the sun','拖動太陽'))}</p></div>
 <div class="lright"><ol class="lrows">${row('blue',e.b1,e.g1,L('🌌 Blue','🌌 藍調'))}${row('gold',e.g1,e.g1e,L('🌅 Golden','🌅 黃金'))}${row('gold',e.g2,e.g2e,L('🌇 Golden','🌇 黃金'))}${row('blue',e.g2e,e.b2e,L('🌌 Blue','🌌 藍調'))}</ol>
-<div class="lctl">${cs.length>1?`<div class="seg" role="group" aria-label="${t(L('City','城市'))}">${cs.map((x,i)=>`<button type="button" data-lc="${i}" aria-pressed="${i===lcity}">${t(L(x[0],x[1]))}</button>`).join('')}</div>`:''}
-<div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button></div><label class="ldate"><span>${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div>
+
 </div>`;
 const m0=lday===0?lNowM():(lsel??(lPos(e.g2)*1440||960));if(lday===0){const nl=el.querySelector('#lnowl');if(nl){const x=(lNowM()/1440*LW).toFixed(1);nl.setAttribute('x1',x);nl.setAttribute('x2',x)}}
 lMoveSun(lsel??m0);if(el.classList.contains('on')||!document.documentElement.classList.contains('rvon'))el.querySelectorAll('.ink').forEach(x=>x.classList.add('on'));
@@ -1749,15 +1785,12 @@ const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
 <div class="vt" aria-hidden="true">${t(L('写真手帖','寫真手帖'))}</div>
 </section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
-${nowCard()}
-${lightCard()}
-${hd(t(L('What are you shooting?','你在拍甚麼？')),'','撮影')}
-<div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
-<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>
-${gl.length?`<div class="sec2"><h3 class="ink">📸 ${t(L('Recreate these shots','照住拍'))}</h3><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))}</button></div>
-<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div>`:''}
-<div class="twin">${setupCard()}${resetCard()}</div>
-<details class="fold rv"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`;
+${blk('tint','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
+${blk('','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
+${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings.','按相片看設定。')),`<div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
+<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>`)}
+${gl.length?blk('','📸',t(L('Recreate these shots','照住拍')),t(L('Real photos, with the settings to take them.','真實相片，附拍攝設定。')),`<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} (${G.filter(g=>(g.l||'1650')===lens).length})</button>`):''}
+${blk('tint','🧳',t(L('Before and after','出發前與收機後')),'',`${setupCard()}${resetCard()}<details class="fold"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`)}`;
 };
 const covLight=()=>{const el=$('covlt');if(!el||typeof lEvents!=='function')return;const sv=lday;lday=0;const n=lNext(lEvents());lday=sv;const c=lCity();
 el.querySelector('i').className=n.k==='blue'?'blue':n.k==='off'?'off':'';el.querySelector('span').textContent=`${t(L(c[0],c[1]))} · ${n.short||''}`};
@@ -1774,11 +1807,13 @@ $('v-scene').innerHTML=`<div class="scn"><div class="l">
 ${loc?`<p class="local"><b>${t(CT[ctry].n)}</b> · ${t(loc)}</p>`:''}
 </div><div class="r">
 ${lens==='50230'&&TELE[sc.id]?`<p class="local"><b>XC50-230</b> · ${t(TELE[sc.id].t)}</p>`:''}
+<p class="glab">📷 ${t(L('Set your camera','相機設定'))} <span>${t(L('tap a line for why','按一行看原因'))}</span></p>
 ${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}
 ${vid?`<details class="fold"><summary>🎬 ${t(L('Video tip','影片提示'))}</summary><p class="whyp">${t(VR[sc.id].t)} ${t(CT[ctry].fpsN)}</p></details>`:''}
+<div class="more"><p class="glab">📖 ${t(L('Learn more','了解更多'))}</p>
 <details class="fold"><summary>💡 ${t(L('Why this works','為甚麼這樣設定'))}</summary><p class="whyp">${t(sc.why)}</p></details>
 <details class="fold"><summary>🤔 ${t(L('Not looking right?','效果不對？'))}</summary><ul class="ifs">${sc.ifs.map(([a,b])=>`<li><b>${t(a)}</b>${t(b)}</li>`).join('')}</ul></details>
-<p class="try">🎯 ${t(sc.tr)}</p>
+<p class="try">🎯 ${t(sc.tr)}</p></div>
 <div class="pn"><button type="button" data-go="${pv.id}"><small>${t(L('Previous','上一個'))}</small>${t(ov(pv,'n'))}</button><button type="button" data-go="${nx.id}"><small>${t(L('Next','下一個'))}</small>${t(ov(nx,'n'))}</button></div>
 </div></div>`;
 };

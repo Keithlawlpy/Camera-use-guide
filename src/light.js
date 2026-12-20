@@ -60,13 +60,12 @@ function lightDraw(){const el=$('light');if(!el)return;const e=lEvents(),cs=LCIT
 const day=new Intl.DateTimeFormat(lang==='z'?'zh-Hant':'en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(d);
 const row=(k,a,b,lab)=>`<li class="${k}"><span class="mono">${lFmt(a)}–${lFmt(b)}</span><b>${t(lab)}</b></li>`;
 const iso=d.toISOString().slice(0,10),nx=lNext(e);
-el.innerHTML=`<p class="lab-k">🌅 ${t(L(c[0],c[1]))} · ${day}</p>`+
-`<div class="ll"><p class="lnow">${nx.html}</p>
+el.innerHTML=`<div class="lctl">${cs.length>1?`<div class="seg" role="group" aria-label="${t(L('City','城市'))}">${cs.map((x,i)=>`<button type="button" data-lc="${i}" aria-pressed="${i===lcity}">${t(L(x[0],x[1]))}</button>`).join('')}</div>`:''}
+<div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button></div><label class="ldate"><span>${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div><div class="ll"><p class="lab-k">${t(L(c[0],c[1]))} · ${day}</p><p class="lnow">${nx.html}</p>
 <div class="sky" id="sky">${lSkySvg()}</div><div class="sky-read" aria-live="polite"></div>
 <p class="note">👆 ${t(L('Drag the sun','拖動太陽'))}</p></div>
 <div class="lright"><ol class="lrows">${row('blue',e.b1,e.g1,L('🌌 Blue','🌌 藍調'))}${row('gold',e.g1,e.g1e,L('🌅 Golden','🌅 黃金'))}${row('gold',e.g2,e.g2e,L('🌇 Golden','🌇 黃金'))}${row('blue',e.g2e,e.b2e,L('🌌 Blue','🌌 藍調'))}</ol>
-<div class="lctl">${cs.length>1?`<div class="seg" role="group" aria-label="${t(L('City','城市'))}">${cs.map((x,i)=>`<button type="button" data-lc="${i}" aria-pressed="${i===lcity}">${t(L(x[0],x[1]))}</button>`).join('')}</div>`:''}
-<div class="seg" role="group" aria-label="${t(L('Day','日子'))}"><button type="button" data-ld="0" aria-pressed="${lday===0}">${t(L('Today','今日'))}</button><button type="button" data-ld="1" aria-pressed="${lday===1}">${t(L('Tomorrow','明日'))}</button></div><label class="ldate"><span>${t(L('Trip day','旅程日'))}</span><input type="date" id="ldate" value="${iso}"></label></div>
+
 </div>`;
 const m0=lday===0?lNowM():(lsel??(lPos(e.g2)*1440||960));if(lday===0){const nl=el.querySelector('#lnowl');if(nl){const x=(lNowM()/1440*LW).toFixed(1);nl.setAttribute('x1',x);nl.setAttribute('x2',x)}}
 lMoveSun(lsel??m0);if(el.classList.contains('on')||!document.documentElement.classList.contains('rvon'))el.querySelectorAll('.ink').forEach(x=>x.classList.add('on'));

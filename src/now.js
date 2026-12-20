@@ -33,7 +33,7 @@ const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<butto
 const nowInner=()=>`
 <div class="words"><span class="q">${t(L('Right now, the light is','此刻，光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
 <span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div></div>
-<div><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
+<div class="vfw"><p class="glab">📷 ${t(L('Your settings','你的設定'))}</p><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
 const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
 const nowClick=e=>{const a=e.target.closest('[data-nl],[data-ns]');if(!a)return false;
  if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
