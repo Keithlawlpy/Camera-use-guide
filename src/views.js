@@ -4,7 +4,7 @@ let gf=null,gi=0;
 const glist=()=>G.filter(g=>(g.l||'1650')===lens&&(gf==='all'||g.c===(gf||ctry)));
 const renderPhotos=()=>{
 const gl=glist(),f=gf||ctry;
-$('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe through. Tap "How to take it" for the exact X-S20 settings and steps.','左右掃。按「點樣影」看 X-S20 設定和步驟。')),'作例','一',t(L('Recreate','照住拍')))+
+$('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe through. Tap "How to take it" for the exact X-S20 settings and steps.','左右掃。按「點樣影」看 X-S20 設定和步驟。')),'作例')+
 `<div class="chips" role="group">${[...Object.keys(CT),'all'].map(k=>`<button type="button" data-gf="${k}" aria-pressed="${k===f}">${k==='all'?t(L('All','全部')):t(CT[k].n)}</button>`).join('')}</div>
 <div class="galnav"><div class="cnt" id="gcnt"></div><button class="bb" type="button" id="gprev" aria-label="Previous photo">‹</button><button class="bb" type="button" id="gnext" aria-label="Next photo">›</button></div>
 <div class="prog"><i id="gprog"></i></div>
@@ -14,7 +14,7 @@ $('v-photos').insertAdjacentHTML('beforeend',insp(f));gi=0;galUpd();
 const gal=$('gal');let tm,raf;const lean=()=>{raf=0;const gr=gal.getBoundingClientRect(),cx=gr.left+gr.width/2;for(const c of gal.children){const r=c.getBoundingClientRect();if(!r.width)continue;const d=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/r.width));c.style.transform=`rotate(${(d*2.2).toFixed(2)}deg) translateY(${(Math.abs(d)*8).toFixed(1)}px)`}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches){gal.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(lean)},{passive:true});requestAnimationFrame(lean)}
 gal.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=gal.querySelector('.gc');if(!c)return;gi=Math.round(gal.scrollLeft/(c.offsetWidth+16));galUpd()},60)},{passive:true});
 };
-const galUpd=()=>{const n=glist().length;gi=Math.max(0,Math.min(gi,n-1));const c=$('gcnt');if(c)c.innerHTML=`${KN[gi]||gi+1} / ${KN[n-1]||n}<small>${gi+1} of ${n}</small>`;const p=$('gprog');if(p)p.style.width=((gi+1)/n*100)+'%'};
+const galUpd=()=>{const n=glist().length;gi=Math.max(0,Math.min(gi,n-1));const c=$('gcnt');if(c)c.innerHTML=`${KN[gi]||gi+1} / ${KN[n-1]||n}<small>${gi+1} / ${n}</small>`;const p=$('gprog');if(p)p.style.width=((gi+1)/n*100)+'%'};
 const galGo=d=>{const gal=$('gal'),cs=gal.querySelectorAll('.gc');gi=Math.max(0,Math.min(cs.length-1,gi+d));gal.scrollTo({left:cs[gi].offsetLeft-gal.firstElementChild.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});galUpd()};
 const VB=[
 [L('Shutter = double the frame rate','快門 = 幀率的兩倍'),L('25P → 1/50s, 50P → 1/100s. This gives motion the natural blur our eyes expect. Much faster looks jittery; slower smears.','25P → 1/50 秒，50P → 1/100 秒。動作有自然的模糊感。快太多會跳格，慢了會拖影。')],
@@ -26,7 +26,7 @@ const VB=[
 ];
 const renderBasics=()=>{
 const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
-$('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本','一',t(L('Basics','基礎')))+
+$('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本')+
 (mode==='video'?vb:'')+
 `${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
 <h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
@@ -55,7 +55,7 @@ $('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本
 };
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
-$('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'','構図','一',t(L('Frame','構圖')))+`
+$('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'',t(L('構図','構圖')))+`
 <h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
 <details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
@@ -66,7 +66,7 @@ ${mode==='video'?`<div class="box"><b>${t(L('For video','拍影片時'))}:</b> $
 <div class="try">🎯 ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
 };
 const renderLook=()=>{
-$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶一樣的相片')),'','思出','一',t(L('Look','風格')))+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
+$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶<br>一樣的相片')),'','思出')+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
 <div class="lab" id="lab"></div>
 ${mode==='video'?`<div class="box"><b>${t(L('In video','影片模式'))}:</b> ${t(L('Film simulation, white balance and tone settings all apply to video. Grain effect does not, so the video look will be a little cleaner.','菲林模擬、白平衡和色調設定都適用於影片；顆粒效果則不適用，所以影片會乾淨一點。'))}</div>`:''}
 <div class="grid2"><div>
