@@ -13,23 +13,28 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="https://keithlawlpy.github.io/Camera-use-guide/">
 <link rel="alternate" hreflang="zh-Hant" href="https://keithlawlpy.github.io/Camera-use-guide/zh/">
-<meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20, designed like a Japanese photo book: washi paper, an inked hanko seal, Mincho type and one picture at a time. Separate English and Traditional Chinese editions. The opening page shows a full-screen photo and live light, a sentence you complete to get three big starting settings in a viewfinder-style readout, a draggable sun curve for golden and blue hour, and a contact sheet of scenes that grows into each scene page. Also: a swipeable gallery of photos to recreate, exposure basics with a mixer, composition with a grid on a real photo, and a film-look preview lab.">
+<meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20, designed like a Japanese photo book: torn washi paper in vermilion, indigo, pine and turmeric, an inked hanko seal, old sign-painter lettering and one picture at a time. Separate English and Traditional Chinese editions. The opening page shows a full-screen photo and live light, a sentence you complete to get three big starting settings in a viewfinder-style readout, a draggable sun curve for golden and blue hour, and a contact sheet of scenes that grows into each scene page. Also: a swipeable gallery of photos to recreate, exposure basics with a mixer, composition with a grid on a real photo, and a film-look preview lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<script>try{var th=localStorage.getItem('xs20-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}catch(_){}</script>
+<link rel="preload" href="fonts/display-jp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{var th=localStorage.getItem('xs20-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th;}catch(_){}
+/* the book opens once per visit, only when landing on the cover */
+{let seen=null;try{seen=sessionStorage.getItem('xs20-open');sessionStorage.setItem('xs20-open','1')}catch(_){}
+if(!seen&&/^#?(shoot)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('op')}</script>
 <style>
+@font-face{font-family:Lubri;src:url(fonts/display-jp.woff2) format('woff2');font-display:block}
 /* 写真手帖 · paper edition (Dec 2026 redesign)
    IDEA     a photo book you can hold: one picture at a time, quiet type, lots of paper (ma).
    GROUND   kinari washi in the day, sumi paper at night. Ink, one vermilion (shu), indigo (ai) for blue hour.
-   TYPE     Zen Old Mincho + Zen Kaku Gothic New (English edition); Noto Serif TC + Noto Sans TC (中文版),
-            Chinese set 6% smaller with looser leading and light tracking.
+   TYPE     Lubri (WDXL Lubrifont, sign-painter and camera-dial lettering) for titles and settings in both editions;
+            Zen Kaku Gothic New / Noto Sans TC for reading. Rules: see "colour pass" at the end.
    HAND     inked hanko, grease-pencil circles on the contact sheet, brush underline on chosen words.
    NO       rounded cards, offset shadows, pills, emoji, mono caps labels. */
 
 :root{
  --paper:#f3eee3;--print:#fbf8f1;--ink:#1c1915;--ink2:#575046;--hair:#cdc2ad;--hair2:#e2d9c8;
  --shu:#b3361f;--shu-ink:#a3301b;--ai:#27405f;--kin:#b5822f;--shade:rgba(40,28,10,.14);
- --min:"Zen Old Mincho","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+ --min:Lubri,"Zen Kaku Gothic New","Hiragino Sans","Noto Sans TC","PingFang TC",sans-serif;
  --goth:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
  --pad:max(22px,env(safe-area-inset-left,0px));--top:56px;--nav:64px;
  --ease:cubic-bezier(.2,.7,.1,1);
@@ -40,7 +45,7 @@
  --shu:#e8765a;--shu-ink:#f08a6e;--ai:#9fb7d8;--kin:#e0b15e;--shade:rgba(0,0,0,.45);color-scheme:dark;
 }
 :root:lang(zh-Hant){
- --min:"Noto Serif TC","Songti TC","PMingLiU",serif;
+ --min:Lubri,"Zen Kaku Gothic New","Hiragino Sans","Noto Sans TC","PingFang TC",sans-serif;
  --goth:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -272,6 +277,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-tem
 .ck input::after{content:"済";font:600 15px/1 var(--min);color:#fff;opacity:0;transition:opacity .3s}
 .ck input:checked{background:var(--shu);border-color:var(--shu);border-radius:46% 54% 51% 49% / 55% 47% 53% 45%;transform:rotate(-6deg)}
 .ck input:checked::after{opacity:1}
+.ck input:lang(zh-Hant)::after{content:"成"}
 .ck input:checked+span{color:var(--ink2)}
 .ck label>span{font-weight:500}
 .ck small{display:block;color:var(--ink2);font-size:14.5px;font-weight:400;margin-top:2px}
@@ -535,8 +541,9 @@ input[type=range]:disabled{opacity:.4}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(prefers-reduced-motion:no-preference){.view.in{animation:vin .55s var(--ease)}@keyframes vin{from{opacity:0}}}
 :root[data-theme=dark] img.bgp,:root[data-theme=dark] .frame img{filter:brightness(.86) saturate(.9)}
-:root[data-theme=light]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .7 -.25'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .75 -.52'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .22 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' transform='rotate(-24 180 180)'/%3E%3C/svg%3E")}
-:root[data-theme=dark]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 -.5'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' transform='rotate(-24 180 180)'/%3E%3C/svg%3E")}
+:root{--tex-day:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .7 -.25'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .75 -.52'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .22 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' transform='rotate(-24 180 180)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{--tex:var(--tex-day)}
+:root[data-theme=dark]{--tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.52'/%3E%3C/filter%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' transform='rotate(-24 180 180)'/%3E%3C/svg%3E")}
 .vf .v small{font:500 .42em/1 var(--goth);letter-spacing:.1em;color:#a99f8d;margin-right:.35em;vertical-align:.35em}
 .wd button svg path{stroke-dasharray:1;stroke-dashoffset:1}
 .wd button[aria-pressed=true] svg path{stroke-dashoffset:0}
@@ -555,8 +562,8 @@ nav.tabs{border-top:0;box-shadow:0 -18px 30px -24px var(--shade)}
 .sh .tate{border:0;padding-left:0}
 .sh .lab-k{display:block;margin-bottom:10px}
 /* cover: photo dissolves into the paper, the title sits across the seam */
-.cover{height:min(76svh,820px);min-height:440px;background:none}
-.cover img.bgp{-webkit-mask-image:linear-gradient(#000 52%,transparent 97%);mask-image:linear-gradient(#000 52%,transparent 97%)}
+.cover{height:min(72svh,820px);min-height:440px;background:none}
+.cover img.bgp{-webkit-mask-image:linear-gradient(#000 48%,transparent 87%);mask-image:linear-gradient(#000 48%,transparent 87%)}
 .cover::after{background:linear-gradient(180deg,rgba(10,8,6,.32) 0,rgba(10,8,6,0) 28%)}
 #v-shoot>.cap{position:relative;z-index:2;margin:-118px 0 0}
 #v-shoot>.cap .ed{font:500 13px/1.4 var(--goth);letter-spacing:.1em;color:var(--ink2)}
@@ -688,11 +695,165 @@ th,td{border-bottom-color:var(--hair2)}
 .blk.tint{background:color-mix(in srgb,var(--ink) 7%,var(--paper)) var(--tex)}
 :root[data-theme=dark] .blk.tint{background:color-mix(in srgb,var(--ink) 7%,var(--paper)) var(--tex)}
 
+/* ===== colour pass (Dec 23) =====
+   Red paper always means "your camera settings": Right now, a scene's settings, the Look card.
+   The light planner is the sky at the hour you drag to. Each tab has one dye: Basics indigo, Frame pine, Look turmeric.
+   Everything else stays plain washi so photos keep the attention. Sheets meet at a torn edge. */
+:root{--red:#b3311b;--cream:#fff4df;--fibre:#fffaf0;
+ --torn-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1290' height='26' viewBox='0 0 1290 26'%3E%3Cpath d='M0 26 L0 9.6 7 10.6 11 8.6 17 8.0 24 9.1 33 7.9 43 8.7 51 6.8 60 4.5 70 6.9 80 9.2 87 10.0 97 11.2 102 11.8 109 10.8 117 10.2 125 12.2 133 14.3 144 13.1 154 17.1 162 15.8 172 15.6 177 18.6 181 17.8 186 16.6 196 13.1 201 13.2 211 15.9 222 13.1 230 10.4 237 10.8 241 13.1 252 15.1 259 15.2 267 14.9 278 14.0 287 11.8 298 12.3 302 11.8 306 12.4 311 12.5 319 12.1 328 7.8 337 11.1 344 11.6 351 10.6 359 9.5 368 7.6 378 6.2 387 5.2 394 6.8 401 8.2 408 8.9 414 11.7 421 8.3 429 8.6 439 6.0 448 8.7 455 5.8 464 5.4 471 5.8 482 3.6 492 9.0 499 11.8 505 12.9 514 11.4 520 9.2 528 10.1 532 12.2 543 14.8 551 11.3 556 10.1 564 10.5 572 8.1 582 9.6 589 7.6 598 7.0 609 9.4 613 10.5 617 7.9 625 8.4 634 5.0 639 3.6 650 6.5 657 6.5 664 8.6 670 6.6 675 8.4 682 5.2 689 8.0 695 9.7 702 8.9 711 9.3 718 7.8 727 5.7 734 9.7 741 11.8 747 9.9 756 12.8 766 13.1 774 10.4 778 9.1 782 5.5 792 4.2 802 5.0 811 8.1 819 7.9 828 9.9 833 12.1 838 10.2 847 7.9 853 10.3 860 8.9 866 7.8 874 11.5 883 10.3 892 11.0 900 12.7 905 10.0 915 9.6 924 7.6 930 8.5 935 11.5 941 11.3 951 11.3 957 9.1 964 7.3 970 8.7 981 9.9 988 12.5 996 12.0 1006 11.4 1017 10.0 1022 12.3 1033 13.0 1038 11.2 1047 14.8 1053 14.8 1060 14.9 1065 16.5 1071 17.1 1075 14.8 1083 13.0 1093 12.1 1098 11.0 1103 13.8 1108 14.5 1117 15.2 1126 16.7 1132 17.7 1140 14.9 1148 15.0 1156 13.5 1165 13.7 1175 13.9 1186 11.9 1195 12.8 1203 11.7 1209 10.3 1218 10.7 1224 8.7 1234 6.8 1240 8.4 1247 8.7 1256 9.0 1261 6.2 1266 9.9 1271 7.6 1280 10.6 1288 7.9 1290 9.6 V26 Z'/%3E%3C/svg%3E");
+ --torn-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1290' height='26' viewBox='0 0 1290 26'%3E%3Cpath d='M0 26 L0 10.4 5 9.7 11 13.1 19 13.1 27 11.8 31 8.0 37 10.0 44 6.1 55 4.9 61 6.1 70 7.5 80 7.2 85 11.3 90 14.3 99 15.5 106 16.8 115 14.7 124 17.5 132 13.0 139 12.4 150 13.7 155 10.0 162 9.6 168 13.1 173 10.4 182 13.4 191 11.2 201 10.4 208 9.3 215 9.4 221 5.8 226 7.2 235 8.6 246 4.5 251 5.9 260 6.7 265 7.6 275 7.0 284 9.8 289 12.6 294 13.2 301 9.7 309 9.4 316 12.5 324 10.7 329 9.0 334 11.4 342 7.5 349 6.9 358 7.0 364 5.4 373 5.8 381 10.8 392 12.6 398 14.5 405 16.6 412 17.0 422 14.8 427 13.8 437 10.7 445 13.8 456 15.3 464 12.9 471 13.8 477 10.6 483 8.6 493 7.8 503 8.2 513 8.1 524 11.3 529 12.9 539 12.3 549 11.2 558 15.0 568 11.5 576 8.5 587 12.6 591 13.0 600 9.6 610 13.4 617 15.6 626 14.4 632 13.0 640 11.2 646 7.9 653 9.2 657 6.5 663 8.1 667 10.4 677 9.8 687 11.8 695 15.8 705 11.2 712 10.2 717 12.3 725 12.6 733 14.9 742 16.5 748 17.9 755 18.0 760 19.2 770 19.4 776 15.5 786 17.2 791 14.1 797 17.1 806 16.4 815 13.0 823 12.3 830 13.1 835 13.7 843 16.6 849 17.9 857 13.8 863 12.7 873 12.3 877 10.1 887 7.3 893 7.7 901 7.5 911 10.1 919 9.1 925 10.7 933 11.2 939 12.0 946 11.8 953 11.2 962 8.0 972 7.4 981 5.8 987 7.8 992 6.6 997 6.8 1007 8.0 1015 6.0 1021 8.0 1032 6.7 1036 6.2 1047 9.5 1058 7.3 1063 11.1 1071 9.3 1080 8.3 1085 4.1 1093 6.5 1099 8.4 1107 9.7 1113 11.8 1118 13.6 1128 14.6 1137 13.3 1142 11.7 1152 13.8 1162 15.7 1170 13.9 1180 13.9 1185 13.1 1194 10.9 1202 8.8 1212 6.3 1221 10.8 1227 10.6 1234 14.1 1241 13.9 1249 17.2 1254 18.0 1263 15.7 1270 16.1 1275 17.7 1283 15.7 1287 13.4 1290 10.4 V26 Z'/%3E%3C/svg%3E");
+ --pg:var(--shu);--pg-on:#fff}
+:root[data-theme=dark]{--red:#8c2918;--fibre:#4a4238}
+body[data-v=basics]{--pg:#27477a}body[data-v=frame]{--pg:#2f5d46}body[data-v=look]{--pg:#e3a32b;--pg-on:#1c1915}
+:root[data-theme=dark] body[data-v=basics]{--pg:#3a5e96}:root[data-theme=dark] body[data-v=frame]{--pg:#3c7258}:root[data-theme=dark] body[data-v=look]{--pg:#c98d22}
+:root[data-theme=dark] body[data-v=shoot]{--pg:#b8452e}
+
+/* type: one voice for titles and numbers, plain gothic for reading */
+h2,h3,h4,.words,.vf .v,.set .v,.kick b,.fold>summary,.fix summary{font-synthesis:none}
+h2{font-size:clamp(44px,12vw,84px);line-height:1;letter-spacing:.005em;font-weight:400}
+h3{font-size:clamp(28px,7vw,40px);line-height:1.1;font-weight:400}
+h4{font-size:25px;line-height:1.2;font-weight:400}
+:lang(zh-Hant) h2{font-size:clamp(40px,11vw,76px);line-height:1.1}
+:lang(zh-Hant) h3{font-size:clamp(26px,6.6vw,36px);line-height:1.2}
+#v-shoot>.cap h2{font-weight:400;font-size:clamp(50px,15.2vw,108px);line-height:.96;letter-spacing:0;max-width:none}
+:lang(zh-Hant) #v-shoot>.cap h2{font-weight:400;font-size:clamp(52px,14.6vw,100px);line-height:1.06;letter-spacing:.02em;max-width:7em}
+.whyp,.panel p,.try,.mx-say,table.lens2 :is(th,td):nth-child(n+2){font-family:var(--goth)}
+.whyp,.try,.mx-say{font-size:16.5px;line-height:1.75}
+.kick b{font-size:21px;font-weight:400}.kick span{line-height:1.4}
+.frame b,.mini b{font-size:21px;line-height:1.2;font-weight:400}
+:lang(zh-Hant) .frame b{font-size:20px}
+.fold>summary,.setup summary b,.box.fold>summary{font-size:clamp(23px,5.8vw,28px);line-height:1.2;font-weight:400}
+.fix summary{font-size:clamp(22px,5.5vw,26px);line-height:1.2;font-weight:400}
+.tri b,.ax .row b,.easy li b,ul.ifs b,.notes b,.insp figcaption b,.sim b,.gc h4,.pn button{font-weight:400;font-size:22px;line-height:1.2}
+.ax .row .mono{font-size:22px}.recipe .v,.lab-rec dd,.gc .kv b{font-weight:400;font-size:20px}.gc .kv b{font-size:19px}
+.lab-ro{font-size:28px}.lab-ro b{font-family:var(--min);font-size:21px;font-weight:400}.lr b{font-weight:400;font-size:19px}.lab-mt{font-family:var(--goth)}
+.easy h3,.lab-intro b,.insp .hd2 h3{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:400}
+.sky-read b{font-weight:400;font-size:46px}.light .lnow{font-size:clamp(32px,8.4vw,46px);line-height:1.1}
+.sheet .grab b{font-weight:400;font-size:25px}
+.tab i{font-weight:400;font-size:24px}
+.scn .tt h2{font-size:clamp(50px,14vw,88px)}
+.reset li b,.ck label>span{font-size:17px}
+.reset li::before,.easy .n,.sheet ol li::before{font-weight:400;font-size:24px;line-height:1.15}
+
+/* small Chinese is easier to read in the plain face; the sign lettering is for big words */
+:lang(zh-Hant) :is(.fold>summary,.setup summary b,.fix summary,.frame b,.mini b,h4,.tri b,.ax .row b,.easy li b,ul.ifs b,.notes b,.insp figcaption b,.pn button,.lab-rec dd,.recipe .v,.gc .kv b,.sheet .set .v,.lab-ro b){font-family:var(--goth);font-weight:700;letter-spacing:.03em}
+:lang(zh-Hant) :is(.fold>summary,.setup summary b,.box.fold>summary){font-size:20px;line-height:1.5}
+:lang(zh-Hant) .fix summary{font-size:19px;line-height:1.5}
+:lang(zh-Hant) :is(.frame b,.mini b,.tri b,.easy li b,ul.ifs b,.notes b,.insp figcaption b,.pn button){font-size:17px;line-height:1.5}
+:lang(zh-Hant) :is(.lab-rec dd,.recipe .v){font-size:18px;line-height:1.4}:lang(zh-Hant) .gc .kv b{font-size:16px}:lang(zh-Hant) h4{font-size:21px}
+.scn .tt .tate{border:0;font-size:24px;letter-spacing:.1em}
+.lab-ch{gap:0 20px}
+
+/* top bar */
+.hanko{padding:0;border:0;background:none;cursor:pointer;width:40px;height:40px;margin-left:-3px}
+@media(max-width:599px){.clk{display:none}}
+.tab i::before{background:var(--pg)}
+.tab[aria-current=page] i{color:var(--pg-on)}
+.tab[aria-current=page]{color:var(--ink)}
+
+/* a sheet of washi with a torn top edge, laid over the one before it */
+.blk,.cam,.plate{--bg:var(--paper)}
+.blk{background:var(--bg) var(--tex);padding-top:46px;padding-bottom:84px}
+.blk::before,.blk::after,.cam::before,.cam::after,.lab-rec::before,.lab-rec::after{content:"";position:absolute;left:0;right:0;height:26px;pointer-events:none;-webkit-mask:var(--torn-a) 0 0/1290px 26px repeat-x;mask:var(--torn-a) 0 0/1290px 26px repeat-x}
+.blk::before{top:-28px;background:var(--fibre);-webkit-mask-image:var(--torn-b);mask-image:var(--torn-b)}
+.blk::after{top:-24.5px;background:var(--edge,var(--bg)) var(--tex)}
+.blk.tint{--bg:color-mix(in srgb,var(--ink) 7%,var(--paper))}
+.blk.tint,:root[data-theme=dark] .blk.tint{background:var(--bg) var(--tex)}
+.blk:not(.shu):not(.sky)+.blk:not(.shu):not(.sky)::before{opacity:.8}
+
+/* red paper: your camera settings */
+.blk.shu,.cam,.lab-rec{--bg:var(--red);--ink:var(--cream);--ink2:#ffdcc4;--shu:#ffd167;--shu-ink:#ffe2a1;--hair:rgba(255,244,223,.32);--hair2:rgba(255,244,223,.2);--ai:#ffe2a1;color:var(--ink);background:var(--bg) var(--tex)}
+#v-shoot>.cap+.blk{margin-top:74px}
+.shu .words{font-size:clamp(32px,8.6vw,48px);line-height:1.2;font-weight:400}
+:lang(zh-Hant) .shu .words{font-size:clamp(30px,8vw,44px)}
+.shu .words .q{font-size:14px;letter-spacing:.04em;margin:22px 0 4px}
+.shu .wd{gap:2px .5em}
+.shu .wd button{opacity:.86;color:var(--ink2);min-height:44px}
+.shu .wd button[aria-pressed=true]{opacity:1;color:#fff}
+.wd .sep{display:none}
+.wd button svg path{opacity:0}.wd button[aria-pressed=true] svg path{opacity:1}
+.vf-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 12px}
+.vf .v,.vf-row .v{font-weight:400;font-size:clamp(38px,11.4vw,64px);line-height:1;letter-spacing:0;margin:4px 0}
+.vf .v small{font-family:var(--min);font-size:.5em;vertical-align:baseline;color:var(--shu);margin-right:.25em}
+.vf .k{font-size:13.5px;letter-spacing:.04em}
+.cam{position:relative;margin:52px calc(-1*var(--pad)) 0;padding:18px var(--pad) 30px}
+.cam::before,.lab-rec::before{top:-25px;background:var(--bg) var(--tex)}
+.cam::after,.lab-rec::after{bottom:-25px;background:var(--bg) var(--tex);transform:scaleX(-1) rotate(180deg)}
+.cam .glab,.scn .cam .glab{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.cam .set .v,:lang(zh-Hant) .cam .set .v{font-size:clamp(30px,8vw,42px);line-height:1.08;font-weight:400}
+.cam .set>div{padding:8px 0;align-items:baseline}
+.cam .set .k{padding-top:0;font-size:14px;letter-spacing:.03em}
+.cam .set .n{font-size:15.5px}
+.cam+.more{margin-top:64px}.cam+.fold{margin-top:46px}.lab-rec+*{margin-top:46px}
+.lab-rec{box-shadow:none;margin:52px calc(-1*var(--pad)) 0;padding:26px var(--pad) 28px;position:relative}
+.lab-rec h3{font-size:clamp(32px,8.4vw,44px)}
+.lab-rec dd{font-size:23px;line-height:1.15}.lab-rec dt{font-size:13px;letter-spacing:.03em}
+@media(min-width:900px){.cam,.lab-rec{margin-left:0;margin-right:0;padding-left:32px;padding-right:32px}.scn .cam{margin-top:28px}}
+
+/* the sky at the chosen hour */
+@property --s1{syntax:"<color>";inherits:true;initial-value:#a9cfe0}
+@property --s2{syntax:"<color>";inherits:true;initial-value:#e6eedd}
+@property --star{syntax:"<number>";inherits:true;initial-value:0}
+.blk.sky{--edge:var(--s1);transition:--s1 .9s var(--ease),--s2 .9s var(--ease),--star .9s;
+ /* a few stars, only in the strip above the title */
+ background:radial-gradient(circle at 22% 40%,rgb(255 246 224/var(--star)) 0 1.1px,transparent 1.9px) 0 10px/170px 60px repeat-x,radial-gradient(circle at 71% 70%,rgb(255 246 224/calc(var(--star)*.75)) 0 .9px,transparent 1.7px) 0 0/113px 74px repeat-x,radial-gradient(circle at 48% 22%,rgb(255 246 224/calc(var(--star)*.55)) 0 .8px,transparent 1.5px) 0 14px/67px 70px repeat-x,var(--tex),linear-gradient(var(--s1),var(--s2))}
+.blk.sky[data-ph=day]{--s1:#9ccbe0;--s2:#e9eed9;--ink2:#36454a;--shu-ink:#8f2612;--shu:#b3311b;--hair:rgba(20,40,50,.25);--ai:#1d3a5c}
+.blk.sky[data-ph=gold]{--s1:#f0a24a;--s2:#f8dca0;--ink:#24140a;--ink2:#54331a;--shu-ink:#8a1f0c;--shu:#a82410;--hair:rgba(80,40,0,.28)}
+.blk.sky[data-ph=blue]{--s1:#1e3767;--s2:#435e92}
+.blk.sky[data-ph=night]{--s1:#0e1730;--s2:#263a62;--star:.85}
+.blk.sky:is([data-ph=blue],[data-ph=night]){--ink:#fdf6e6;--ink2:#d5def0;--shu:#ffb25e;--shu-ink:#ffcf8f;--hair:rgba(255,255,255,.26);color-scheme:dark}
+:root[data-theme=dark] .blk.sky[data-ph=day]{--s1:#1c4358;--s2:#33606a}
+:root[data-theme=dark] .blk.sky[data-ph=gold]{--s1:#6d3a12;--s2:#8a5320}
+:root[data-theme=dark] .blk.sky:is([data-ph=day],[data-ph=gold]){--ink:#fdf6e6;--ink2:#f0dfc8;--shu:#ffb25e;--shu-ink:#ffd9a0;--hair:rgba(255,255,255,.26)}
+.blk.sky{color:var(--ink)}
+.blk:is(.shu,.sky),.cam,.lab-rec,.plate,.open .jk{--tex:var(--tex-day)}
+.sky .sky text{font-size:11.5px}
+.sky .sky .sun{r:8px}.sky .sky .sun-r{r:15px}
+.sky .sky .band-g{fill:#ffc45c;opacity:.4}.sky .sky .band-b{fill:#7ea2e0;opacity:.4}
+
+/* page headers: one dye, one pattern, the page's kanji as large as it goes */
+.view>.sh.plate:first-child{position:relative;isolation:isolate;display:block;margin:0 calc(-1*var(--pad)) 44px;padding:34px var(--pad) 54px;min-height:250px;background:var(--pg) var(--tex);color:var(--pg-on);overflow:clip}
+.plate::before{content:"";position:absolute;inset:0;z-index:-1;background:currentColor;opacity:.17;-webkit-mask:var(--pt) 0 0;mask:var(--pt) 0 0;-webkit-mask-image:var(--pt),linear-gradient(100deg,transparent 18%,#000 85%);mask-image:var(--pt),linear-gradient(100deg,transparent 18%,#000 85%);-webkit-mask-size:var(--ps),100% 100%;mask-size:var(--ps),100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.plate::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:var(--paper) var(--tex);-webkit-mask:var(--torn-a) 0 0/1290px 26px repeat-x;mask:var(--torn-a) 0 0/1290px 26px repeat-x}
+.pe{display:block;font-size:40px;line-height:1.25}
+.plate h2{max-width:10.5ch;font-size:clamp(50px,14vw,96px);line-height:.95}
+:lang(zh-Hant) .plate h2{max-width:5.8em;font-size:clamp(44px,12vw,84px);line-height:1.06}
+.plate .lead{color:inherit;max-width:16.5em;margin-top:14px;font-size:16px}
+.sh.plate .tate{position:absolute;z-index:-1;right:calc(var(--pad) - 8px);top:18px;padding:0;font-weight:400;font-size:clamp(88px,22.5vw,190px);line-height:1;letter-spacing:-.02em;color:inherit;opacity:.92}
+#v-photos .tate,#v-look .tate{opacity:.3}
+#v-basics{--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M-26.0 0.0L-25.2 -1.3L-24.3 -2.6L-23.3 -3.9L-22.3 -5.1L-21.2 -6.2L-20.1 -7.3L-18.9 -8.3L-17.6 -9.3L-16.3 -10.2L-15.0 -11.0L-13.6 -11.7L-12.2 -12.4L-10.8 -13.0L-9.3 -13.5L-7.8 -14.0L-6.2 -14.3L-4.7 -14.6L-3.1 -14.8L-1.6 -15.0L-0.0 -15.0L1.6 -15.0L3.1 -14.8L4.7 -14.6L6.2 -14.3L7.8 -14.0L9.3 -13.5L10.8 -13.0L12.2 -12.4L13.6 -11.7L15.0 -11.0L16.3 -10.2L17.6 -9.3L18.9 -8.3L20.1 -7.3L21.2 -6.2L22.3 -5.1L23.3 -3.9L24.3 -2.6L25.2 -1.3L26.0 0.0'/%3E%3Cpath d='M-17.5 2.3L-16.8 1.4L-16.1 0.5L-15.3 -0.3L-14.5 -1.1L-13.6 -1.8L-12.7 -2.5L-11.8 -3.1L-10.8 -3.7L-9.8 -4.2L-8.8 -4.7L-7.7 -5.2L-6.7 -5.5L-5.6 -5.9L-4.5 -6.1L-3.4 -6.3L-2.3 -6.5L-1.1 -6.6L-0.0 -6.6L1.1 -6.6L2.3 -6.5L3.4 -6.3L4.5 -6.1L5.6 -5.9L6.7 -5.5L7.7 -5.2L8.8 -4.7L9.8 -4.2L10.8 -3.7L11.8 -3.1L12.7 -2.5L13.6 -1.8L14.5 -1.1L15.3 -0.3L16.1 0.5L16.8 1.4L17.5 2.3'/%3E%3Cpath d='M-10.3 6.7L-9.8 6.2L-9.3 5.7L-8.8 5.2L-8.3 4.7L-7.8 4.3L-7.2 3.9L-6.6 3.6L-6.0 3.2L-5.4 2.9L-4.7 2.7L-4.1 2.4L-3.4 2.2L-2.7 2.1L-2.1 2.0L-1.4 1.9L-0.7 1.8L-0.0 1.8L0.7 1.8L1.4 1.9L2.1 2.0L2.7 2.1L3.4 2.2L4.1 2.4L4.7 2.7L5.4 2.9L6.0 3.2L6.6 3.6L7.2 3.9L7.8 4.3L8.3 4.7L8.8 5.2L9.3 5.7L9.8 6.2L10.3 6.7'/%3E%3Cpath d='M34.0 0.0L34.8 -1.3L35.7 -2.6L36.7 -3.9L37.7 -5.1L38.8 -6.2L39.9 -7.3L41.1 -8.3L42.4 -9.3L43.7 -10.2L45.0 -11.0L46.4 -11.7L47.8 -12.4L49.2 -13.0L50.7 -13.5L52.2 -14.0L53.8 -14.3L55.3 -14.6L56.9 -14.8L58.4 -15.0L60.0 -15.0L61.6 -15.0L63.1 -14.8L64.7 -14.6L66.2 -14.3L67.8 -14.0L69.3 -13.5L70.8 -13.0L72.2 -12.4L73.6 -11.7L75.0 -11.0L76.3 -10.2L77.6 -9.3L78.9 -8.3L80.1 -7.3L81.2 -6.2L82.3 -5.1L83.3 -3.9L84.3 -2.6L85.2 -1.3L86.0 0.0'/%3E%3Cpath d='M42.5 2.3L43.2 1.4L43.9 0.5L44.7 -0.3L45.5 -1.1L46.4 -1.8L47.3 -2.5L48.2 -3.1L49.2 -3.7L50.2 -4.2L51.2 -4.7L52.3 -5.2L53.3 -5.5L54.4 -5.9L55.5 -6.1L56.6 -6.3L57.7 -6.5L58.9 -6.6L60.0 -6.6L61.1 -6.6L62.3 -6.5L63.4 -6.3L64.5 -6.1L65.6 -5.9L66.7 -5.5L67.7 -5.2L68.8 -4.7L69.8 -4.2L70.8 -3.7L71.8 -3.1L72.7 -2.5L73.6 -1.8L74.5 -1.1L75.3 -0.3L76.1 0.5L76.8 1.4L77.5 2.3'/%3E%3Cpath d='M49.7 6.7L50.2 6.2L50.7 5.7L51.2 5.2L51.7 4.7L52.2 4.3L52.8 3.9L53.4 3.6L54.0 3.2L54.6 2.9L55.3 2.7L55.9 2.4L56.6 2.2L57.3 2.1L57.9 2.0L58.6 1.9L59.3 1.8L60.0 1.8L60.7 1.8L61.4 1.9L62.1 2.0L62.7 2.1L63.4 2.2L64.1 2.4L64.7 2.7L65.4 2.9L66.0 3.2L66.6 3.6L67.2 3.9L67.8 4.3L68.3 4.7L68.8 5.2L69.3 5.7L69.8 6.2L70.3 6.7'/%3E%3Cpath d='M4.0 15.0L4.8 13.7L5.7 12.4L6.7 11.1L7.7 9.9L8.8 8.8L9.9 7.7L11.1 6.7L12.4 5.7L13.7 4.8L15.0 4.0L16.4 3.3L17.8 2.6L19.2 2.0L20.7 1.5L22.2 1.0L23.8 0.7L25.3 0.4L26.9 0.2L28.4 0.0L30.0 0.0L31.6 0.0L33.1 0.2L34.7 0.4L36.2 0.7L37.8 1.0L39.3 1.5L40.8 2.0L42.2 2.6L43.6 3.3L45.0 4.0L46.3 4.8L47.6 5.7L48.9 6.7L50.1 7.7L51.2 8.8L52.3 9.9L53.3 11.1L54.3 12.4L55.2 13.7L56.0 15.0'/%3E%3Cpath d='M12.5 17.3L13.2 16.4L13.9 15.5L14.7 14.7L15.5 13.9L16.4 13.2L17.3 12.5L18.2 11.9L19.2 11.3L20.2 10.8L21.2 10.3L22.3 9.8L23.3 9.5L24.4 9.1L25.5 8.9L26.6 8.7L27.7 8.5L28.9 8.4L30.0 8.4L31.1 8.4L32.3 8.5L33.4 8.7L34.5 8.9L35.6 9.1L36.7 9.5L37.7 9.8L38.8 10.3L39.8 10.8L40.8 11.3L41.8 11.9L42.7 12.5L43.6 13.2L44.5 13.9L45.3 14.7L46.1 15.5L46.8 16.4L47.5 17.3'/%3E%3Cpath d='M19.7 21.7L20.2 21.2L20.7 20.7L21.2 20.2L21.7 19.7L22.2 19.3L22.8 18.9L23.4 18.6L24.0 18.2L24.6 17.9L25.3 17.7L25.9 17.4L26.6 17.2L27.3 17.1L27.9 17.0L28.6 16.9L29.3 16.8L30.0 16.8L30.7 16.8L31.4 16.9L32.1 17.0L32.7 17.1L33.4 17.2L34.1 17.4L34.7 17.7L35.4 17.9L36.0 18.2L36.6 18.6L37.2 18.9L37.8 19.3L38.3 19.7L38.8 20.2L39.3 20.7L39.8 21.2L40.3 21.7'/%3E%3Cpath d='M-26.0 30.0L-25.2 28.7L-24.3 27.4L-23.3 26.1L-22.3 24.9L-21.2 23.8L-20.1 22.7L-18.9 21.7L-17.6 20.7L-16.3 19.8L-15.0 19.0L-13.6 18.3L-12.2 17.6L-10.8 17.0L-9.3 16.5L-7.8 16.0L-6.2 15.7L-4.7 15.4L-3.1 15.2L-1.6 15.0L-0.0 15.0L1.6 15.0L3.1 15.2L4.7 15.4L6.2 15.7L7.8 16.0L9.3 16.5L10.8 17.0L12.2 17.6L13.6 18.3L15.0 19.0L16.3 19.8L17.6 20.7L18.9 21.7L20.1 22.7L21.2 23.8L22.3 24.9L23.3 26.1L24.3 27.4L25.2 28.7L26.0 30.0'/%3E%3Cpath d='M-17.5 32.3L-16.8 31.4L-16.1 30.5L-15.3 29.7L-14.5 28.9L-13.6 28.2L-12.7 27.5L-11.8 26.9L-10.8 26.3L-9.8 25.8L-8.8 25.3L-7.7 24.8L-6.7 24.5L-5.6 24.1L-4.5 23.9L-3.4 23.7L-2.3 23.5L-1.1 23.4L-0.0 23.4L1.1 23.4L2.3 23.5L3.4 23.7L4.5 23.9L5.6 24.1L6.7 24.5L7.7 24.8L8.8 25.3L9.8 25.8L10.8 26.3L11.8 26.9L12.7 27.5L13.6 28.2L14.5 28.9L15.3 29.7L16.1 30.5L16.8 31.4L17.5 32.3'/%3E%3Cpath d='M-10.3 36.7L-9.8 36.2L-9.3 35.7L-8.8 35.2L-8.3 34.7L-7.8 34.3L-7.2 33.9L-6.6 33.6L-6.0 33.2L-5.4 32.9L-4.7 32.7L-4.1 32.4L-3.4 32.2L-2.7 32.1L-2.1 32.0L-1.4 31.9L-0.7 31.8L-0.0 31.8L0.7 31.8L1.4 31.9L2.1 32.0L2.7 32.1L3.4 32.2L4.1 32.4L4.7 32.7L5.4 32.9L6.0 33.2L6.6 33.6L7.2 33.9L7.8 34.3L8.3 34.7L8.8 35.2L9.3 35.7L9.8 36.2L10.3 36.7'/%3E%3Cpath d='M34.0 30.0L34.8 28.7L35.7 27.4L36.7 26.1L37.7 24.9L38.8 23.8L39.9 22.7L41.1 21.7L42.4 20.7L43.7 19.8L45.0 19.0L46.4 18.3L47.8 17.6L49.2 17.0L50.7 16.5L52.2 16.0L53.8 15.7L55.3 15.4L56.9 15.2L58.4 15.0L60.0 15.0L61.6 15.0L63.1 15.2L64.7 15.4L66.2 15.7L67.8 16.0L69.3 16.5L70.8 17.0L72.2 17.6L73.6 18.3L75.0 19.0L76.3 19.8L77.6 20.7L78.9 21.7L80.1 22.7L81.2 23.8L82.3 24.9L83.3 26.1L84.3 27.4L85.2 28.7L86.0 30.0'/%3E%3Cpath d='M42.5 32.3L43.2 31.4L43.9 30.5L44.7 29.7L45.5 28.9L46.4 28.2L47.3 27.5L48.2 26.9L49.2 26.3L50.2 25.8L51.2 25.3L52.3 24.8L53.3 24.5L54.4 24.1L55.5 23.9L56.6 23.7L57.7 23.5L58.9 23.4L60.0 23.4L61.1 23.4L62.3 23.5L63.4 23.7L64.5 23.9L65.6 24.1L66.7 24.5L67.7 24.8L68.8 25.3L69.8 25.8L70.8 26.3L71.8 26.9L72.7 27.5L73.6 28.2L74.5 28.9L75.3 29.7L76.1 30.5L76.8 31.4L77.5 32.3'/%3E%3Cpath d='M49.7 36.7L50.2 36.2L50.7 35.7L51.2 35.2L51.7 34.7L52.2 34.3L52.8 33.9L53.4 33.6L54.0 33.2L54.6 32.9L55.3 32.7L55.9 32.4L56.6 32.2L57.3 32.1L57.9 32.0L58.6 31.9L59.3 31.8L60.0 31.8L60.7 31.8L61.4 31.9L62.1 32.0L62.7 32.1L63.4 32.2L64.1 32.4L64.7 32.7L65.4 32.9L66.0 33.2L66.6 33.6L67.2 33.9L67.8 34.3L68.3 34.7L68.8 35.2L69.3 35.7L69.8 36.2L70.3 36.7'/%3E%3Cpath d='M4.0 -15.0L4.8 -16.3L5.7 -17.6L6.7 -18.9L7.7 -20.1L8.8 -21.2L9.9 -22.3L11.1 -23.3L12.4 -24.3L13.7 -25.2L15.0 -26.0L16.4 -26.7L17.8 -27.4L19.2 -28.0L20.7 -28.5L22.2 -29.0L23.8 -29.3L25.3 -29.6L26.9 -29.8L28.4 -30.0L30.0 -30.0L31.6 -30.0L33.1 -29.8L34.7 -29.6L36.2 -29.3L37.8 -29.0L39.3 -28.5L40.8 -28.0L42.2 -27.4L43.6 -26.7L45.0 -26.0L46.3 -25.2L47.6 -24.3L48.9 -23.3L50.1 -22.3L51.2 -21.2L52.3 -20.1L53.3 -18.9L54.3 -17.6L55.2 -16.3L56.0 -15.0'/%3E%3Cpath d='M12.5 -12.7L13.2 -13.6L13.9 -14.5L14.7 -15.3L15.5 -16.1L16.4 -16.8L17.3 -17.5L18.2 -18.1L19.2 -18.7L20.2 -19.2L21.2 -19.7L22.3 -20.2L23.3 -20.5L24.4 -20.9L25.5 -21.1L26.6 -21.3L27.7 -21.5L28.9 -21.6L30.0 -21.6L31.1 -21.6L32.3 -21.5L33.4 -21.3L34.5 -21.1L35.6 -20.9L36.7 -20.5L37.7 -20.2L38.8 -19.7L39.8 -19.2L40.8 -18.7L41.8 -18.1L42.7 -17.5L43.6 -16.8L44.5 -16.1L45.3 -15.3L46.1 -14.5L46.8 -13.6L47.5 -12.7'/%3E%3Cpath d='M19.7 -8.3L20.2 -8.8L20.7 -9.3L21.2 -9.8L21.7 -10.3L22.2 -10.7L22.8 -11.1L23.4 -11.4L24.0 -11.8L24.6 -12.1L25.3 -12.3L25.9 -12.6L26.6 -12.8L27.3 -12.9L27.9 -13.0L28.6 -13.1L29.3 -13.2L30.0 -13.2L30.7 -13.2L31.4 -13.1L32.1 -13.0L32.7 -12.9L33.4 -12.8L34.1 -12.6L34.7 -12.3L35.4 -12.1L36.0 -11.8L36.6 -11.4L37.2 -11.1L37.8 -10.7L38.3 -10.3L38.8 -9.8L39.3 -9.3L39.8 -8.8L40.3 -8.3'/%3E%3Cpath d='M4.0 45.0L4.8 43.7L5.7 42.4L6.7 41.1L7.7 39.9L8.8 38.8L9.9 37.7L11.1 36.7L12.4 35.7L13.7 34.8L15.0 34.0L16.4 33.3L17.8 32.6L19.2 32.0L20.7 31.5L22.2 31.0L23.8 30.7L25.3 30.4L26.9 30.2L28.4 30.0L30.0 30.0L31.6 30.0L33.1 30.2L34.7 30.4L36.2 30.7L37.8 31.0L39.3 31.5L40.8 32.0L42.2 32.6L43.6 33.3L45.0 34.0L46.3 34.8L47.6 35.7L48.9 36.7L50.1 37.7L51.2 38.8L52.3 39.9L53.3 41.1L54.3 42.4L55.2 43.7L56.0 45.0'/%3E%3Cpath d='M12.5 47.3L13.2 46.4L13.9 45.5L14.7 44.7L15.5 43.9L16.4 43.2L17.3 42.5L18.2 41.9L19.2 41.3L20.2 40.8L21.2 40.3L22.3 39.8L23.3 39.5L24.4 39.1L25.5 38.9L26.6 38.7L27.7 38.5L28.9 38.4L30.0 38.4L31.1 38.4L32.3 38.5L33.4 38.7L34.5 38.9L35.6 39.1L36.7 39.5L37.7 39.8L38.8 40.3L39.8 40.8L40.8 41.3L41.8 41.9L42.7 42.5L43.6 43.2L44.5 43.9L45.3 44.7L46.1 45.5L46.8 46.4L47.5 47.3'/%3E%3Cpath d='M19.7 51.7L20.2 51.2L20.7 50.7L21.2 50.2L21.7 49.7L22.2 49.3L22.8 48.9L23.4 48.6L24.0 48.2L24.6 47.9L25.3 47.7L25.9 47.4L26.6 47.2L27.3 47.1L27.9 47.0L28.6 46.9L29.3 46.8L30.0 46.8L30.7 46.8L31.4 46.9L32.1 47.0L32.7 47.1L33.4 47.2L34.1 47.4L34.7 47.7L35.4 47.9L36.0 48.2L36.6 48.6L37.2 48.9L37.8 49.3L38.3 49.7L38.8 50.2L39.3 50.7L39.8 51.2L40.3 51.7'/%3E%3C/g%3E%3C/svg%3E");--ps:60px 30px}#v-frame{--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='54' viewBox='0 0 36 54'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M6 0V54M18 0V54M30 0V54M0 9H36M0 15H36'/%3E%3C/g%3E%3C/svg%3E");--ps:36px 54px}#v-look{--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56.00' height='96.99' viewBox='0 0 56.00 96.99'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M-28.0 -48.5L0.0 -32.3M28.0 -48.5L0.0 -32.3M0.0 0.0L0.0 -32.3M-28.0 -48.5L0.0 -64.7M28.0 -48.5L0.0 -64.7M0.0 -97.0L0.0 -64.7M-28.0 -48.5L28.0 -48.5M-28.0 -48.5L0.0 0.0M28.0 -48.5L0.0 0.0M28.0 -48.5L56.0 -32.3M84.0 -48.5L56.0 -32.3M56.0 0.0L56.0 -32.3M28.0 -48.5L56.0 -64.7M84.0 -48.5L56.0 -64.7M56.0 -97.0L56.0 -64.7M28.0 -48.5L84.0 -48.5M28.0 -48.5L56.0 0.0M84.0 -48.5L56.0 0.0M84.0 -48.5L112.0 -32.3M140.0 -48.5L112.0 -32.3M112.0 0.0L112.0 -32.3M84.0 -48.5L112.0 -64.7M140.0 -48.5L112.0 -64.7M112.0 -97.0L112.0 -64.7M84.0 -48.5L140.0 -48.5M84.0 -48.5L112.0 0.0M140.0 -48.5L112.0 0.0M140.0 -48.5L168.0 -32.3M196.0 -48.5L168.0 -32.3M168.0 0.0L168.0 -32.3M140.0 -48.5L168.0 -64.7M196.0 -48.5L168.0 -64.7M168.0 -97.0L168.0 -64.7M140.0 -48.5L196.0 -48.5M140.0 -48.5L168.0 0.0M196.0 -48.5L168.0 0.0M-56.0 0.0L-28.0 16.2M0.0 0.0L-28.0 16.2M-28.0 48.5L-28.0 16.2M-56.0 0.0L-28.0 -16.2M0.0 0.0L-28.0 -16.2M-28.0 -48.5L-28.0 -16.2M-56.0 0.0L0.0 0.0M-56.0 0.0L-28.0 48.5M0.0 0.0L-28.0 48.5M0.0 0.0L28.0 16.2M56.0 0.0L28.0 16.2M28.0 48.5L28.0 16.2M0.0 0.0L28.0 -16.2M56.0 0.0L28.0 -16.2M28.0 -48.5L28.0 -16.2M0.0 0.0L56.0 0.0M0.0 0.0L28.0 48.5M56.0 0.0L28.0 48.5M56.0 0.0L84.0 16.2M112.0 0.0L84.0 16.2M84.0 48.5L84.0 16.2M56.0 0.0L84.0 -16.2M112.0 0.0L84.0 -16.2M84.0 -48.5L84.0 -16.2M56.0 0.0L112.0 0.0M56.0 0.0L84.0 48.5M112.0 0.0L84.0 48.5M112.0 0.0L140.0 16.2M168.0 0.0L140.0 16.2M140.0 48.5L140.0 16.2M112.0 0.0L140.0 -16.2M168.0 0.0L140.0 -16.2M140.0 -48.5L140.0 -16.2M112.0 0.0L168.0 0.0M112.0 0.0L140.0 48.5M168.0 0.0L140.0 48.5M-28.0 48.5L0.0 64.7M28.0 48.5L0.0 64.7M0.0 97.0L0.0 64.7M-28.0 48.5L0.0 32.3M28.0 48.5L0.0 32.3M0.0 0.0L0.0 32.3M-28.0 48.5L28.0 48.5M-28.0 48.5L0.0 97.0M28.0 48.5L0.0 97.0M28.0 48.5L56.0 64.7M84.0 48.5L56.0 64.7M56.0 97.0L56.0 64.7M28.0 48.5L56.0 32.3M84.0 48.5L56.0 32.3M56.0 0.0L56.0 32.3M28.0 48.5L84.0 48.5M28.0 48.5L56.0 97.0M84.0 48.5L56.0 97.0M84.0 48.5L112.0 64.7M140.0 48.5L112.0 64.7M112.0 97.0L112.0 64.7M84.0 48.5L112.0 32.3M140.0 48.5L112.0 32.3M112.0 0.0L112.0 32.3M84.0 48.5L140.0 48.5M84.0 48.5L112.0 97.0M140.0 48.5L112.0 97.0M140.0 48.5L168.0 64.7M196.0 48.5L168.0 64.7M168.0 97.0L168.0 64.7M140.0 48.5L168.0 32.3M196.0 48.5L168.0 32.3M168.0 0.0L168.0 32.3M140.0 48.5L196.0 48.5M140.0 48.5L168.0 97.0M196.0 48.5L168.0 97.0M-56.0 97.0L-28.0 113.2M0.0 97.0L-28.0 113.2M-28.0 145.5L-28.0 113.2M-56.0 97.0L-28.0 80.8M0.0 97.0L-28.0 80.8M-28.0 48.5L-28.0 80.8M-56.0 97.0L0.0 97.0M-56.0 97.0L-28.0 145.5M0.0 97.0L-28.0 145.5M0.0 97.0L28.0 113.2M56.0 97.0L28.0 113.2M28.0 145.5L28.0 113.2M0.0 97.0L28.0 80.8M56.0 97.0L28.0 80.8M28.0 48.5L28.0 80.8M0.0 97.0L56.0 97.0M0.0 97.0L28.0 145.5M56.0 97.0L28.0 145.5M56.0 97.0L84.0 113.2M112.0 97.0L84.0 113.2M84.0 145.5L84.0 113.2M56.0 97.0L84.0 80.8M112.0 97.0L84.0 80.8M84.0 48.5L84.0 80.8M56.0 97.0L112.0 97.0M56.0 97.0L84.0 145.5M112.0 97.0L84.0 145.5M112.0 97.0L140.0 113.2M168.0 97.0L140.0 113.2M140.0 145.5L140.0 113.2M112.0 97.0L140.0 80.8M168.0 97.0L140.0 80.8M140.0 48.5L140.0 80.8M112.0 97.0L168.0 97.0M112.0 97.0L140.0 145.5M168.0 97.0L140.0 145.5'/%3E%3C/g%3E%3C/svg%3E");--ps:56px 96.99px}#v-photos{--pt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 0H18V18H0ZM18 18H36V36H18Z' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");--ps:36px 36px;}
+#v-photos .plate{--pg:var(--red);--pg-on:var(--cream)}
+@media(min-width:900px){.view>.sh.plate:first-child{padding:64px calc(50vw - 50%) 76px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.sh.plate .tate{right:max(48px,calc(50vw - 540px));top:50px}
+ .blk{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}}
+@media(min-width:600px){.plate .tate{writing-mode:horizontal-tb}}
+
+/* opening: the red cover turns, the photo develops like an instant print, the title inks in, the seal lands */
+.open{display:none}
+.op .open{display:block;position:fixed;inset:0;z-index:50;perspective:1500px;animation:ogone 0s 1.75s forwards;pointer-events:none}
+.open .jk{position:absolute;inset:0;background:var(--red) var(--tex);color:var(--cream);transform-origin:100% 50%;animation:oturn 1s .72s cubic-bezier(.6,.02,.3,1) both;box-shadow:-30px 0 60px rgba(0,0,0,.4);backface-visibility:hidden}
+.open .jk::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.13;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56.00' height='96.99' viewBox='0 0 56.00 96.99'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M-28.0 -48.5L0.0 -32.3M28.0 -48.5L0.0 -32.3M0.0 0.0L0.0 -32.3M-28.0 -48.5L0.0 -64.7M28.0 -48.5L0.0 -64.7M0.0 -97.0L0.0 -64.7M-28.0 -48.5L28.0 -48.5M-28.0 -48.5L0.0 0.0M28.0 -48.5L0.0 0.0M28.0 -48.5L56.0 -32.3M84.0 -48.5L56.0 -32.3M56.0 0.0L56.0 -32.3M28.0 -48.5L56.0 -64.7M84.0 -48.5L56.0 -64.7M56.0 -97.0L56.0 -64.7M28.0 -48.5L84.0 -48.5M28.0 -48.5L56.0 0.0M84.0 -48.5L56.0 0.0M84.0 -48.5L112.0 -32.3M140.0 -48.5L112.0 -32.3M112.0 0.0L112.0 -32.3M84.0 -48.5L112.0 -64.7M140.0 -48.5L112.0 -64.7M112.0 -97.0L112.0 -64.7M84.0 -48.5L140.0 -48.5M84.0 -48.5L112.0 0.0M140.0 -48.5L112.0 0.0M140.0 -48.5L168.0 -32.3M196.0 -48.5L168.0 -32.3M168.0 0.0L168.0 -32.3M140.0 -48.5L168.0 -64.7M196.0 -48.5L168.0 -64.7M168.0 -97.0L168.0 -64.7M140.0 -48.5L196.0 -48.5M140.0 -48.5L168.0 0.0M196.0 -48.5L168.0 0.0M-56.0 0.0L-28.0 16.2M0.0 0.0L-28.0 16.2M-28.0 48.5L-28.0 16.2M-56.0 0.0L-28.0 -16.2M0.0 0.0L-28.0 -16.2M-28.0 -48.5L-28.0 -16.2M-56.0 0.0L0.0 0.0M-56.0 0.0L-28.0 48.5M0.0 0.0L-28.0 48.5M0.0 0.0L28.0 16.2M56.0 0.0L28.0 16.2M28.0 48.5L28.0 16.2M0.0 0.0L28.0 -16.2M56.0 0.0L28.0 -16.2M28.0 -48.5L28.0 -16.2M0.0 0.0L56.0 0.0M0.0 0.0L28.0 48.5M56.0 0.0L28.0 48.5M56.0 0.0L84.0 16.2M112.0 0.0L84.0 16.2M84.0 48.5L84.0 16.2M56.0 0.0L84.0 -16.2M112.0 0.0L84.0 -16.2M84.0 -48.5L84.0 -16.2M56.0 0.0L112.0 0.0M56.0 0.0L84.0 48.5M112.0 0.0L84.0 48.5M112.0 0.0L140.0 16.2M168.0 0.0L140.0 16.2M140.0 48.5L140.0 16.2M112.0 0.0L140.0 -16.2M168.0 0.0L140.0 -16.2M140.0 -48.5L140.0 -16.2M112.0 0.0L168.0 0.0M112.0 0.0L140.0 48.5M168.0 0.0L140.0 48.5M-28.0 48.5L0.0 64.7M28.0 48.5L0.0 64.7M0.0 97.0L0.0 64.7M-28.0 48.5L0.0 32.3M28.0 48.5L0.0 32.3M0.0 0.0L0.0 32.3M-28.0 48.5L28.0 48.5M-28.0 48.5L0.0 97.0M28.0 48.5L0.0 97.0M28.0 48.5L56.0 64.7M84.0 48.5L56.0 64.7M56.0 97.0L56.0 64.7M28.0 48.5L56.0 32.3M84.0 48.5L56.0 32.3M56.0 0.0L56.0 32.3M28.0 48.5L84.0 48.5M28.0 48.5L56.0 97.0M84.0 48.5L56.0 97.0M84.0 48.5L112.0 64.7M140.0 48.5L112.0 64.7M112.0 97.0L112.0 64.7M84.0 48.5L112.0 32.3M140.0 48.5L112.0 32.3M112.0 0.0L112.0 32.3M84.0 48.5L140.0 48.5M84.0 48.5L112.0 97.0M140.0 48.5L112.0 97.0M140.0 48.5L168.0 64.7M196.0 48.5L168.0 64.7M168.0 97.0L168.0 64.7M140.0 48.5L168.0 32.3M196.0 48.5L168.0 32.3M168.0 0.0L168.0 32.3M140.0 48.5L196.0 48.5M140.0 48.5L168.0 97.0M196.0 48.5L168.0 97.0M-56.0 97.0L-28.0 113.2M0.0 97.0L-28.0 113.2M-28.0 145.5L-28.0 113.2M-56.0 97.0L-28.0 80.8M0.0 97.0L-28.0 80.8M-28.0 48.5L-28.0 80.8M-56.0 97.0L0.0 97.0M-56.0 97.0L-28.0 145.5M0.0 97.0L-28.0 145.5M0.0 97.0L28.0 113.2M56.0 97.0L28.0 113.2M28.0 145.5L28.0 113.2M0.0 97.0L28.0 80.8M56.0 97.0L28.0 80.8M28.0 48.5L28.0 80.8M0.0 97.0L56.0 97.0M0.0 97.0L28.0 145.5M56.0 97.0L28.0 145.5M56.0 97.0L84.0 113.2M112.0 97.0L84.0 113.2M84.0 145.5L84.0 113.2M56.0 97.0L84.0 80.8M112.0 97.0L84.0 80.8M84.0 48.5L84.0 80.8M56.0 97.0L112.0 97.0M56.0 97.0L84.0 145.5M112.0 97.0L84.0 145.5M112.0 97.0L140.0 113.2M168.0 97.0L140.0 113.2M140.0 145.5L140.0 113.2M112.0 97.0L140.0 80.8M168.0 97.0L140.0 80.8M140.0 48.5L140.0 80.8M112.0 97.0L168.0 97.0M112.0 97.0L140.0 145.5M168.0 97.0L140.0 145.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 96.99px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56.00' height='96.99' viewBox='0 0 56.00 96.99'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.1'%3E%3Cpath d='M-28.0 -48.5L0.0 -32.3M28.0 -48.5L0.0 -32.3M0.0 0.0L0.0 -32.3M-28.0 -48.5L0.0 -64.7M28.0 -48.5L0.0 -64.7M0.0 -97.0L0.0 -64.7M-28.0 -48.5L28.0 -48.5M-28.0 -48.5L0.0 0.0M28.0 -48.5L0.0 0.0M28.0 -48.5L56.0 -32.3M84.0 -48.5L56.0 -32.3M56.0 0.0L56.0 -32.3M28.0 -48.5L56.0 -64.7M84.0 -48.5L56.0 -64.7M56.0 -97.0L56.0 -64.7M28.0 -48.5L84.0 -48.5M28.0 -48.5L56.0 0.0M84.0 -48.5L56.0 0.0M84.0 -48.5L112.0 -32.3M140.0 -48.5L112.0 -32.3M112.0 0.0L112.0 -32.3M84.0 -48.5L112.0 -64.7M140.0 -48.5L112.0 -64.7M112.0 -97.0L112.0 -64.7M84.0 -48.5L140.0 -48.5M84.0 -48.5L112.0 0.0M140.0 -48.5L112.0 0.0M140.0 -48.5L168.0 -32.3M196.0 -48.5L168.0 -32.3M168.0 0.0L168.0 -32.3M140.0 -48.5L168.0 -64.7M196.0 -48.5L168.0 -64.7M168.0 -97.0L168.0 -64.7M140.0 -48.5L196.0 -48.5M140.0 -48.5L168.0 0.0M196.0 -48.5L168.0 0.0M-56.0 0.0L-28.0 16.2M0.0 0.0L-28.0 16.2M-28.0 48.5L-28.0 16.2M-56.0 0.0L-28.0 -16.2M0.0 0.0L-28.0 -16.2M-28.0 -48.5L-28.0 -16.2M-56.0 0.0L0.0 0.0M-56.0 0.0L-28.0 48.5M0.0 0.0L-28.0 48.5M0.0 0.0L28.0 16.2M56.0 0.0L28.0 16.2M28.0 48.5L28.0 16.2M0.0 0.0L28.0 -16.2M56.0 0.0L28.0 -16.2M28.0 -48.5L28.0 -16.2M0.0 0.0L56.0 0.0M0.0 0.0L28.0 48.5M56.0 0.0L28.0 48.5M56.0 0.0L84.0 16.2M112.0 0.0L84.0 16.2M84.0 48.5L84.0 16.2M56.0 0.0L84.0 -16.2M112.0 0.0L84.0 -16.2M84.0 -48.5L84.0 -16.2M56.0 0.0L112.0 0.0M56.0 0.0L84.0 48.5M112.0 0.0L84.0 48.5M112.0 0.0L140.0 16.2M168.0 0.0L140.0 16.2M140.0 48.5L140.0 16.2M112.0 0.0L140.0 -16.2M168.0 0.0L140.0 -16.2M140.0 -48.5L140.0 -16.2M112.0 0.0L168.0 0.0M112.0 0.0L140.0 48.5M168.0 0.0L140.0 48.5M-28.0 48.5L0.0 64.7M28.0 48.5L0.0 64.7M0.0 97.0L0.0 64.7M-28.0 48.5L0.0 32.3M28.0 48.5L0.0 32.3M0.0 0.0L0.0 32.3M-28.0 48.5L28.0 48.5M-28.0 48.5L0.0 97.0M28.0 48.5L0.0 97.0M28.0 48.5L56.0 64.7M84.0 48.5L56.0 64.7M56.0 97.0L56.0 64.7M28.0 48.5L56.0 32.3M84.0 48.5L56.0 32.3M56.0 0.0L56.0 32.3M28.0 48.5L84.0 48.5M28.0 48.5L56.0 97.0M84.0 48.5L56.0 97.0M84.0 48.5L112.0 64.7M140.0 48.5L112.0 64.7M112.0 97.0L112.0 64.7M84.0 48.5L112.0 32.3M140.0 48.5L112.0 32.3M112.0 0.0L112.0 32.3M84.0 48.5L140.0 48.5M84.0 48.5L112.0 97.0M140.0 48.5L112.0 97.0M140.0 48.5L168.0 64.7M196.0 48.5L168.0 64.7M168.0 97.0L168.0 64.7M140.0 48.5L168.0 32.3M196.0 48.5L168.0 32.3M168.0 0.0L168.0 32.3M140.0 48.5L196.0 48.5M140.0 48.5L168.0 97.0M196.0 48.5L168.0 97.0M-56.0 97.0L-28.0 113.2M0.0 97.0L-28.0 113.2M-28.0 145.5L-28.0 113.2M-56.0 97.0L-28.0 80.8M0.0 97.0L-28.0 80.8M-28.0 48.5L-28.0 80.8M-56.0 97.0L0.0 97.0M-56.0 97.0L-28.0 145.5M0.0 97.0L-28.0 145.5M0.0 97.0L28.0 113.2M56.0 97.0L28.0 113.2M28.0 145.5L28.0 113.2M0.0 97.0L28.0 80.8M56.0 97.0L28.0 80.8M28.0 48.5L28.0 80.8M0.0 97.0L56.0 97.0M0.0 97.0L28.0 145.5M56.0 97.0L28.0 145.5M56.0 97.0L84.0 113.2M112.0 97.0L84.0 113.2M84.0 145.5L84.0 113.2M56.0 97.0L84.0 80.8M112.0 97.0L84.0 80.8M84.0 48.5L84.0 80.8M56.0 97.0L112.0 97.0M56.0 97.0L84.0 145.5M112.0 97.0L84.0 145.5M112.0 97.0L140.0 113.2M168.0 97.0L140.0 113.2M140.0 145.5L140.0 113.2M112.0 97.0L140.0 80.8M168.0 97.0L140.0 80.8M140.0 48.5L140.0 80.8M112.0 97.0L168.0 97.0M112.0 97.0L140.0 145.5M168.0 97.0L140.0 145.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 96.99px}
+.open .jk::after{content:"";position:absolute;inset:0 0 0 auto;width:34px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.28) 30%,transparent 60%,rgba(0,0,0,.18))}
+.open .jt{position:absolute;top:11%;right:15%;writing-mode:vertical-rl;font:400 min(17svh,31vw)/1 var(--min);letter-spacing:.02em}
+.open .js{position:absolute;left:9%;bottom:9%;font:400 34px/1 var(--min)}
+.open .jh{position:absolute;left:9%;top:11%;width:58px;color:var(--cream)}
+@keyframes ogone{to{visibility:hidden}}
+@keyframes oturn{to{transform:rotateY(100deg)}}
+.op .cover img.bgp{animation:odev 1.9s .95s both cubic-bezier(.3,.1,.3,1)}
+@keyframes odev{0%{filter:sepia(.7) saturate(.2) brightness(1.75) contrast(.35)}45%{filter:sepia(.45) saturate(.6) brightness(1.3) contrast(.7)}100%{filter:saturate(.92)}}
+.op #v-shoot>.cap .ink .w{transition-delay:calc(1.45s + var(--i)*90ms)!important}
+.op #v-shoot>.cap :is(.ed,.lt){animation:vin2 .7s 2.1s both}
+@keyframes vin2{from{opacity:0}}
+.op .top .hanko{animation:ostamp .42s 2.3s both cubic-bezier(.3,1.5,.5,1)}
+@keyframes ostamp{from{opacity:0;transform:scale(2.3) rotate(-14deg)}60%{opacity:1}}
+:lang(zh-Hant) .vf .v,:lang(zh-Hant) .vf-row .v{font-size:clamp(34px,10.2vw,58px)}
+.mx-tag:not(.off),.lab-ro b{color:var(--paper)}
+
 </style>
 </head>
 <body>
+<div class="open" id="open" aria-hidden="true"><div class="jk"><span class="jt">写真手帖</span><span class="js">X-S20</span><span class="jh"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><filter id="ok" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><mask id="okm"><rect width="40" height="40" fill="#fff"/><text x="20" y="30.2" text-anchor="middle" font-size="29" font-family="Lubri,serif" fill="#000">写</text></mask></defs><rect x="3.5" y="3.5" width="33" height="33" rx="2.5" fill="currentColor" mask="url(#okm)" filter="url(#ok)"/></svg></span></div></div>
 <header class="top"><div class="wrap">
-<button class="hanko" id="home" type="button" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><filter id="hk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><mask id="hkm"><rect width="40" height="40" fill="#fff"/><text x="20" y="28.6" text-anchor="middle" font-size="23" font-weight="700" font-family="Zen Old Mincho,Noto Serif TC,serif" fill="#000">写</text></mask></defs><rect x="3.5" y="3.5" width="33" height="33" rx="2.5" fill="currentColor" mask="url(#hkm)" filter="url(#hk)"/></svg></button>
+<button class="hanko" id="home" type="button" aria-label="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><filter id="hk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><mask id="hkm"><rect width="40" height="40" fill="#fff"/><text x="20" y="30.2" text-anchor="middle" font-size="29" font-family="Lubri,serif" fill="#000">写</text></mask></defs><rect x="3.5" y="3.5" width="33" height="33" rx="2.5" fill="currentColor" mask="url(#hkm)" filter="url(#hk)"/></svg></button>
 <button class="back" id="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span></span></button>
 <button class="kick" id="kick" type="button" style="border:0;background:none;padding:0;cursor:pointer;text-align:left"></button>
 <span class="clk" id="clk" aria-hidden="true"></span>
@@ -729,8 +890,8 @@ let lens=ls.get('xs20-lens')||'1650';
 const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]??o.e));
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-/* section heading: kanji mark, small label, big title (inked in), vertical word */
-const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div>${kick?`<span class="lab-k">${kick}</span>`:''}<h2 class="ink">${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+/* page header: a plate of the page's own colour and pattern, big title, vertical kanji */
+const hd=(title,lead,tate)=>`<div class="sh plate"><div><h2 class="ink">${title.replace(/^(\p{Extended_Pictographic}\uFE0F?) /u,'<span class="pe">$1</span>')}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
 /* one emoji per scene, so the eye finds it before the words */
 const EMO={snow:'❄️',night:'🌃',indoor:'🏠',family:'👨‍👩‍👧',portrait:'🧑',group:'👥',selfie:'🤳',arch:'⛩️',move:'🚃',walk:'🚶',sun:'🌅',harbour:'🌉',rain:'☔',overcast:'☁️'};
 const emo=id=>EMO[id]||'📷';
@@ -1559,9 +1720,9 @@ const nowRows=()=>{
  }else if(nowS==='move'){
   first=[L('Mode','模式'),'S · '+(dark?'1/250':'1/500'),dark?L('Front dial. Freezes walking people in low light','前撥盤。暗光下凝住行人'):L('Front dial. Freezes kids, trams, trains','前撥盤。凝住小朋友、電車、火車')];
  }else if(nowS==='people'){
-  first=[L('Mode','模式'),'A · '+(tele?L('widest','最大光圈'):'f/2.8–4'),tele?L('Zoom in to 100mm+ and step back: soft background','拉到 100mm 以上再退後：背景柔化'):L('Aperture ring. Soft background, sharp face','光圈環。背景柔、人臉清')];
+  first=[L('Mode','模式'),'A · '+(tele?t(L('widest','最大光圈')):'f/2.8–4'),tele?L('Zoom in to 100mm+ and step back: soft background','拉到 100mm 以上再退後：背景柔化'):L('Aperture ring. Soft background, sharp face','光圈環。背景柔、人臉清')];
  }else{
-  first=[L('Mode','模式'),'A · '+(dark?(tele?L('widest','最大光圈'):'f/2.8'):'f/8'),dark?L('Brace on a rail or wall','靠住欄杆或牆'):L('Sharp from near to far','由近到遠都清晰')];
+  first=[L('Mode','模式'),'A · '+(dark?(tele?t(L('widest','最大光圈')):'f/2.8'):'f/8'),dark?L('Brace on a rail or wall','靠住欄杆或牆'):L('Sharp from near to far','由近到遠都清晰')];
  }
  return [first,[L('ISO','ISO'),iso,L('ISO button','ISO 按鈕')],[L('Exp. comp','曝光補償'),ec[0],ec[1]]];
 };
@@ -1732,7 +1893,7 @@ const LW=360,LH=176,LTOP=14,LBOT=146;
 function lGeo(){const [, ,lat,lon]=lCity(),d=lDate(),b=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
 let off=lPos(new Date(b))*1440;if(off>720)off-=1440;
 const alt=m=>sunAlt(d,lat,lon,m-off);let mx=-90;for(let m=0;m<=1440;m+=10)mx=Math.max(mx,alt(m));
-const top=Math.max(mx+4,12),bot=-24,y=a=>LTOP+(top-a)/(top-bot)*(LBOT-LTOP);
+const top=Math.max(mx+4,12),bot=-30,sq=a=>a<-6?-6-22*(1-Math.exp((a+6)/22)):a,/* deep night is squeezed so the sun stays on the chart */y=a=>LTOP+(top-sq(a))/(top-bot)*(LBOT-LTOP);
 return{alt,y,x:m=>m/1440*LW}}
 function lPhase(a){return a>6?L('☀️ Daylight','☀️ 日光'):a>-4?L('🌅 Golden hour','🌅 黃金時刻'):a>-6?L('🌌 Blue hour','🌌 藍調時刻'):L('🌙 Night','🌙 夜晚')}
 function lFmtM(m){m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
@@ -1748,6 +1909,7 @@ ${lday===0?`<line class="nowl" id="lnowl" x1="0" x2="0" y1="${LTOP-6}" y2="${LBO
 <g id="lsun"><circle class="sun-r" r="11"/><circle class="sun" r="5.5"/></g></svg>`}
 function lMoveSun(m){const el=$('light');if(!el)return;const G=lGeo(),s=el.querySelector('#lsun');if(!s)return;const a=G.alt(m);
 s.setAttribute('transform',`translate(${G.x(m).toFixed(1)} ${G.y(a).toFixed(1)})`);
+const bk=el.closest('.blk');if(bk)bk.dataset.ph=a>6?'day':a>-4?'gold':a>-6?'blue':'night';
 const r=el.querySelector('.sky-read');if(r)r.innerHTML=`<b>${lFmtM(m)}</b><span>${t(lPhase(a))}</span>`}
 function lNowM(){return lPos(new Date())*1440}
 function lightDraw(){const el=$('light');if(!el)return;const e=lEvents(),cs=LCITY[ctry]||LCITY.jp,c=lCity(),d=lDate();
@@ -1785,8 +1947,8 @@ const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
 <div class="vt" aria-hidden="true">${t(L('写真手帖','寫真手帖'))}</div>
 </section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
-${blk('tint','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
-${blk('','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
+${blk('shu','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
+${blk('sky','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
 ${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings.','按相片看設定。')),`<div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
 <div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>`)}
 ${gl.length?blk('','📸',t(L('Recreate these shots','照住拍')),t(L('Real photos, with the settings to take them.','真實相片，附拍攝設定。')),`<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} (${G.filter(g=>(g.l||'1650')===lens).length})</button>`):''}
@@ -1807,8 +1969,8 @@ $('v-scene').innerHTML=`<div class="scn"><div class="l">
 ${loc?`<p class="local"><b>${t(CT[ctry].n)}</b> · ${t(loc)}</p>`:''}
 </div><div class="r">
 ${lens==='50230'&&TELE[sc.id]?`<p class="local"><b>XC50-230</b> · ${t(TELE[sc.id].t)}</p>`:''}
-<p class="glab">📷 ${t(L('Set your camera','相機設定'))} <span>${t(L('tap a line for why','按一行看原因'))}</span></p>
-${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}
+<section class="cam"><p class="glab">📷 ${t(L('Set your camera','相機設定'))} <span>${t(L('tap a line for why','按一行看原因'))}</span></p>
+${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}</section>
 ${vid?`<details class="fold"><summary>🎬 ${t(L('Video tip','影片提示'))}</summary><p class="whyp">${t(VR[sc.id].t)} ${t(CT[ctry].fpsN)}</p></details>`:''}
 <div class="more"><p class="glab">📖 ${t(L('Learn more','了解更多'))}</p>
 <details class="fold"><summary>💡 ${t(L('Why this works','為甚麼這樣設定'))}</summary><p class="whyp">${t(sc.why)}</p></details>
@@ -1824,7 +1986,7 @@ let gf=null,gi=0;
 const glist=()=>G.filter(g=>(g.l||'1650')===lens&&(gf==='all'||g.c===(gf||ctry)));
 const renderPhotos=()=>{
 const gl=glist(),f=gf||ctry;
-$('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe through. Tap "How to take it" for the exact X-S20 settings and steps.','左右掃。按「點樣影」看 X-S20 設定和步驟。')),'作例','一',t(L('Recreate','照住拍')))+
+$('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe through. Tap "How to take it" for the exact X-S20 settings and steps.','左右掃。按「點樣影」看 X-S20 設定和步驟。')),'作例')+
 `<div class="chips" role="group">${[...Object.keys(CT),'all'].map(k=>`<button type="button" data-gf="${k}" aria-pressed="${k===f}">${k==='all'?t(L('All','全部')):t(CT[k].n)}</button>`).join('')}</div>
 <div class="galnav"><div class="cnt" id="gcnt"></div><button class="bb" type="button" id="gprev" aria-label="Previous photo">‹</button><button class="bb" type="button" id="gnext" aria-label="Next photo">›</button></div>
 <div class="prog"><i id="gprog"></i></div>
@@ -1834,7 +1996,7 @@ $('v-photos').insertAdjacentHTML('beforeend',insp(f));gi=0;galUpd();
 const gal=$('gal');let tm,raf;const lean=()=>{raf=0;const gr=gal.getBoundingClientRect(),cx=gr.left+gr.width/2;for(const c of gal.children){const r=c.getBoundingClientRect();if(!r.width)continue;const d=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/r.width));c.style.transform=`rotate(${(d*2.2).toFixed(2)}deg) translateY(${(Math.abs(d)*8).toFixed(1)}px)`}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches){gal.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(lean)},{passive:true});requestAnimationFrame(lean)}
 gal.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=gal.querySelector('.gc');if(!c)return;gi=Math.round(gal.scrollLeft/(c.offsetWidth+16));galUpd()},60)},{passive:true});
 };
-const galUpd=()=>{const n=glist().length;gi=Math.max(0,Math.min(gi,n-1));const c=$('gcnt');if(c)c.innerHTML=`${KN[gi]||gi+1} / ${KN[n-1]||n}<small>${gi+1} of ${n}</small>`;const p=$('gprog');if(p)p.style.width=((gi+1)/n*100)+'%'};
+const galUpd=()=>{const n=glist().length;gi=Math.max(0,Math.min(gi,n-1));const c=$('gcnt');if(c)c.innerHTML=`${KN[gi]||gi+1} / ${KN[n-1]||n}<small>${gi+1} / ${n}</small>`;const p=$('gprog');if(p)p.style.width=((gi+1)/n*100)+'%'};
 const galGo=d=>{const gal=$('gal'),cs=gal.querySelectorAll('.gc');gi=Math.max(0,Math.min(cs.length-1,gi+d));gal.scrollTo({left:cs[gi].offsetLeft-gal.firstElementChild.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});galUpd()};
 const VB=[
 [L('Shutter = double the frame rate','快門 = 幀率的兩倍'),L('25P → 1/50s, 50P → 1/100s. This gives motion the natural blur our eyes expect. Much faster looks jittery; slower smears.','25P → 1/50 秒，50P → 1/100 秒。動作有自然的模糊感。快太多會跳格，慢了會拖影。')],
@@ -1846,7 +2008,7 @@ const VB=[
 ];
 const renderBasics=()=>{
 const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
-$('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本','一',t(L('Basics','基礎')))+
+$('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本')+
 (mode==='video'?vb:'')+
 `${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
 <h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
@@ -1875,7 +2037,7 @@ $('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本
 };
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
-$('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'','構図','一',t(L('Frame','構圖')))+`
+$('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'',t(L('構図','構圖')))+`
 <h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
 <details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
@@ -1886,7 +2048,7 @@ ${mode==='video'?`<div class="box"><b>${t(L('For video','拍影片時'))}:</b> $
 <div class="try">🎯 ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
 };
 const renderLook=()=>{
-$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶一樣的相片')),'','思出','一',t(L('Look','風格')))+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
+$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶<br>一樣的相片')),'','思出')+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
 <div class="lab" id="lab"></div>
 ${mode==='video'?`<div class="box"><b>${t(L('In video','影片模式'))}:</b> ${t(L('Film simulation, white balance and tone settings all apply to video. Grain effect does not, so the video look will be a little cleaner.','菲林模擬、白平衡和色調設定都適用於影片；顆粒效果則不適用，所以影片會乾淨一點。'))}</div>`:''}
 <div class="grid2"><div>
@@ -1948,7 +2110,7 @@ const tabv=view==='scene'||view==='photos'?'shoot':view;
 for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-current',b.dataset.v===tabv?'page':'false');
 const sub=view==='scene'||view==='photos';
 $('home').hidden=sub;$('back').hidden=!sub;$('back').querySelector('span').textContent=t(L('Scenes','場景'));
-$('kick').innerHTML=kick();
+$('kick').innerHTML=kick();document.body.dataset.v=tabv;
 document.body.classList.remove('hc');
 reveal();
 mixDraw();gridDraw();lightDraw();covLight();
@@ -2024,6 +2186,8 @@ sv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 addEventListener('popstate',route);
 renderAll();
+/* opening: over by itself after 2.6s, or at the first tap or key */
+if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 }
 </script>
 <script>

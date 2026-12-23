@@ -13,15 +13,21 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="https://keithlawlpy.github.io/Camera-use-guide/">
 <link rel="alternate" hreflang="zh-Hant" href="https://keithlawlpy.github.io/Camera-use-guide/zh/">
-<meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20, designed like a Japanese photo book: washi paper, an inked hanko seal, Mincho type and one picture at a time. Separate English and Traditional Chinese editions. The opening page shows a full-screen photo and live light, a sentence you complete to get three big starting settings in a viewfinder-style readout, a draggable sun curve for golden and blue hour, and a contact sheet of scenes that grows into each scene page. Also: a swipeable gallery of photos to recreate, exposure basics with a mixer, composition with a grid on a real photo, and a film-look preview lab.">
+<meta name="claude:search" content="A pocket field guide for a Fujifilm X-S20, designed like a Japanese photo book: torn washi paper in vermilion, indigo, pine and turmeric, an inked hanko seal, old sign-painter lettering and one picture at a time. Separate English and Traditional Chinese editions. The opening page shows a full-screen photo and live light, a sentence you complete to get three big starting settings in a viewfinder-style readout, a draggable sun curve for golden and blue hour, and a contact sheet of scenes that grows into each scene page. Also: a swipeable gallery of photos to recreate, exposure basics with a mixer, composition with a grid on a real photo, and a film-look preview lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="__DFONT__" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="__FONTS__">
-<script>try{var th=localStorage.getItem('xs20-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th}catch(_){}</script>
+<script>try{var th=localStorage.getItem('xs20-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=th;}catch(_){}
+/* the book opens once per visit, only when landing on the cover */
+{let seen=null;try{seen=sessionStorage.getItem('xs20-open');sessionStorage.setItem('xs20-open','1')}catch(_){}
+if(!seen&&/^#?(shoot)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('op')}</script>
 <style>
+@font-face{font-family:Lubri;src:url(__DFONT__) format('woff2');font-display:block}
 /*PAPER*/
 </style>
 </head>
 <body>
+<div class="open" id="open" aria-hidden="true"><div class="jk"><span class="jt">__COVER__</span><span class="js">X-S20</span><span class="jh">__JACKET__</span></div></div>
 <header class="top"><div class="wrap">
 <button class="hanko" id="home" type="button" aria-label="__HOME__">__HANKO__</button>
 <button class="back" id="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span></span></button>
@@ -60,8 +66,8 @@ let lens=ls.get('xs20-lens')||'1650';
 const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]??o.e));
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-/* section heading: kanji mark, small label, big title (inked in), vertical word */
-const hd=(title,lead,tate,mark,kick)=>`<div class="sh"><div>${kick?`<span class="lab-k">${kick}</span>`:''}<h2 class="ink">${title}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+/* page header: a plate of the page's own colour and pattern, big title, vertical kanji */
+const hd=(title,lead,tate)=>`<div class="sh plate"><div><h2 class="ink">${title.replace(/^(\p{Extended_Pictographic}\uFE0F?) /u,'<span class="pe">$1</span>')}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
 /* one emoji per scene, so the eye finds it before the words */
 const EMO={snow:'❄️',night:'🌃',indoor:'🏠',family:'👨‍👩‍👧',portrait:'🧑',group:'👥',selfie:'🤳',arch:'⛩️',move:'🚃',walk:'🚶',sun:'🌅',harbour:'🌉',rain:'☔',overcast:'☁️'};
 const emo=id=>EMO[id]||'📷';
@@ -118,8 +124,8 @@ const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
 <div class="vt" aria-hidden="true">${t(L('写真手帖','寫真手帖'))}</div>
 </section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
-${blk('tint','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
-${blk('','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
+${blk('shu','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
+${blk('sky','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
 ${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings.','按相片看設定。')),`<div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
 <div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>`)}
 ${gl.length?blk('','📸',t(L('Recreate these shots','照住拍')),t(L('Real photos, with the settings to take them.','真實相片，附拍攝設定。')),`<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} (${G.filter(g=>(g.l||'1650')===lens).length})</button>`):''}
@@ -140,8 +146,8 @@ $('v-scene').innerHTML=`<div class="scn"><div class="l">
 ${loc?`<p class="local"><b>${t(CT[ctry].n)}</b> · ${t(loc)}</p>`:''}
 </div><div class="r">
 ${lens==='50230'&&TELE[sc.id]?`<p class="local"><b>XC50-230</b> · ${t(TELE[sc.id].t)}</p>`:''}
-<p class="glab">📷 ${t(L('Set your camera','相機設定'))} <span>${t(L('tap a line for why','按一行看原因'))}</span></p>
-${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}
+<section class="cam"><p class="glab">📷 ${t(L('Set your camera','相機設定'))} <span>${t(L('tap a line for why','按一行看原因'))}</span></p>
+${vid?setRows(vidRows(sc.id,ctry)):setRows(lens==='50230'?teleRows(sc,sc.r):sc.r)}</section>
 ${vid?`<details class="fold"><summary>🎬 ${t(L('Video tip','影片提示'))}</summary><p class="whyp">${t(VR[sc.id].t)} ${t(CT[ctry].fpsN)}</p></details>`:''}
 <div class="more"><p class="glab">📖 ${t(L('Learn more','了解更多'))}</p>
 <details class="fold"><summary>💡 ${t(L('Why this works','為甚麼這樣設定'))}</summary><p class="whyp">${t(sc.why)}</p></details>
@@ -194,7 +200,7 @@ const tabv=view==='scene'||view==='photos'?'shoot':view;
 for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-current',b.dataset.v===tabv?'page':'false');
 const sub=view==='scene'||view==='photos';
 $('home').hidden=sub;$('back').hidden=!sub;$('back').querySelector('span').textContent=t(L('Scenes','場景'));
-$('kick').innerHTML=kick();
+$('kick').innerHTML=kick();document.body.dataset.v=tabv;
 document.body.classList.remove('hc');
 reveal();
 mixDraw();gridDraw();lightDraw();covLight();
@@ -270,6 +276,8 @@ sv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 addEventListener('popstate',route);
 renderAll();
+/* opening: over by itself after 2.6s, or at the first tap or key */
+if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 }
 </script>
 <script>

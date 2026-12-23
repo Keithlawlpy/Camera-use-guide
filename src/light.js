@@ -38,7 +38,7 @@ const LW=360,LH=176,LTOP=14,LBOT=146;
 function lGeo(){const [, ,lat,lon]=lCity(),d=lDate(),b=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate());
 let off=lPos(new Date(b))*1440;if(off>720)off-=1440;
 const alt=m=>sunAlt(d,lat,lon,m-off);let mx=-90;for(let m=0;m<=1440;m+=10)mx=Math.max(mx,alt(m));
-const top=Math.max(mx+4,12),bot=-24,y=a=>LTOP+(top-a)/(top-bot)*(LBOT-LTOP);
+const top=Math.max(mx+4,12),bot=-30,sq=a=>a<-6?-6-22*(1-Math.exp((a+6)/22)):a,/* deep night is squeezed so the sun stays on the chart */y=a=>LTOP+(top-sq(a))/(top-bot)*(LBOT-LTOP);
 return{alt,y,x:m=>m/1440*LW}}
 function lPhase(a){return a>6?L('☀️ Daylight','☀️ 日光'):a>-4?L('🌅 Golden hour','🌅 黃金時刻'):a>-6?L('🌌 Blue hour','🌌 藍調時刻'):L('🌙 Night','🌙 夜晚')}
 function lFmtM(m){m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
@@ -54,6 +54,7 @@ ${lday===0?`<line class="nowl" id="lnowl" x1="0" x2="0" y1="${LTOP-6}" y2="${LBO
 <g id="lsun"><circle class="sun-r" r="11"/><circle class="sun" r="5.5"/></g></svg>`}
 function lMoveSun(m){const el=$('light');if(!el)return;const G=lGeo(),s=el.querySelector('#lsun');if(!s)return;const a=G.alt(m);
 s.setAttribute('transform',`translate(${G.x(m).toFixed(1)} ${G.y(a).toFixed(1)})`);
+const bk=el.closest('.blk');if(bk)bk.dataset.ph=a>6?'day':a>-4?'gold':a>-6?'blue':'night';
 const r=el.querySelector('.sky-read');if(r)r.innerHTML=`<b>${lFmtM(m)}</b><span>${t(lPhase(a))}</span>`}
 function lNowM(){return lPos(new Date())*1440}
 function lightDraw(){const el=$('light');if(!el)return;const e=lEvents(),cs=LCITY[ctry]||LCITY.jp,c=lCity(),d=lDate();

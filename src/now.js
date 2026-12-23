@@ -17,9 +17,9 @@ const nowRows=()=>{
  }else if(nowS==='move'){
   first=[L('Mode','模式'),'S · '+(dark?'1/250':'1/500'),dark?L('Front dial. Freezes walking people in low light','前撥盤。暗光下凝住行人'):L('Front dial. Freezes kids, trams, trains','前撥盤。凝住小朋友、電車、火車')];
  }else if(nowS==='people'){
-  first=[L('Mode','模式'),'A · '+(tele?L('widest','最大光圈'):'f/2.8–4'),tele?L('Zoom in to 100mm+ and step back: soft background','拉到 100mm 以上再退後：背景柔化'):L('Aperture ring. Soft background, sharp face','光圈環。背景柔、人臉清')];
+  first=[L('Mode','模式'),'A · '+(tele?t(L('widest','最大光圈')):'f/2.8–4'),tele?L('Zoom in to 100mm+ and step back: soft background','拉到 100mm 以上再退後：背景柔化'):L('Aperture ring. Soft background, sharp face','光圈環。背景柔、人臉清')];
  }else{
-  first=[L('Mode','模式'),'A · '+(dark?(tele?L('widest','最大光圈'):'f/2.8'):'f/8'),dark?L('Brace on a rail or wall','靠住欄杆或牆'):L('Sharp from near to far','由近到遠都清晰')];
+  first=[L('Mode','模式'),'A · '+(dark?(tele?t(L('widest','最大光圈')):'f/2.8'):'f/8'),dark?L('Brace on a rail or wall','靠住欄杆或牆'):L('Sharp from near to far','由近到遠都清晰')];
  }
  return [first,[L('ISO','ISO'),iso,L('ISO button','ISO 按鈕')],[L('Exp. comp','曝光補償'),ec[0],ec[1]]];
 };

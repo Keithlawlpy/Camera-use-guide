@@ -9,7 +9,8 @@ The page is built from the files in `src/`:
 
 - `src/shell.html` is the page shell. Each `/*NAME*/` placeholder is filled with `src/name.js` (`/*PAPER*/` uses `src/paper.css`, the whole look).
 - Run `python3 tools/build.py`. It writes two editions, `index.html` (English) and `zh/index.html` (Traditional Chinese, its own fonts and type sizes), plus `sw.js` (the offline copy list, versioned by file contents).
-- Commit `src/`, `index.html`, `zh/`, `sw.js` and any new photos, then push to `main`. GitHub Pages publishes it.
+- Titles and settings use WDXL Lubrifont (OFL), stored in `fonts/` and cut down to the characters in use so it works offline. If the build prints a note about missing characters, run `python3 tools/fonts.py` (needs `pip install fonttools brotli`) and build again.
+- Commit `src/`, `fonts/`, `index.html`, `zh/`, `sw.js` and any new photos, then push to `main`. GitHub Pages publishes it.
 
 ## Offline
 
