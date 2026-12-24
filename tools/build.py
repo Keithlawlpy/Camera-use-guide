@@ -69,7 +69,7 @@ def main():
 
     # Offline service worker: list every file to save, versioned by their content.
     files = ["./", "index.html", "zh/", "zh/index.html", "manifest.webmanifest"]
-    files += sorted("icons/" + f.name for f in (root / "icons").glob("*.png"))
+    files += sorted("icons/" + f.name for f in (root / "icons").iterdir() if f.suffix in (".png", ".svg"))
     files += sorted("fonts/" + f.name for f in (root / "fonts").glob("*.woff2"))
     files += sorted("photos/" + f.name for f in (root / "photos").glob("*.jpg"))
     h = hashlib.sha256()
