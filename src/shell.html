@@ -9,6 +9,19 @@
 <meta name="theme-color" content="#f3eee3">
 <meta name="view-transition" content="same-origin">
 <title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="__APPNAME__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__">
+<meta property="og:locale" content="__LOCALE__">
+<meta property="og:image" content="https://keithlawlpy.github.io/Camera-use-guide/icons/__SHARE__.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="__SHAREALT__">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/favicon.svg" sizes="any" type="image/svg+xml">
@@ -66,7 +79,9 @@ const applyTheme=()=>{document.documentElement.dataset.theme=theme;const m=docum
 let ctry=ls.get('xs20-country')||'jp';
 let mode=ls.get('xs20-mode')||'photo';
 let lens=ls.get('xs20-lens')||'1650';
-const t=o=>o==null?'':(typeof o==='string'?o:(o[lang]??o.e));
+/* typewriter quotes in the copy become real ones; anything inside a tag is left alone */
+const curl=s=>s.replace(/<[^>]*>|["']/g,(m,i)=>m[0]==='<'?m:m==="'"?'’':(!i||/[\s([:>]/.test(s[i-1]))&&/[^\s.,;:!?)]/.test(s[i+1]||' ')?'“':'”');
+const t=o=>{const s=o==null?'':typeof o==='string'?o:(o[lang]??o.e);return lang==='e'&&/["']/.test(s)?curl(s):s};
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* page header: a plate of the page's own colour and pattern, big title, vertical kanji */
@@ -102,6 +117,9 @@ foot:L('Settings are starting points, not rules. Menu names checked against Fuji
 };
 const list=()=>SCN[ctry].map(id=>S.find(x=>x.id===id)).filter(Boolean);
 const phFor=(sc,eager)=>{const k=(PH[ctry]&&PH[ctry][sc.id])||PHX[sc.id];return k?`<img class="art photo" src="photos/${k}.jpg" alt="" ${eager?'':'loading="lazy" '}decoding="async">`:art(ov(sc,'a'))};
+/* short names, so a scene's label stays on one line under its photo and in Previous / Next */
+const SHORT={snow:L('Snow','雪景'),family:L('Family','家人'),portrait:L('Portrait','單人人像'),selfie:L('Selfies','自拍'),walk:L('Everyday walk','日常隨拍'),sun:L('Golden hour','黃金時段'),far:L('Far away','遠景細節'),move:L('Movement','移動主體'),harbour:L('Harbour','維港夜景'),overcast:L('Cloudy days','陰天'),rain:L('Rain','雨天倒影'),arch:L('Buildings','建築')};
+const shn=sc=>SHORT[sc.id]||ov(sc,'n');
 const ov=(sc,k)=>(OV[ctry]&&OV[ctry][sc.id]&&OV[ctry][sc.id][k])||sc[k==='a'?'id':k];
 let cur=SCN[ctry][0];
 const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div${t(n)?' class="has" tabindex="0" role="button" aria-expanded="false"':''}><span class="k">${t(k)}</span><span class="v">${t(v)}</span>${t(n)?`<span class="n">${t(n)}</span>`:''}</div>`).join('')}</div>`;
@@ -130,7 +148,7 @@ $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-
 ${blk('shu','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
 ${blk('sky','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
 ${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings.','按相片看設定。')),`<div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
-<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(ov(x,'n'))}</b></button>`).join('')}</div></div>`)}
+<div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(shn(x))}</b></button>`).join('')}</div></div>`)}
 ${gl.length?blk('','📸',t(L('Recreate these shots','照住拍')),t(L('Real photos, with the settings to take them.','真實相片，附拍攝設定。')),`<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} (${G.filter(g=>(g.l||'1650')===lens).length})</button>`):''}
 ${blk('tint','🧳',t(L('Before and after','出發前與收機後')),'',`${setupCard()}${resetCard()}<details class="fold"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`)}`;
 };
@@ -156,7 +174,7 @@ ${vid?`<details class="fold"><summary>🎬 ${t(L('Video tip','影片提示'))}</
 <details class="fold"><summary>💡 ${t(L('Why this works','為甚麼這樣設定'))}</summary><p class="whyp">${t(sc.why)}</p></details>
 <details class="fold"><summary>🤔 ${t(L('Not looking right?','效果不對？'))}</summary><ul class="ifs">${sc.ifs.map(([a,b])=>`<li><b>${t(a)}</b>${t(b)}</li>`).join('')}</ul></details>
 <p class="try">🎯 ${t(sc.tr)}</p></div>
-<div class="pn"><button type="button" data-go="${pv.id}"><small>${t(L('Previous','上一個'))}</small>${t(ov(pv,'n'))}</button><button type="button" data-go="${nx.id}"><small>${t(L('Next','下一個'))}</small>${t(ov(nx,'n'))}</button></div>
+<div class="pn"><button type="button" data-go="${pv.id}"><small>${t(L('Previous','上一個'))}</small>${t(shn(pv))}</button><button type="button" data-go="${nx.id}"><small>${t(L('Next','下一個'))}</small>${t(shn(nx))}</button></div>
 </div></div>`;
 };
 
@@ -207,8 +225,10 @@ $('home').hidden=sub;$('back').hidden=!sub;$('back').querySelector('span').textC
 $('kick').innerHTML=kick();document.body.dataset.v=tabv;
 document.body.classList.remove('hc');
 reveal();
-mixDraw();gridDraw();lightDraw();covLight();
+mixDraw();gridDraw();lightDraw();covLight();fit();
 };
+/* a label that would run past its button gets smaller instead of wrapping */
+const fit=()=>{for(const el of document.querySelectorAll('.view:not([hidden]) :is(.frame b,.mini b,.pn button)')){el.style.fontSize='';const w=el.clientWidth,n=el.scrollWidth;if(w&&n>w)el.style.fontSize=Math.max(13,Math.floor(parseFloat(getComputedStyle(el).fontSize)*w/n*10)/10)+'px'}};
 /* ink reveal: split headings into words (English) or characters (Chinese) once, then ink them in when seen */
 const split=el=>{if(el.dataset.sp)return;el.dataset.sp=1;let i=0;
  const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const parts=lang==='z'?[...c.textContent]:c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();for(const p of parts){if(!p)continue;if(/^\s+$/.test(p)){f.append(p);continue}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=p;f.append(s)}c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='SVG')walk(c)}};
@@ -225,7 +245,7 @@ const go=(h,el)=>VT(()=>{if(location.hash!=='#'+h)history.pushState(null,'','#'+
 const step=d=>{const l=list(),i=Math.max(0,l.findIndex(x=>x.id===cur));go('s-'+l[(i+d+l.length)%l.length].id)};
 const renderAll=()=>{
 applyTheme();
-$('t-foot').innerHTML=`<div class="colophon">${$('home').innerHTML}<span>写真手帖 · ${t(L('Photos by Unsplash photographers. Settings are starting points.','相片來自 Unsplash 攝影師。設定只是起點。'))}</span></div>`;
+$('t-foot').innerHTML=`<div class="colophon">${$('home').innerHTML.replace(/hk/g,'fk')}<span>写真手帖 · ${t(L('Photos by Unsplash photographers. Settings are starting points.','相片來自 Unsplash 攝影師。設定只是起點。'))}</span></div>`;
 $('tabs').innerHTML=UI.tabs.map(([v,i,n])=>`<button class="tab" type="button" data-v="${v}"><i aria-hidden="true">${i}</i><span>${t(n)}</span></button>`).join('');
 for(const k in VIEWS)if(k!=='scene')VIEWS[k]();
 route();
@@ -280,6 +300,8 @@ sv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 addEventListener('popstate',route);
 renderAll();
+if(document.fonts)document.fonts.ready.then(fit);
+let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
 /* the way back to the link tree: a little string in the corner of the cover */
 HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},w:44,h:142,size:25,right:22,wait:document.documentElement.classList.contains('op')?3600:1200});
 /* opening: over by itself after 2.6s, or at the first tap or key */
