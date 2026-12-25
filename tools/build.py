@@ -39,9 +39,11 @@ def hanko(ch):
             f'font-family="Lubri,serif" fill="#000">{ch}</text></mask></defs>'
             '<rect x="3.5" y="3.5" width="33" height="33" rx="2.5" fill="currentColor" mask="url(#hkm)" filter="url(#hk)"/></svg>')
 ED = {
-    "e": dict(HTMLLANG="en", LANG="e", TITLE="X-S20 Field Guide · 写真手帖", APPNAME="X-S20 Guide", HOME="Home", DFONT="fonts/display-jp.woff2", COVER="写真手帖", JACKET=hanko("写").replace("hk", "ok"),
+    "e": dict(HTMLLANG="en", LANG="e", TITLE="X-S20 Field Guide · 写真手帖", URL="https://keithlawlpy.github.io/Camera-use-guide/", LOCALE="en_GB", SHARE="share", SHAREALT="A snowy row of trees in Hokkaido beside a red paper cover lettered 写真手帖",
+              DESC="Fujifilm X-S20 settings you can read outdoors: pick the light and the subject, then copy the numbers. For Japan, Hong Kong and the UK.", APPNAME="X-S20 Guide", HOME="Home", DFONT="fonts/display-jp.woff2", COVER="写真手帖", JACKET=hanko("写").replace("hk", "ok"),
               OTHER="zh/", OTHERLANG="zh-Hant", OTHERNAME="中文", PREFS="Settings", SECTIONS="Sections", HANKO=hanko("写")),
-    "z": dict(HTMLLANG="zh-Hant", LANG="z", TITLE="X-S20 拍攝手帖 · 写真手帖", APPNAME="X-S20 手帖", HOME="主頁", DFONT="fonts/display-tc.woff2", COVER="寫真手帖", JACKET=hanko("寫").replace("hk", "ok"),
+    "z": dict(HTMLLANG="zh-Hant", LANG="z", TITLE="X-S20 拍攝手帖 · 写真手帖", URL="https://keithlawlpy.github.io/Camera-use-guide/zh/", LOCALE="zh_HK", SHARE="share-zh", SHAREALT="北海道雪地上的一排樹，旁邊是寫着「寫真手帖」的紅色封面",
+              DESC="戶外都看得清的富士 X-S20 設定：揀光線和主體，照數字設定相機。適用於日本、香港和英國。", APPNAME="X-S20 手帖", HOME="主頁", DFONT="fonts/display-tc.woff2", COVER="寫真手帖", JACKET=hanko("寫").replace("hk", "ok"),
               OTHER="../?en", OTHERLANG="en", OTHERNAME="English", PREFS="設定", SECTIONS="分頁", HANKO=hanko("寫")),
 }
 def main():
