@@ -40,9 +40,9 @@ def hanko(ch):
             '<rect x="3.5" y="3.5" width="33" height="33" rx="2.5" fill="currentColor" mask="url(#hkm)" filter="url(#hk)"/></svg>')
 ED = {
     "e": dict(HTMLLANG="en", LANG="e", TITLE="X-S20 Field Guide · 写真手帖", APPNAME="X-S20 Guide", HOME="Home", DFONT="fonts/display-jp.woff2", COVER="写真手帖", JACKET=hanko("写").replace("hk", "ok"),
-              OTHER="zh/", OTHERLANG="zh-Hant", OTHERNAME="中文", PREFS="Settings", SECTIONS="Sections", HANKO=hanko("写")),
+              OTHER="zh/", OTHERLANG="zh-Hant", OTHERNAME="中文", PREFS="Settings", SOUND="Sound", SECTIONS="Sections", HANKO=hanko("写")),
     "z": dict(HTMLLANG="zh-Hant", LANG="z", TITLE="X-S20 拍攝手帖 · 写真手帖", APPNAME="X-S20 手帖", HOME="主頁", DFONT="fonts/display-tc.woff2", COVER="寫真手帖", JACKET=hanko("寫").replace("hk", "ok"),
-              OTHER="../?en", OTHERLANG="en", OTHERNAME="English", PREFS="設定", SECTIONS="分頁", HANKO=hanko("寫")),
+              OTHER="../?en", OTHERLANG="en", OTHERNAME="English", PREFS="設定", SOUND="聲音", SECTIONS="分頁", HANKO=hanko("寫")),
 }
 def main():
     for key in ("jp", "tc"):
