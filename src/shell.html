@@ -48,6 +48,7 @@ if(!seen&&/^#?(shoot)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-moti
 <section class="view" id="v-look" hidden></section>
 <footer class="foot" id="t-foot"></footer>
 </main>
+<div id="hang"></div>
 
 <nav class="tabs" id="tabs" aria-label="__SECTIONS__"></nav>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="bk" data-close="1"></div><div class="pnl" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"><b id="sh-t"></b><button type="button" data-close="1" id="sh-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.4"/></svg></button></div><div class="in" id="sh-b"></div></div></div>
@@ -107,6 +108,7 @@ const setRows=rows=>`<div class="set">${rows.map(([k,v,n])=>`<div${t(n)?' class=
 let ticks={};
 try{ticks=JSON.parse(ls.get('xs20-ticks')||'{}')||{}}catch(_){ticks={}}
 
+/*HANG*/
 /*NOW*/
 /*SETUP*/
 /*BX*/
@@ -201,6 +203,7 @@ for(const k in VIEWS){const el=$('v-'+k);const was=el.hidden;el.hidden=k!==view;
 const tabv=view==='scene'||view==='photos'?'shoot':view;
 for(const b of document.querySelectorAll('.tab'))b.setAttribute('aria-current',b.dataset.v===tabv?'page':'false');
 const sub=view==='scene'||view==='photos';
+$('hang').hidden=view!=='shoot';
 $('home').hidden=sub;$('back').hidden=!sub;$('back').querySelector('span').textContent=t(L('Scenes','場景'));
 $('kick').innerHTML=kick();document.body.dataset.v=tabv;
 document.body.classList.remove('hc');
@@ -278,6 +281,8 @@ sv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 addEventListener('popstate',route);
 renderAll();
+/* the way back to the link tree, at the end of the first page */
+HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},art:'<path fill="#f7f1e3" d="M8 26h18l4-9h34l5 9h19v45H8z"/><path fill="#1c1915" d="M8 38h80v24H8z"/><path fill="#1c1915" d="M13 19h9v7h-9zM75 20h9v6h-9z"/><path fill="#b5822f" d="M36 20h20v5H36z"/><circle cx="49" cy="49" r="20" fill="#f7f1e3"/><circle cx="49" cy="49" r="16" fill="#1c1915"/><circle cx="49" cy="49" r="10" fill="#27405f"/><circle cx="45" cy="45" r="3.4" fill="#f7f1e3"/>'});
 /* opening: over by itself after 2.6s, or at the first tap or key */
 if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 }
