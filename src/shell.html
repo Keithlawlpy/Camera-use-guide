@@ -263,6 +263,8 @@ const save=(k,v)=>ls.set(k,v);
 document.addEventListener('click',e=>{
 /* a camera setting changed: light, subject, photo or video, lens, and the choices in the Look tab's preview */
 if(e.target.closest('[data-nl],[data-ns],[data-m],[data-lens],[data-lm],[data-llens],[data-lf],[data-lw],[data-lg],[data-lpre],#lab [data-lc],#lab [data-ld]'))Sound.fx('photo');
+/* a photo opened: a scene, a shot to recreate, or a card that turns over */
+if(e.target.closest('.frame,[data-g],.gc .ph'))Sound.fx('click');
 if(nowClick(e))return;
 if(jumpClick(e))return;
 if(bxClick(e))return;
