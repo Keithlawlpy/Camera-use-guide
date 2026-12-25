@@ -39,6 +39,7 @@ if(!seen&&/^#?(shoot)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-moti
 <button class="ico" id="prefs" type="button" aria-label="__PREFS__"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="8" cy="7" r="2.1" fill="var(--paper)"/><circle cx="16" cy="12" r="2.1" fill="var(--paper)"/><circle cx="10" cy="17" r="2.1" fill="var(--paper)"/></svg></button>
 </div></header>
 
+<div id="hang"></div>
 <main class="wrap">
 <section class="view" id="v-shoot"></section>
 <section class="view" id="v-scene" hidden></section>
@@ -48,7 +49,6 @@ if(!seen&&/^#?(shoot)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-moti
 <section class="view" id="v-look" hidden></section>
 <footer class="foot" id="t-foot"></footer>
 </main>
-<div id="hang"></div>
 
 <nav class="tabs" id="tabs" aria-label="__SECTIONS__"></nav>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="bk" data-close="1"></div><div class="pnl" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"><b id="sh-t"></b><button type="button" data-close="1" id="sh-x" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.4"/></svg></button></div><div class="in" id="sh-b"></div></div></div>
@@ -126,7 +126,6 @@ const cv={jp:'冬・北海道',hk:'香港・夜景',uk:'英国・雨'}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
-<div class="vt" aria-hidden="true">${t(L('写真手帖','寫真手帖'))}</div>
 </section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
 ${blk('shu','🎛️',t(L('Right now','此時此地')),t(L('Pick the light and the subject. Your camera settings appear below.','揀光線和主體，相機設定會在下面出現。')),nowCard())}
 ${blk('sky','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
@@ -281,8 +280,8 @@ sv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 addEventListener('popstate',route);
 renderAll();
-/* the way back to the link tree, at the end of the first page */
-HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},art:'<path fill="#f7f1e3" d="M8 26h18l4-9h34l5 9h19v45H8z"/><path fill="#1c1915" d="M8 38h80v24H8z"/><path fill="#1c1915" d="M13 19h9v7h-9zM75 20h9v6h-9z"/><path fill="#b5822f" d="M36 20h20v5H36z"/><circle cx="49" cy="49" r="20" fill="#f7f1e3"/><circle cx="49" cy="49" r="16" fill="#1c1915"/><circle cx="49" cy="49" r="10" fill="#27405f"/><circle cx="45" cy="45" r="3.4" fill="#f7f1e3"/>'});
+/* the way back to the link tree: the title strip on the cover */
+HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},w:58,h:188,size:33,rest:58,right:22,wait:document.documentElement.classList.contains('op')?3600:1200});
 /* opening: over by itself after 2.6s, or at the first tap or key */
 if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 }

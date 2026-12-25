@@ -111,8 +111,6 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-tem
 .cover{position:relative;height:calc(100svh - var(--top) - var(--nav) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:520px;max-height:980px;overflow:hidden;color:#fff;background:#222;isolation:isolate}
 .cover img.bgp{position:absolute;inset:-4% 0 0;width:100%;height:108%;object-fit:cover;transform:translate3d(0,var(--py,0px),0) scale(var(--z,1.06));transform-origin:50% 40%;will-change:transform;filter:saturate(.92)}
 .cover::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,8,6,.38) 0,rgba(10,8,6,0) 26%,rgba(10,8,6,0) 46%,rgba(10,8,6,.72) 100%)}
-.cover .vt{position:absolute;z-index:2;top:22px;right:calc(var(--pad) - 4px);writing-mode:vertical-rl;font:500 clamp(30px,8vw,54px)/1 var(--min);letter-spacing:.28em;text-shadow:0 1px 18px rgba(0,0,0,.35)}
-.cover .vt small{display:block;font-size:.3em;letter-spacing:.45em;margin-top:1.2em;opacity:.85}
 .cover .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:26px;transform:translate3d(0,var(--ty,0px),0)}
 .cover .ed{font:500 12.5px/1.4 var(--goth);letter-spacing:.16em;opacity:.9}
 .cover h2{font-weight:500;font-size:clamp(46px,13vw,124px);line-height:.98;letter-spacing:-.02em;margin:14px 0 0;max-width:9.5ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
@@ -823,5 +821,5 @@ h4{font-size:25px;line-height:1.2;font-weight:400}
 :lang(zh-Hant) .vf .v,:lang(zh-Hant) .vf-row .v{font-size:clamp(34px,10.2vw,58px)}
 .mx-tag:not(.off),.lab-ro b{color:var(--paper)}
 
-/* the link tree at the end of the first page (src/hang.js) */
-#hang{--hb-disp:var(--min);--hb-strip:Lubri,"Noto Sans TC",sans-serif;--hb-foot:calc(var(--nav) + env(safe-area-inset-bottom,0px));margin-bottom:calc(-1*(var(--nav) + env(safe-area-inset-bottom,0px)))}
+/* the title strip on the cover, which hangs back on the link tree (src/hang.js) */
+#hang{--hb-strip:Lubri,"Noto Sans TC",sans-serif;position:relative;z-index:4;max-width:1120px;margin:0 auto}
