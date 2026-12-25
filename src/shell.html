@@ -49,6 +49,7 @@ if(!seen&&/^#?(shoot)?$/.test(location.hash)&&!matchMedia('(prefers-reduced-moti
 <button class="kick" id="kick" type="button" style="border:0;background:none;padding:0;cursor:pointer;text-align:left"></button>
 <span class="clk" id="clk" aria-hidden="true"></span>
 <a class="lg" id="lg" href="__OTHER__" hreflang="__OTHERLANG__" lang="__OTHERLANG__">__OTHERNAME__</a>
+<button class="ico" id="sound" type="button" aria-label="__SOUND__"></button>
 <button class="ico" id="prefs" type="button" aria-label="__PREFS__"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="8" cy="7" r="2.1" fill="var(--paper)"/><circle cx="16" cy="12" r="2.1" fill="var(--paper)"/><circle cx="10" cy="17" r="2.1" fill="var(--paper)"/></svg></button>
 </div></header>
 
@@ -127,6 +128,7 @@ let ticks={};
 try{ticks=JSON.parse(ls.get('xs20-ticks')||'{}')||{}}catch(_){ticks={}}
 
 /*HANG*/
+/*SOUND*/
 /*NOW*/
 /*SETUP*/
 /*BX*/
@@ -259,6 +261,8 @@ addEventListener('scroll',()=>{if(RM.matches||view!=='shoot')return;const c=$('c
 let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=document.body.classList;if(now<lk){ly=y;return}const d=y-ly;if(y<90){if(B.contains('hc')){B.remove('hc');lk=now+450}ly=y;return}if(d>12&&!B.contains('hc')&&!$('sheet').classList.contains('open')){B.add('hc');lk=now+450}else if(d<-40&&B.contains('hc')){B.remove('hc');lk=now+450}if(Math.abs(d)>12)ly=y},{passive:true});
 const save=(k,v)=>ls.set(k,v);
 document.addEventListener('click',e=>{
+/* a camera setting changed: light, subject, photo or video, lens, and the choices in the Look tab's preview */
+if(e.target.closest('[data-nl],[data-ns],[data-m],[data-lens],[data-lm],[data-llens],[data-lf],[data-lw],[data-lg],[data-lpre],#lab [data-lc],#lab [data-ld]'))Sound.fx('photo');
 if(nowClick(e))return;
 if(jumpClick(e))return;
 if(bxClick(e))return;
@@ -303,9 +307,10 @@ renderAll();
 if(document.fonts)document.fonts.ready.then(fit);
 let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
 /* the way back to the link tree: a little string in the corner of the cover */
-HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},w:44,h:142,size:25,right:22,wait:document.documentElement.classList.contains('op')?3600:1200});
+Sound.button($('sound'));
+HangBack($('hang'),{id:'guide',on:Sound.fx,lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},w:44,h:142,size:25,right:22,wait:document.documentElement.classList.contains('op')?3600:1200});
 /* opening: over by itself after 2.6s, or at the first tap or key */
-if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
+if(document.documentElement.classList.contains('op')){setTimeout(Sound.fx,600,'book');const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 }
 </script>
 <script>
