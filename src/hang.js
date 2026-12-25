@@ -2,7 +2,8 @@
    this site's paper drops down; pull the paper down and let go (or tap it) and it shoots up, back to the tree page.
    The same file is used by the field guide and the plant notebook; HangBack(host, options) fills host, an empty box whose
    top edge is where the string comes from. Options: id, lang, color, big (lettering), w, h (paper size), size (lettering), right,
-   bead (the string's bead, if color would not show against the page). */
+   bead (the string's bead, if color would not show against the page),
+   tip (an element of the page to hold the hint, where a label beside the paper would cover something). */
 function HangBack(host,o){
 const HOME=o.home||'https://keithlawlpy.github.io/',{w,h}=o,REST=30,UP=-(h+60),ARM=34; /* REST: string above the open paper; ARM: how far to pull before it will shoot */
 const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,7 +36,8 @@ host.classList.add('hb');
 for(const [k,v] of Object.entries({'--hb-c':o.color,'--hb-k':o.bead||o.color,'--hb-grain':grain,'--hb-fs':o.size+'px'}))host.style.setProperty(k,v);
 host.innerHTML=`<button class="hb-s" type="button" aria-expanded="false" style="right:${o.right+w/2-24}px"><svg aria-hidden="true"><path class="l" d="M0 -80V24"/><path d="M0 24C-5 29 -4 36 0 36S5 29 0 24"/><circle class="k" cx="0" cy="24" r="4.2"/></svg></button>
 <a class="hb-a" draggable="false" href="${HOME}#back-${o.id}" style="right:${o.right}px;width:${w}px;height:${h+18}px"><svg aria-hidden="true"><path d="M0 2V-420"/><path d="M-1 28C-5 17 -4 7 0 2C4 7 5 17 1 28"/></svg><span class="hb-p" aria-hidden="true"><i></i></span><span class="hb-tip"><b></b><span></span></span></a>`;
-const str=host.querySelector('button'),line=host.querySelector('.hb-s svg'),a=host.querySelector('a'),tip=a.querySelector('.hb-tip');
+const str=host.querySelector('button'),line=host.querySelector('.hb-s svg'),a=host.querySelector('a'),own=a.querySelector('.hb-tip'),tip=o.tip||own;
+if(o.tip){o.tip.innerHTML=own.innerHTML;own.remove()}
 let lang='en';
 const words=l=>{lang=l;const T=TEXT[l];tip.firstChild.textContent=T[0];tip.lastChild.textContent=T[1];str.setAttribute('aria-label',T[0]);a.setAttribute('aria-label',T[0]);a.querySelector('i').textContent=o.big[l]};
 
