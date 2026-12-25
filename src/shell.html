@@ -280,8 +280,8 @@ sv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].cli
 sv.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
 addEventListener('popstate',route);
 renderAll();
-/* the way back to the link tree: the title strip on the cover */
-HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},w:58,h:188,size:33,rest:58,right:22,wait:document.documentElement.classList.contains('op')?3600:1200});
+/* the way back to the link tree: a little string in the corner of the cover */
+HangBack($('hang'),{id:'guide',lang:lang==='z'?'zh':'en',color:'#b3361f',big:{en:'写真手帖',zh:'寫真手帖'},w:44,h:142,size:25,right:22,wait:document.documentElement.classList.contains('op')?3600:1200});
 /* opening: over by itself after 2.6s, or at the first tap or key */
 if(document.documentElement.classList.contains('op')){const end=()=>{document.documentElement.classList.remove('op');for(const e of ['pointerdown','keydown','wheel'])removeEventListener(e,end)};for(const e of ['pointerdown','keydown','wheel'])addEventListener(e,end,{passive:true});setTimeout(end,3000)}
 }
