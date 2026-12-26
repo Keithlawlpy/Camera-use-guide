@@ -591,8 +591,11 @@ nav.tabs{border-top:0;box-shadow:0 -18px 30px -24px var(--shade)}
 .sh .lab-k{display:block;margin-bottom:10px}
 /* cover: photo dissolves into the paper, the title sits across the seam */
 .cover{height:min(72svh,820px);min-height:440px;background:none}
-.cover img.bgp{-webkit-mask-image:linear-gradient(rgb(0 0 0/1) 44.0%,rgb(0 0 0/0.957) 49.6%,rgb(0 0 0/0.844) 55.2%,rgb(0 0 0/0.684) 60.9%,rgb(0 0 0/0.5) 66.5%,rgb(0 0 0/0.316) 72.1%,rgb(0 0 0/0.156) 77.8%,rgb(0 0 0/0.043) 83.4%,rgb(0 0 0/0) 89.0%);mask-image:linear-gradient(rgb(0 0 0/1) 44.0%,rgb(0 0 0/0.957) 49.6%,rgb(0 0 0/0.844) 55.2%,rgb(0 0 0/0.684) 60.9%,rgb(0 0 0/0.5) 66.5%,rgb(0 0 0/0.316) 72.1%,rgb(0 0 0/0.156) 77.8%,rgb(0 0 0/0.043) 83.4%,rgb(0 0 0/0) 89.0%)}
-.cover::after{background:linear-gradient(rgb(10 8 6/0.32) 0.0%,rgb(10 8 6/0.306) 4.2%,rgb(10 8 6/0.27) 8.5%,rgb(10 8 6/0.219) 12.8%,rgb(10 8 6/0.16) 17.0%,rgb(10 8 6/0.101) 21.2%,rgb(10 8 6/0.05) 25.5%,rgb(10 8 6/0.014) 29.8%,rgb(10 8 6/0) 34.0%)}
+:is(.cover img.bgp,.cover .fog){-webkit-mask-image:linear-gradient(rgb(0 0 0/1) 44.0%,rgb(0 0 0/0.957) 49.6%,rgb(0 0 0/0.844) 55.2%,rgb(0 0 0/0.684) 60.9%,rgb(0 0 0/0.5) 66.5%,rgb(0 0 0/0.316) 72.1%,rgb(0 0 0/0.156) 77.8%,rgb(0 0 0/0.043) 83.4%,rgb(0 0 0/0) 89.0%);mask-image:linear-gradient(rgb(0 0 0/1) 44.0%,rgb(0 0 0/0.957) 49.6%,rgb(0 0 0/0.844) 55.2%,rgb(0 0 0/0.684) 60.9%,rgb(0 0 0/0.5) 66.5%,rgb(0 0 0/0.316) 72.1%,rgb(0 0 0/0.156) 77.8%,rgb(0 0 0/0.043) 83.4%,rgb(0 0 0/0) 89.0%)}
+/* the fogged glass over the photo (src/fog.js) */
+.fog{position:absolute;inset:0;z-index:1;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:opacity .8s var(--ease)}
+.fog.off{opacity:0;pointer-events:none}
+.cover::after{pointer-events:none;background:linear-gradient(rgb(10 8 6/0.32) 0.0%,rgb(10 8 6/0.306) 4.2%,rgb(10 8 6/0.27) 8.5%,rgb(10 8 6/0.219) 12.8%,rgb(10 8 6/0.16) 17.0%,rgb(10 8 6/0.101) 21.2%,rgb(10 8 6/0.05) 25.5%,rgb(10 8 6/0.014) 29.8%,rgb(10 8 6/0) 34.0%)}
 #v-shoot>.cap{position:relative;z-index:2;margin:-118px 0 0}
 #v-shoot>.cap .ed{font:500 13px/1.4 var(--goth);letter-spacing:.1em;color:var(--ink2)}
 #v-shoot>.cap h2{font-weight:500;font-size:clamp(46px,13vw,124px);line-height:.98;letter-spacing:-.02em;margin:10px 0 0;max-width:9.5ch}
@@ -2226,6 +2229,42 @@ document.addEventListener('change',e=>{if(e.target.id!=='ldate'||!e.target.value
 const RING=`<svg class="ring" viewBox="0 0 200 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M36 16C86 3 168 4 189 38c17 30 3 80-42 93-48 14-118 9-138-28C-7 70 14 28 64 14c26-7 52-6 74-2"/></svg>`;
 const season=()=>{const m=new Date().getMonth();return m<2||m===11?L('Winter','冬'):m<5?L('Spring','春'):m<8?L('Summer','夏'):L('Autumn','秋')};
 
+/* The cover photo starts behind a fogged window: wipe it with a finger or the mouse. Water runs down from a stroke, and once most of
+   it is clear, or nobody touches it for a while, the rest fades. Once per page load. Up and down still scrolls the page. */
+let fogged=false;
+const fogUp=()=>{const box=$('cover'),img=box&&box.querySelector('.bgp');if(fogged||!img||RM.matches||!box.offsetWidth)return;fogged=true;
+const W=box.offsetWidth,H=box.offsetHeight,d=Math.min(devicePixelRatio||1,1.5),c=document.createElement('canvas'),g=c.getContext('2d');
+c.className='fog';c.setAttribute('aria-hidden','true');c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+const HAZE=ctry==='hk'?'rgba(214,220,230,.34)':'rgba(236,240,240,.5)';g.fillStyle='#dfe6e6';g.fillRect(0,0,W,H);box.append(c);
+const steps=[];let touched=false,gone=false,idle,run=0,last=0;
+/* the photo squeezed very small and stretched again is a cheap blur that every phone can do */
+const paint=()=>{if(gone||touched)return;const k=Math.max(W/img.naturalWidth,H*1.08/img.naturalHeight)*1.06,w=img.naturalWidth*k,h=img.naturalHeight*k;let from=img;
+ for(const n of[160,40,14,56]){const q=document.createElement('canvas');q.width=n;q.height=Math.max(1,Math.round(n*h/w));const x=q.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(from,0,0,q.width,q.height);from=q}
+ g.imageSmoothingQuality='high';g.globalCompositeOperation='source-over';g.drawImage(from,(W-w)/2,H/2-h/2,w,h);g.fillStyle=HAZE;g.fillRect(0,0,W,H);
+ /* a few beads of water where the photo shows through */
+ g.globalCompositeOperation='destination-out';for(let i=0;i<W*H/2600;i++){g.globalAlpha=.25+Math.random()*.5;g.beginPath();g.arc(Math.random()*W,Math.random()*H,.6+Math.random()*Math.random()*2.4,0,7);g.fill()}g.globalAlpha=1};
+(img.complete&&img.naturalWidth?Promise.resolve():new Promise(r=>img.addEventListener('load',r,{once:true}))).then(paint).catch(()=>{});
+const R=W>=900?52:36,brush=document.createElement('canvas');brush.width=brush.height=R*2;{const b=brush.getContext('2d'),q=b.createRadialGradient(R,R,0,R,R,R);q.addColorStop(0,'#000');q.addColorStop(.55,'rgba(0,0,0,.92)');q.addColorStop(.8,'rgba(0,0,0,.4)');q.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=q;b.fillRect(0,0,R*2,R*2)}
+const GX=10,GY=8,clear=new Set();
+const wipe=(x0,y0,x1,y1)=>{const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/9));g.globalCompositeOperation='destination-out';
+ for(let i=1;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;g.drawImage(brush,x-R,y-R);clear.add((x/W*GX|0)+','+(y/H*GY|0));
+  if(Math.random()<.03&&steps.length<14)steps.push({x:x+(Math.random()-.5)*R,y:y+R*.6,s:1.6+Math.random()*1.8,v:8,left:50+Math.random()*150,p:Math.random()*7})}
+ if(steps.length&&!run){last=performance.now();run=requestAnimationFrame(drip)}};
+/* a drop gathers, runs, slows and runs again */
+const drip=n=>{const dt=Math.min(.033,(n-last)/1000);last=n;g.globalCompositeOperation='destination-out';
+ for(let i=steps.length;i--;){const q=steps[i];q.v+=((40+70*Math.max(0,Math.sin(n/420+q.p)))-q.v)*Math.min(1,dt*4);const y=q.y;q.y+=q.v*dt;q.left-=q.v*dt;const x=q.x+Math.sin(q.y/17+q.p)*1.6;
+  g.lineCap='round';g.lineWidth=q.s*2;g.beginPath();g.moveTo(x,y);g.lineTo(x,q.y);g.stroke();if(q.left<=0||q.y>H)steps.splice(i,1)}
+ run=steps.length&&!gone?requestAnimationFrame(drip):0};
+const melt=()=>{if(gone)return;gone=true;clearTimeout(idle);c.classList.add('off');setTimeout(()=>c.remove(),900)};
+const wait=ms=>{clearTimeout(idle);idle=setTimeout(melt,ms)};
+const at=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width*W,(e.clientY-b.top)/b.height*H]};let was=null;
+c.addEventListener('pointerdown',e=>{was=at(e);touched=true;wipe(...was,...was);wait(8000)});
+c.addEventListener('pointermove',e=>{const p=at(e);if(was){touched=true;wipe(...was,...p);wait(8000);if(clear.size>GX*GY*.5)melt()}was=p});
+for(const t of['pointerup','pointercancel','pointerleave'])c.addEventListener(t,e=>{if(e.pointerType!=='mouse'||t==='pointerleave')was=null});
+/* one short stroke by itself shows that the glass can be wiped */
+const op=document.documentElement.classList.contains('op');wait(op?17000:14000);
+setTimeout(()=>{if(touched||gone||!c.isConnected)return;const t0=performance.now();let p=null;const go=n=>{if(touched||gone)return;const t=Math.min(1,Math.max(0,(n-t0)/620)),e=t*t*(3-2*t),x=W*(.16+.42*e),y=H*(.36-.09*Math.sin(e*Math.PI)-.04*e);if(p)wipe(...p,x,y);p=[x,y];if(t<1)requestAnimationFrame(go)};requestAnimationFrame(go)},op?3100:1100)};
+
 /* ---------- SHOOT: cover, today, light, contact sheet, prints, lists ---------- */
 const renderShoot=()=>{
 const C=CT[ctry];
@@ -2240,6 +2279,7 @@ ${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings
 <div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(shn(x))}</b></button>`).join('')}</div></div>`)}
 ${gl.length?blk('','📸',t(L('Recreate these shots','照住拍')),t(L('Real photos, with the settings to take them.','真實相片，附拍攝設定。')),`<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} (${G.filter(g=>(g.l||'1650')===lens).length})</button>`):''}
 ${blk('tint','🧳',t(L('Before and after','出發前與收機後')),'',`${setupCard()}${resetCard()}<details class="fold"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`)}`;
+fogUp();
 };
 const covLight=()=>{const el=$('covlt');if(!el||typeof lEvents!=='function')return;const sv=lday;lday=0;const n=lNext(lEvents());lday=sv;const c=lCity();
 el.querySelector('i').className=n.k==='blue'?'blue':n.k==='off'?'off':'';el.querySelector('span').textContent=`${t(L(c[0],c[1]))} · ${n.short||''}`};

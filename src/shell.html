@@ -143,6 +143,7 @@ try{ticks=JSON.parse(ls.get('xs20-ticks')||'{}')||{}}catch(_){ticks={}}
 const RING=`<svg class="ring" viewBox="0 0 200 140" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M36 16C86 3 168 4 189 38c17 30 3 80-42 93-48 14-118 9-138-28C-7 70 14 28 64 14c26-7 52-6 74-2"/></svg>`;
 const season=()=>{const m=new Date().getMonth();return m<2||m===11?L('Winter','冬'):m<5?L('Spring','春'):m<8?L('Summer','夏'):L('Autumn','秋')};
 
+/*FOG*/
 /* ---------- SHOOT: cover, today, light, contact sheet, prints, lists ---------- */
 const renderShoot=()=>{
 const C=CT[ctry];
@@ -157,6 +158,7 @@ ${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings
 <div class="frames">${list().map((x,j)=>`<button class="frame rv${x.id==='walk'?' st':''}" type="button" data-s="${x.id}"><span class="no" aria-hidden="true"><span>${String(j+1).padStart(2,'0')}</span><span>▸ ${j+1}A</span></span><span class="imgw" style="position:relative;display:block"><span class="img">${phFor(x)}</span>${x.id==='walk'?RING+`<span class="scrawl" aria-hidden="true">${t(L('start here','由此開始'))}</span>`:''}</span><b><i class="em" aria-hidden="true">${emo(x.id)}</i>${t(shn(x))}</b></button>`).join('')}</div></div>`)}
 ${gl.length?blk('','📸',t(L('Recreate these shots','照住拍')),t(L('Real photos, with the settings to take them.','真實相片，附拍攝設定。')),`<div class="rail">${gl.map(g=>`<button class="mini" type="button" data-g="${g.id}"><span class="print">${pic(g)}</span><b>${t(g.n)}</b></button>`).join('')}</div><button class="lnk" type="button" data-tab="photos">${t(L('See all','全部'))} (${G.filter(g=>(g.l||'1650')===lens).length})</button>`):''}
 ${blk('tint','🧳',t(L('Before and after','出發前與收機後')),'',`${setupCard()}${resetCard()}<details class="fold"><summary>📍 ${t(L('Good to know in','當地須知：'))} ${t(C.n)}</summary><div class="notes">${C.notes.map(([a,b])=>`<div><b>${t(a)}</b>${t(b)}</div>`).join('')}</div></details>`)}`;
+fogUp();
 };
 const covLight=()=>{const el=$('covlt');if(!el||typeof lEvents!=='function')return;const sv=lday;lday=0;const n=lNext(lEvents());lday=sv;const c=lCity();
 el.querySelector('i').className=n.k==='blue'?'blue':n.k==='off'?'off':'';el.querySelector('span').textContent=`${t(L(c[0],c[1]))} · ${n.short||''}`};
