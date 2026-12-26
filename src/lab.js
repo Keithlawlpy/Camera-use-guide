@@ -15,6 +15,7 @@ const PRE={
  neutral:[L('Neutral start','中性起點'),{film:'PROVIA',wb:'DAYLIGHT',wr:0,wbb:0,dr:100,hl:0,sd:0,col:0,cl:0,gr:0,cce:0}],
  chrome:[L('Street, Classic Chrome','街拍 Classic Chrome'),{film:'CLASSIC CHROME',wb:'DAYLIGHT',wr:0,wbb:0,dr:200,hl:0,sd:1,col:0,cl:0,gr:1,cce:2}],
  cinema:[L('Soft cinema, ETERNA','柔和電影 ETERNA'),{film:'ETERNA',wb:'DAYLIGHT',wr:1,wbb:-1,dr:400,hl:-1,sd:-1,col:0,cl:-1,gr:1,cce:0}],
+ ...Object.fromEntries(Object.entries(RCP).map(([k,o])=>[k,[o.n,o.p]])),
  bw:[L('Black & white, ACROS','黑白 ACROS'),{film:'ACROS',wb:'DAYLIGHT',wr:0,wbb:0,dr:200,hl:1,sd:1,col:0,cl:1,gr:2,cce:0}]};
 let S=Object.assign({},D,(()=>{try{return JSON.parse(ls.get('xs20-lab')||'{}')}catch(_){return{}}})());
 if(S.ph==='own')S.ph='village';
@@ -29,13 +30,13 @@ const fmtS=t=>t<.3?'1/'+Math.round(1/t):(Math.round(t*10)/10)+'s';
 const fmtEv=v=>{const s=v>0?'+':v<0?'−':'±',a=Math.abs(v),w=Math.floor(a+1e-6),f=Math.round((a-w)*3);return s+(w||f?((w?w:'')+(f===1?'⅓':f===2?'⅔':'')):'0')};
 const ISONUM=ISOS.slice(1);
 /* exposure solver */
-const solve=()=>{const E=EVS[S.ph]??((typeof EVS_EXTRA!=='undefined'&&EVS_EXTRA[S.ph])||10),ma=minAp(S.zoom),auto=S.iso==='AUTO',tgt=E-(S.mode==='M'?0:S.ev);
- const APok=APS.filter(a=>a>=ma-.05);let N=near(APok,Math.max(S.ap,ma)),t=S.sh,iso=auto?160:S.iso;const evc=(N,t,i)=>Math.log2(N*N/t)-Math.log2(i/100);
+const solve=()=>{const E=EVS[S.ph]??((typeof EVS_EXTRA!=='undefined'&&EVS_EXTRA[S.ph])||10),ma=minAp(S.zoom),auto=S.iso==='AUTO',lo={200:320,400:640}[S.dr]||160,/* DR200 and DR400 need a higher ISO */tgt=E-(S.mode==='M'?0:S.ev);
+ const APok=APS.filter(a=>a>=ma-.05);let N=near(APok,Math.max(S.ap,ma)),t=S.sh,iso=auto?lo:S.iso;const evc=(N,t,i)=>Math.log2(N*N/t)-Math.log2(i/100);
  const tFor=(N,i)=>N*N/Math.pow(2,tgt+Math.log2(i/100)),nFor=(t,i)=>Math.sqrt(t*Math.pow(2,tgt+Math.log2(i/100)));
  if(S.mode==='P'){N=Math.max(ma,cl(Math.pow(2,(tgt-6)/4)*2.8,ma,11));N=near(APS.filter(a=>a>=ma-.05),N)}
- if(S.mode==='A'||S.mode==='P'){if(auto){iso=160;const tmin=near(SHS,cl(1/(2*S.zoom),1/500,1/30));while(tFor(N,iso)>tmin&&iso<6400)iso=near(ISONUM,iso*1.26)}t=near(SHS,cl(tFor(N,iso),1/4000,30))}
- else if(S.mode==='S'){if(auto){iso=160;while(nFor(t,iso)<ma&&iso<6400)iso=near(ISONUM,iso*1.26)}N=near(APS.filter(a=>a>=ma-.05),cl(nFor(t,iso),ma,22))}
- else if(auto){iso=near(ISONUM,cl(100*Math.pow(2,Math.log2(N*N/t)-tgt),160,12800))}
+ if(S.mode==='A'||S.mode==='P'){if(auto){iso=lo;const tmin=near(SHS,cl(1/(2*S.zoom),1/500,1/30));while(tFor(N,iso)>tmin&&iso<6400)iso=near(ISONUM,iso*1.26)}t=near(SHS,cl(tFor(N,iso),1/4000,30))}
+ else if(S.mode==='S'){if(auto){iso=lo;while(nFor(t,iso)<ma&&iso<6400)iso=near(ISONUM,iso*1.26)}N=near(APS.filter(a=>a>=ma-.05),cl(nFor(t,iso),ma,22))}
+ else if(auto){iso=near(ISONUM,cl(100*Math.pow(2,Math.log2(N*N/t)-tgt),lo,12800))}
  const d=E-evc(N,t,iso);return{N,t,iso,d,auto}};
 /* source images */
 const loadSrc=cb=>{const key=S.ph==='own'?'own':S.ph;if(srcKey===key&&srcImg)return cb();
@@ -96,7 +97,9 @@ const paintInfo=ex=>{if(!root)return;const q=s=>root.querySelector(s);
   if(inp.disabled||k!=='iso'){const ix=arr.indexOf(v);if(ix>=0&&inp.disabled)inp.value=ix}
   q(`[data-v="${k}"]`).textContent=k==='ap'?'f/'+ex.N:k==='sh'?fmtS(ex.t):(S.iso==='AUTO'?'AUTO ('+ex.iso+')':S.iso)}
  q('#lab-rec').innerHTML=recipe(ex)};
-const recipe=ex=>{const r=[
+/* the look on screen is still exactly a saved recipe: the card then lists the recipe's own lines, including the ones this preview can't draw */
+const rcpNow=()=>Object.values(RCP).find(o=>Object.entries(o.p).every(([k,v])=>S[k]===v));
+const recipe=ex=>{const rc=rcpNow(),r=[
  [L('Mode dial','模式轉盤'),S.mode],
  [L('Lens','鏡頭'),LENSES[S.lens].n],
  [L('Aperture','光圈'),`f/${ex.N} · ${t(S.lens==='50230'?L('front command dial','前指令撥盤'):L('lens ring, A switch off','鏡頭光圈環，A 掣關'))}`],
@@ -104,13 +107,13 @@ const recipe=ex=>{const r=[
  [L('ISO','ISO'),S.iso==='AUTO'?'AUTO1 (≈'+ex.iso+')':String(S.iso)],
  [L('Exp. comp','曝光補償'),S.mode==='M'?'—':fmtEv(S.ev)+' · '+t(L('rear dial','後轉盤'))],
  [L('Zoom','焦距'),S.zoom+'mm'],
- [L('Film simulation','菲林模擬'),S.film],
+ ...(rc?[[L('Recipe','配方'),t(rc.n)],...rc.r.slice(0,-1).map(([k,v])=>[k,t(v)])]:[[L('Film simulation','菲林模擬'),S.film],
  [L('White balance','白平衡'),`${S.wb} · R${S.wr>=0?'+':''}${S.wr} B${S.wbb>=0?'+':''}${S.wbb}`],
  [L('Dynamic range','動態範圍'),'DR'+S.dr],
  [L('Tone curve','色調曲線'),`H${S.hl>=0?'+':''}${S.hl} S${S.sd>=0?'+':''}${S.sd}`],
  [L('Color','色彩'),(S.col>=0?'+':'')+S.col],[L('Clarity','清晰度'),(S.cl>=0?'+':'')+S.cl],
- [L('Grain effect','顆粒效果'),['OFF','WEAK · SMALL','STRONG · SMALL'][S.gr]],[L('Color chrome effect','色彩效果'),['OFF','WEAK','STRONG'][S.cce]]];
- return `<dl>${r.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="path">${t(L('Save the look: MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1. Exposure (mode, aperture, shutter, ISO) is set on the dials each time.','儲存風格：MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1。曝光（模式、光圈、快門、ISO）每次用轉盤設定。'))}</p>`};
+ [L('Grain effect','顆粒效果'),['OFF','WEAK · SMALL','STRONG · SMALL'][S.gr]],[L('Color chrome effect','色彩效果'),['OFF','WEAK','STRONG'][S.cce]]])];
+ return `<dl>${r.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="path">${t(L(`Save the look: MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > ${rc?'C2':'C1'}. Exposure (mode, aperture, shutter, ISO) is set on the dials each time.`,`儲存風格：MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > ${rc?'C2':'C1'}。曝光（模式、光圈、快門、ISO）每次用轉盤設定。`))}</p>`};
 const panel=()=>{const ex=solve(),A=S.mode==='A'||S.mode==='M',Sh=S.mode==='S'||S.mode==='M',P=S.mode==='P';
  if(tab==='exp')return `<div class="seg lab-ln" role="group" aria-label="Lens">${Object.keys(LENSES).map(k=>`<button type="button" data-llens="${k}" aria-pressed="${S.lens===k}">${LENSES[k].n}</button>`).join('')}</div><div class="seg lab-md" role="group">${['P','S','A','M'].map(m=>`<button type="button" data-lm="${m}" aria-pressed="${S.mode===m}">${m}</button>`).join('')}</div>
  <p class="lab-hint">${t({P:L('P: the camera picks aperture and shutter.','P：相機自動揀光圈和快門。'),S:L('S: you pick the shutter, the camera picks the aperture.','S：你揀快門，相機揀光圈。'),A:L('A: you pick the aperture, the camera picks the shutter.','A：你揀光圈，相機揀快門。'),M:L('M: you pick everything. Watch the meter.','M：全部自己揀，留意測光表。')}[S.mode])}</p>
@@ -182,5 +185,5 @@ const mount=el=>{root=el;draw();
  if(!mount.w){mount.w=1;addEventListener('pointerup',()=>LAB._up());addEventListener('pointercancel',()=>LAB._up())}
  LAB_up=up;
  el.addEventListener('pointerup',e=>{const cv=e.target.closest('#lab-cv');if(!cv)return;const r=cv.getBoundingClientRect();S.fx=cl((e.clientX-r.left)/r.width,0,1);S.fy=cl((e.clientY-r.top)/r.height,0,1);const af=el.querySelector('.lab-af');af.style.left=S.fx*100+'%';af.style.top=S.fy*100+'%';af.classList.remove('pop');void af.offsetWidth;af.classList.add('pop');save();go2()})};
-return {_up:()=>LAB_up(),mount,pick:id=>{const g=G.find(x=>x.id===id);if(g){fromCard(g);if(root&&root.isConnected)draw()}},state:()=>S,solve};
+return {_up:()=>LAB_up(),mount,look:k=>{if(S.ph!=='own'){const g=G.find(x=>x.id===RCP[k].ph);if(g)fromCard(g)}Object.assign(S,RCP[k].p,{ev:RCP[k].ev,iso:'AUTO'});tab='col';save();if(root&&root.isConnected)draw()},pick:id=>{const g=G.find(x=>x.id===id);if(g){fromCard(g);if(root&&root.isConnected)draw()}},state:()=>S,solve};
 })();

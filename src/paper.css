@@ -923,3 +923,18 @@ a.lg::before{inset:0 -7px}
 #nowgo{font:500 16px/1.5 var(--goth)}
 @media(min-width:900px){.cover{height:min(46svh,470px)}.today{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.today .words{margin-top:0}}
 @media(max-height:660px) and (max-width:899px){#v-shoot>.cap h2{font-size:clamp(30px,8.4vw,60px)}#v-shoot>.cap .lt{display:none}#v-shoot>.cap+.blk{margin-top:36px}}
+/* ---- recipes and tips borrowed from other photographers, each with its creator ---- */
+.by{margin:12px 0 4px;font:500 14.5px/1.6 var(--goth);color:var(--ink2)}
+.by a{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--shu-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.rcp>summary{padding:12px 0}
+.rcp>summary small{display:block;margin-top:6px;font:500 15px/1.55 var(--goth);letter-spacing:0;color:var(--ink2)}
+.rcp .recipe{margin-top:4px}
+.six{width:100%;border-collapse:collapse}
+.six td{padding:10px 0;border:0;font-size:16px;vertical-align:baseline}
+.six td+td{text-align:right;white-space:nowrap;padding-left:14px;color:var(--shu-ink)}
+.ideas{list-style:none;margin:0;padding:0}
+.ideas li{padding:10px 0}
+.ideas b{font:400 22px/1.25 var(--min)}
+:lang(zh-Hant) .ideas b{font:700 17px/1.5 var(--goth)}
+.ideas p{margin:2px 0 0;color:var(--ink2);font-size:15.5px}
+.reset .by{grid-column:2;margin:2px 0 0}

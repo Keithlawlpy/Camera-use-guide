@@ -963,6 +963,21 @@ a.lg::before{inset:0 -7px}
 #nowgo{font:500 16px/1.5 var(--goth)}
 @media(min-width:900px){.cover{height:min(46svh,470px)}.today{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.today .words{margin-top:0}}
 @media(max-height:660px) and (max-width:899px){#v-shoot>.cap h2{font-size:clamp(30px,8.4vw,60px)}#v-shoot>.cap .lt{display:none}#v-shoot>.cap+.blk{margin-top:36px}}
+/* ---- recipes and tips borrowed from other photographers, each with its creator ---- */
+.by{margin:12px 0 4px;font:500 14.5px/1.6 var(--goth);color:var(--ink2)}
+.by a{display:inline-block;padding:10px 0;margin:-10px 0;color:var(--shu-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.rcp>summary{padding:12px 0}
+.rcp>summary small{display:block;margin-top:6px;font:500 15px/1.55 var(--goth);letter-spacing:0;color:var(--ink2)}
+.rcp .recipe{margin-top:4px}
+.six{width:100%;border-collapse:collapse}
+.six td{padding:10px 0;border:0;font-size:16px;vertical-align:baseline}
+.six td+td{text-align:right;white-space:nowrap;padding-left:14px;color:var(--shu-ink)}
+.ideas{list-style:none;margin:0;padding:0}
+.ideas li{padding:10px 0}
+.ideas b{font:400 22px/1.25 var(--min)}
+:lang(zh-Hant) .ideas b{font:700 17px/1.5 var(--goth)}
+.ideas p{margin:2px 0 0;color:var(--ink2);font-size:15.5px}
+.reset .by{grid-column:2;margin:2px 0 0}
 
 </style>
 </head>
@@ -1593,6 +1608,44 @@ far:{r:{Zoom:['150–230mm','']},t:L('This is what the 50-230 is for.','這正�
 const teleRows=(sc,rows)=>{const o=TELE[sc.id];if(!o)return rows;const done={},rr=rows.map(r=>{const k=r[0].e,v=o.r[k];if(!v)return r;done[k]=1;return [r[0],v[0],v[1]||r[2]]});
  for(const k in o.r)if(!done[k])rr.splice(1,0,[L(k,{Zoom:'焦距',Aperture:'光圈',ISO:'ISO',Shutter:'快門',Focus:'對焦','Exp. comp':'曝光補償'}[k]||k),o.r[k][0],o.r[k][1]]);return rr};
 
+/* ---- Recipes and tips from photographers keith saved on Instagram, each with its creator ----
+   Every setting is checked against the X-S20 manual. Rows are what the creator lists; p is the same look for the Look tab's preview. */
+const IG={
+ sol:['fujifilm.guide','reel/DhSdddjBWAH'],sauce:['fujid.ph','reel/DhG7A9xtM-q'],alpine:['clockwise_yvr','p/DgpYWkqGKYB'],
+ storing:['jpeg.jaymes','reel/DhBnfYHSRQD'],drange:['mericpando','reel/DgruQedO7Mh'],focus:['marc_mesina','reel/Dg20rQvBoq6'],
+ bkt:['cgst.reet_photography','reel/DhLZIu5KGvP'],six:['i.am.paul.photography','p/DfVhlN_DwxG'],
+ fuji:['pat_kay','p/DhAWYaoEsrj'],detail:['dishank0050','p/DggvhbeG1m8'],belly:['dcard.tw','p/ChhVBtkOIVb'],
+ bag:['real_photography_made_simple','reel/DhEeWAXskmX'],clips:['luismangubat_','reel/DhS4T9TSzpt']};
+const by=(...ks)=>`<p class="by">${t(ks[0] in RCP?L('Recipe by','配方來自'):ks[1]?L('Ideas from','點子來自'):L('Tip from','貼士來自'))} ${ks.map(k=>`<a href="https://www.instagram.com/${IG[k][1]}/" target="_blank" rel="noopener">@${IG[k][0]}</a>`).join(' · ')}</p>`;
+const RCP={
+ sol:{n:L('Portra Sol Chrome','Portra Sol Chrome'),e:'☀️',s:L('Quiet colours with a golden cast. For daytime streets and family.','色彩安靜，帶金黃色調。適合日間街拍和家人。'),ph:'terraces',ev:1/3,
+  r:[['FILM SIMULATION','CLASSIC CHROME'],['WHITE BALANCE',L('AUTO, R+2 B−6','AUTO，R+2 B−6')],['DYNAMIC RANGE','DR400 (ISO 640+)'],['TONE CURVE','H −2 · S −2'],['COLOR','+3'],['GRAIN EFFECT','OFF'],['COLOR CHROME EFFECT','STRONG'],['COLOR CHROME FX BLUE','OFF'],['SHARPNESS','−2'],['HIGH ISO NR','−4'],['CLARITY','−1'],[L('Exp. comp','曝光補償'),L('+⅓ to +1⅓','+⅓ 至 +1⅓')]],
+  p:{film:'CLASSIC CHROME',wb:'DAYLIGHT',wr:2,wbb:-6,dr:400,hl:-2,sd:-2,col:3,cl:-1,gr:0,cce:2}},
+ sauce:{n:L('Summer Sauce','Summer Sauce'),e:'🏮',s:L('Dreamy and warm. For Christmas markets at night, or hard summer sun.','夢幻而溫暖。適合夜晚聖誕市集，或猛烈的夏日陽光。'),ph:'tram',ev:1/3,
+  r:[['FILM SIMULATION','CLASSIC CHROME'],['WHITE BALANCE',L('AUTO, R+3 B−6','AUTO，R+3 B−6')],['DYNAMIC RANGE','DR400 (ISO 640+)'],['TONE CURVE','H −2 · S −2'],['COLOR','+4'],['GRAIN EFFECT','WEAK · LARGE'],['COLOR CHROME EFFECT','STRONG'],['COLOR CHROME FX BLUE','STRONG'],['SHARPNESS','−1'],['HIGH ISO NR','−4'],['CLARITY','−5'],[L('Exp. comp','曝光補償'),L('0 to +1','0 至 +1')]],
+  x:L('CLARITY −5 gives the glow, but the camera pauses to save after each photo.','CLARITY −5 帶來柔光感，但每拍一張相機都要停一停來儲存。'),
+  p:{film:'CLASSIC CHROME',wb:'DAYLIGHT',wr:3,wbb:-6,dr:400,hl:-2,sd:-2,col:4,cl:-5,gr:1,cce:2}},
+ alpine:{n:L('Clockwise Alpine','Clockwise Alpine'),e:'🏔️',s:L('Made for snow: soft whites, strong colours. For Hokkaido.','為雪景而設：白色柔和、色彩鮮明。去北海道就用它。'),ph:'biei',ev:1,
+  r:[['FILM SIMULATION','CLASSIC Neg.'],['WHITE BALANCE',L('AUTO, R−1 B−3','AUTO，R−1 B−3')],['DYNAMIC RANGE','DR400 (ISO 640+)'],['TONE CURVE','H −1 · S −1.5'],['COLOR','+4'],['GRAIN EFFECT','WEAK · SMALL'],['COLOR CHROME EFFECT','STRONG'],['COLOR CHROME FX BLUE','WEAK'],['SHARPNESS','−2'],['HIGH ISO NR','−4'],['CLARITY','0'],[L('Exp. comp','曝光補償'),L('+⅔ to +1','+⅔ 至 +1')]],
+  p:{film:'CLASSIC Neg.',wb:'DAYLIGHT',wr:-1,wbb:-3,dr:400,hl:-1,sd:-1.5,col:4,cl:0,gr:1,cce:2}}
+};
+const rcpRows=r=>`<div class="recipe">${r.map(([k,v])=>`<div><span class="k">${t(k)}</span><span class="v">${t(v)}</span></div>`).join('')}</div>`;
+const rcpList=()=>Object.entries(RCP).map(([k,o])=>`<details class="fold rcp"><summary><span>${o.e} ${t(o.n)}<small>${t(o.s)}</small></span></summary>${rcpRows(o.r)}${o.x?`<p class="note">${t(o.x)}</p>`:''}<button class="lnk" type="button" data-rcp="${k}">${t(L('See it on a photo','在相片上看效果'))}</button>${by(k)}</details>`).join('');
+FIX.push(
+[L('The camera says STORING and makes you wait','相機顯示 STORING，要等一等'),L('The recipe uses CLARITY, which takes extra time to save. For children, trains or street moments, set <b>IMAGE QUALITY SETTING > CLARITY</b> to 0.','因為配方用了 CLARITY，儲存時間較長。拍小朋友、電車或街頭瞬間，先把 <b>IMAGE QUALITY SETTING > CLARITY</b> 調到 0。'),'storing'],
+[L('Bright sky, black building','天空很亮、建築物黑成一片'),L('Set <b>IMAGE QUALITY SETTING > D RANGE PRIORITY</b> to WEAK (ISO 320 or higher), or STRONG (ISO 640 or higher) for even more shadow detail. It replaces your DYNAMIC RANGE and TONE CURVE settings, so turn it OFF again afterwards.','把 <b>IMAGE QUALITY SETTING > D RANGE PRIORITY</b> 設為 WEAK（ISO 320 以上）；想暗部更多細節就用 STRONG（ISO 640 以上）。它會取代你的 DYNAMIC RANGE 和 TONE CURVE 設定，拍完記得調回 OFF。'),'drange'],
+[L('Focus jumps to the wrong thing','對焦跳到別的東西'),L('Photographing a place? Turn face and eye detection off in <b>AF/MF SETTING</b>, so a passer-by can\'t steal the focus. Turn it back on for family. Keep PRE-AF off as well: it refocuses all the time and uses up the battery.','拍景物時，在 <b>AF/MF SETTING</b> 關掉臉部／眼部偵測，路人就不會搶走焦點。拍家人時再開。PRE-AF 也保持關閉：它會不停對焦，又耗電。'),'focus']);
+const SIX=[
+[L('You are both moving','你和對方都在動'),'1/1000 · 1/500'],
+[L('They move, you stand still','對方在動，你站定'),'1/250 · 1/125'],
+[L('You want blur on purpose','刻意拍出動感模糊'),'1/30 · 1/15']];
+const IDEAS=[
+[L('Something huge behind someone small','大景物配小人物'),L('Put a person in front of Mt Fuji or a tower, inside its outline. The size difference tells the story.','讓人站在富士山或高塔前，人物落在它的輪廓之內。大小對比就是故事。'),'fuji'],
+[L('One small spot of colour','一點小小的色彩'),L('A yellow flower, a red umbrella. One is enough in a quiet picture.','一朵黃花、一把紅傘。畫面安靜時，一點就夠。'),'fuji'],
+[L('Catch the step','捕捉腳步'),L('When someone walks, press as one foot lifts. Drive CL gives you a few tries.','有人走路時，在一隻腳提起的一刻按快門。連拍 CL 可以多試幾張。'),'fuji'],
+[L('Whole view first, then one detail','先拍全景，再拍一個細節'),L('Look inside the wide view for a window, a boat, a sign. Zoom in and take that too.','在闊景裏找一扇窗、一隻船、一塊招牌，拉近再拍一張。'),'detail'],
+[L('Belly height for full-length photos','拍全身，相機放到肚的高度'),L('From above, legs look short. Lower the camera and keep the feet in the frame.','由上往下拍，腿會顯短。把相機放低，並把雙腳留在畫面內。'),'belly']];
+
 /* ---- Photo preview lab: try X-S20 settings on a photo ----
    Base photo = correctly exposed at the scene's EV. Everything is an approximation drawn on a canvas. */
 let LAB_up=()=>{};
@@ -1610,6 +1663,7 @@ const PRE={
  neutral:[L('Neutral start','中性起點'),{film:'PROVIA',wb:'DAYLIGHT',wr:0,wbb:0,dr:100,hl:0,sd:0,col:0,cl:0,gr:0,cce:0}],
  chrome:[L('Street, Classic Chrome','街拍 Classic Chrome'),{film:'CLASSIC CHROME',wb:'DAYLIGHT',wr:0,wbb:0,dr:200,hl:0,sd:1,col:0,cl:0,gr:1,cce:2}],
  cinema:[L('Soft cinema, ETERNA','柔和電影 ETERNA'),{film:'ETERNA',wb:'DAYLIGHT',wr:1,wbb:-1,dr:400,hl:-1,sd:-1,col:0,cl:-1,gr:1,cce:0}],
+ ...Object.fromEntries(Object.entries(RCP).map(([k,o])=>[k,[o.n,o.p]])),
  bw:[L('Black & white, ACROS','黑白 ACROS'),{film:'ACROS',wb:'DAYLIGHT',wr:0,wbb:0,dr:200,hl:1,sd:1,col:0,cl:1,gr:2,cce:0}]};
 let S=Object.assign({},D,(()=>{try{return JSON.parse(ls.get('xs20-lab')||'{}')}catch(_){return{}}})());
 if(S.ph==='own')S.ph='village';
@@ -1624,13 +1678,13 @@ const fmtS=t=>t<.3?'1/'+Math.round(1/t):(Math.round(t*10)/10)+'s';
 const fmtEv=v=>{const s=v>0?'+':v<0?'−':'±',a=Math.abs(v),w=Math.floor(a+1e-6),f=Math.round((a-w)*3);return s+(w||f?((w?w:'')+(f===1?'⅓':f===2?'⅔':'')):'0')};
 const ISONUM=ISOS.slice(1);
 /* exposure solver */
-const solve=()=>{const E=EVS[S.ph]??((typeof EVS_EXTRA!=='undefined'&&EVS_EXTRA[S.ph])||10),ma=minAp(S.zoom),auto=S.iso==='AUTO',tgt=E-(S.mode==='M'?0:S.ev);
- const APok=APS.filter(a=>a>=ma-.05);let N=near(APok,Math.max(S.ap,ma)),t=S.sh,iso=auto?160:S.iso;const evc=(N,t,i)=>Math.log2(N*N/t)-Math.log2(i/100);
+const solve=()=>{const E=EVS[S.ph]??((typeof EVS_EXTRA!=='undefined'&&EVS_EXTRA[S.ph])||10),ma=minAp(S.zoom),auto=S.iso==='AUTO',lo={200:320,400:640}[S.dr]||160,/* DR200 and DR400 need a higher ISO */tgt=E-(S.mode==='M'?0:S.ev);
+ const APok=APS.filter(a=>a>=ma-.05);let N=near(APok,Math.max(S.ap,ma)),t=S.sh,iso=auto?lo:S.iso;const evc=(N,t,i)=>Math.log2(N*N/t)-Math.log2(i/100);
  const tFor=(N,i)=>N*N/Math.pow(2,tgt+Math.log2(i/100)),nFor=(t,i)=>Math.sqrt(t*Math.pow(2,tgt+Math.log2(i/100)));
  if(S.mode==='P'){N=Math.max(ma,cl(Math.pow(2,(tgt-6)/4)*2.8,ma,11));N=near(APS.filter(a=>a>=ma-.05),N)}
- if(S.mode==='A'||S.mode==='P'){if(auto){iso=160;const tmin=near(SHS,cl(1/(2*S.zoom),1/500,1/30));while(tFor(N,iso)>tmin&&iso<6400)iso=near(ISONUM,iso*1.26)}t=near(SHS,cl(tFor(N,iso),1/4000,30))}
- else if(S.mode==='S'){if(auto){iso=160;while(nFor(t,iso)<ma&&iso<6400)iso=near(ISONUM,iso*1.26)}N=near(APS.filter(a=>a>=ma-.05),cl(nFor(t,iso),ma,22))}
- else if(auto){iso=near(ISONUM,cl(100*Math.pow(2,Math.log2(N*N/t)-tgt),160,12800))}
+ if(S.mode==='A'||S.mode==='P'){if(auto){iso=lo;const tmin=near(SHS,cl(1/(2*S.zoom),1/500,1/30));while(tFor(N,iso)>tmin&&iso<6400)iso=near(ISONUM,iso*1.26)}t=near(SHS,cl(tFor(N,iso),1/4000,30))}
+ else if(S.mode==='S'){if(auto){iso=lo;while(nFor(t,iso)<ma&&iso<6400)iso=near(ISONUM,iso*1.26)}N=near(APS.filter(a=>a>=ma-.05),cl(nFor(t,iso),ma,22))}
+ else if(auto){iso=near(ISONUM,cl(100*Math.pow(2,Math.log2(N*N/t)-tgt),lo,12800))}
  const d=E-evc(N,t,iso);return{N,t,iso,d,auto}};
 /* source images */
 const loadSrc=cb=>{const key=S.ph==='own'?'own':S.ph;if(srcKey===key&&srcImg)return cb();
@@ -1691,7 +1745,9 @@ const paintInfo=ex=>{if(!root)return;const q=s=>root.querySelector(s);
   if(inp.disabled||k!=='iso'){const ix=arr.indexOf(v);if(ix>=0&&inp.disabled)inp.value=ix}
   q(`[data-v="${k}"]`).textContent=k==='ap'?'f/'+ex.N:k==='sh'?fmtS(ex.t):(S.iso==='AUTO'?'AUTO ('+ex.iso+')':S.iso)}
  q('#lab-rec').innerHTML=recipe(ex)};
-const recipe=ex=>{const r=[
+/* the look on screen is still exactly a saved recipe: the card then lists the recipe's own lines, including the ones this preview can't draw */
+const rcpNow=()=>Object.values(RCP).find(o=>Object.entries(o.p).every(([k,v])=>S[k]===v));
+const recipe=ex=>{const rc=rcpNow(),r=[
  [L('Mode dial','模式轉盤'),S.mode],
  [L('Lens','鏡頭'),LENSES[S.lens].n],
  [L('Aperture','光圈'),`f/${ex.N} · ${t(S.lens==='50230'?L('front command dial','前指令撥盤'):L('lens ring, A switch off','鏡頭光圈環，A 掣關'))}`],
@@ -1699,13 +1755,13 @@ const recipe=ex=>{const r=[
  [L('ISO','ISO'),S.iso==='AUTO'?'AUTO1 (≈'+ex.iso+')':String(S.iso)],
  [L('Exp. comp','曝光補償'),S.mode==='M'?'—':fmtEv(S.ev)+' · '+t(L('rear dial','後轉盤'))],
  [L('Zoom','焦距'),S.zoom+'mm'],
- [L('Film simulation','菲林模擬'),S.film],
+ ...(rc?[[L('Recipe','配方'),t(rc.n)],...rc.r.slice(0,-1).map(([k,v])=>[k,t(v)])]:[[L('Film simulation','菲林模擬'),S.film],
  [L('White balance','白平衡'),`${S.wb} · R${S.wr>=0?'+':''}${S.wr} B${S.wbb>=0?'+':''}${S.wbb}`],
  [L('Dynamic range','動態範圍'),'DR'+S.dr],
  [L('Tone curve','色調曲線'),`H${S.hl>=0?'+':''}${S.hl} S${S.sd>=0?'+':''}${S.sd}`],
  [L('Color','色彩'),(S.col>=0?'+':'')+S.col],[L('Clarity','清晰度'),(S.cl>=0?'+':'')+S.cl],
- [L('Grain effect','顆粒效果'),['OFF','WEAK · SMALL','STRONG · SMALL'][S.gr]],[L('Color chrome effect','色彩效果'),['OFF','WEAK','STRONG'][S.cce]]];
- return `<dl>${r.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="path">${t(L('Save the look: MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1. Exposure (mode, aperture, shutter, ISO) is set on the dials each time.','儲存風格：MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1。曝光（模式、光圈、快門、ISO）每次用轉盤設定。'))}</p>`};
+ [L('Grain effect','顆粒效果'),['OFF','WEAK · SMALL','STRONG · SMALL'][S.gr]],[L('Color chrome effect','色彩效果'),['OFF','WEAK','STRONG'][S.cce]]])];
+ return `<dl>${r.map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="path">${t(L(`Save the look: MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > ${rc?'C2':'C1'}. Exposure (mode, aperture, shutter, ISO) is set on the dials each time.`,`儲存風格：MENU > IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > ${rc?'C2':'C1'}。曝光（模式、光圈、快門、ISO）每次用轉盤設定。`))}</p>`};
 const panel=()=>{const ex=solve(),A=S.mode==='A'||S.mode==='M',Sh=S.mode==='S'||S.mode==='M',P=S.mode==='P';
  if(tab==='exp')return `<div class="seg lab-ln" role="group" aria-label="Lens">${Object.keys(LENSES).map(k=>`<button type="button" data-llens="${k}" aria-pressed="${S.lens===k}">${LENSES[k].n}</button>`).join('')}</div><div class="seg lab-md" role="group">${['P','S','A','M'].map(m=>`<button type="button" data-lm="${m}" aria-pressed="${S.mode===m}">${m}</button>`).join('')}</div>
  <p class="lab-hint">${t({P:L('P: the camera picks aperture and shutter.','P：相機自動揀光圈和快門。'),S:L('S: you pick the shutter, the camera picks the aperture.','S：你揀快門，相機揀光圈。'),A:L('A: you pick the aperture, the camera picks the shutter.','A：你揀光圈，相機揀快門。'),M:L('M: you pick everything. Watch the meter.','M：全部自己揀，留意測光表。')}[S.mode])}</p>
@@ -1777,7 +1833,7 @@ const mount=el=>{root=el;draw();
  if(!mount.w){mount.w=1;addEventListener('pointerup',()=>LAB._up());addEventListener('pointercancel',()=>LAB._up())}
  LAB_up=up;
  el.addEventListener('pointerup',e=>{const cv=e.target.closest('#lab-cv');if(!cv)return;const r=cv.getBoundingClientRect();S.fx=cl((e.clientX-r.left)/r.width,0,1);S.fy=cl((e.clientY-r.top)/r.height,0,1);const af=el.querySelector('.lab-af');af.style.left=S.fx*100+'%';af.style.top=S.fy*100+'%';af.classList.remove('pop');void af.offsetWidth;af.classList.add('pop');save();go2()})};
-return {_up:()=>LAB_up(),mount,pick:id=>{const g=G.find(x=>x.id===id);if(g){fromCard(g);if(root&&root.isConnected)draw()}},state:()=>S,solve};
+return {_up:()=>LAB_up(),mount,look:k=>{if(S.ph!=='own'){const g=G.find(x=>x.id===RCP[k].ph);if(g)fromCard(g)}Object.assign(S,RCP[k].p,{ev:RCP[k].ev,iso:'AUTO'});tab='col';save();if(root&&root.isConnected)draw()},pick:id=>{const g=G.find(x=>x.id===id);if(g){fromCard(g);if(root&&root.isConnected)draw()}},state:()=>S,solve};
 })();
 
 if(!CT[ctry])ctry='jp';
@@ -2065,6 +2121,7 @@ const setupInner=()=>{
 <ul class="ck">${SETUP.map(([a,b,j],i)=>`<li><label><input type="checkbox" data-k="su${i}" ${ticks['su'+i]?'checked':''}><span>${t(a)}<small>${t(b)}</small></span></label>${j?`<button class="lnk" type="button" data-jump="${j}">${t(L('Show me how','看做法'))}</button>`:''}</li>`).join('')}</ul></details>`};
 const setupCard=()=>`<section class="setupw rv" id="setup">${setupInner()}</section>`;
 const RESET=[
+ [L('In from the cold? Bag it first','由寒冷戶外入屋？先入袋'),L('Seal the camera in a zip bag while still outside, then leave it closed indoors for about an hour. The damp settles on the bag, not on the lens','還在戶外時就把相機放入密實袋封好，入屋後約一小時才打開。水氣會凝在袋上，而不是鏡頭上'),'bag'],
  [L('Exposure comp. back to 0','曝光補償調回 0'),L('Rear command dial','後撥盤')],
  [L('ISO back to AUTO1','ISO 調回 AUTO1'),L('ISO button','ISO 按鈕')],
  [L('IS MODE back on','IS MODE 重新開啟'),L('Only if you turned it off for a railing or tripod','只限你在欄杆或腳架上關掉了它')],
@@ -2072,7 +2129,7 @@ const RESET=[
  [L('Charge both batteries, copy the photos','兩粒電池充電，備份相片'),L('Tonight, not tomorrow morning','今晚做，不要等明早')]
 ];
 const resetCard=()=>`<details class="reset fold"><summary>🌙 ${t(L('Before you put it away','收機之前'))}</summary>
-<ol>${RESET.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ol></details>`;
+<ol>${RESET.map(([a,b,c])=>`<li><b>${t(a)}</b><span>${t(b)}</span>${c?by(c):''}</li>`).join('')}</ol></details>`;
 const jumpClick=e=>{const a=e.target.closest('[data-jump]');if(!a)return false;
  const [tab,id]=a.dataset.jump.split(':');go(tab);
  setTimeout(()=>{const el=$(id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);return true};
@@ -2353,15 +2410,17 @@ const VB=[
 [L('Stabiliser options','防震選項'),L('MOVIE SETTING > IS MODE: IBIS/OIS for most shots, IBIS/OIS + DIS when walking (slight crop). IS MODE BOOST ON only for still, non-panning shots.','MOVIE SETTING > IS MODE：一般用 IBIS/OIS；走動時用 IBIS/OIS + DIS（畫面稍裁）。只有固定不搖鏡時才開 IS MODE BOOST。')],
 [L('See blown highlights','看過曝位置'),L('ZEBRA SETTING ON, ZEBRA LEVEL 95: stripes appear where whites are about to clip.','ZEBRA SETTING 開、ZEBRA LEVEL 95：快過曝的地方會出現斑紋。')],
 [L('Sound','聲音'),L('AUDIO SETTING > WIND FILTER ON outdoors. Sound is half of a memory.','AUDIO SETTING > WIND FILTER 戶外開啟。聲音是回憶的一半。')],
-[L('Keep the look simple','風格保持簡單'),L('Film simulations work in video too. Skip F-Log/HLG RECORDING for now: it needs colour grading afterwards.','菲林模擬在影片同樣有效。暫時不要用 F-Log/HLG RECORDING，它需要後期調色。')]
+[L('Keep the look simple','風格保持簡單'),L('Film simulations work in video too. Skip F-Log/HLG RECORDING for now: it needs colour grading afterwards.','菲林模擬在影片同樣有效。暫時不要用 F-Log/HLG RECORDING，它需要後期調色。')],
+[L('Five clips tell the story','五段片講一個故事'),L('Where you are (wide), you (close-up), what you saw, one small detail, and one shot with the camera completely still. About 5 seconds each.','你在哪裏（闊景）、你自己（近鏡）、你看到甚麼、一個小細節，再加一個相機完全不動的鏡頭。每段約 5 秒。'),'clips']
 ];
 const renderBasics=()=>{
-const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
+const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}`;
 $('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本')+
 (mode==='video'?vb:'')+
-`${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
+`${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}
 <h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
+<details class="fold"><summary>⏱️ ${t(L('Six shutter speeds are enough','六個快門速度就夠用'))}</summary><table class="six"><tbody>${SIX.map(([a,b])=>`<tr><td>${t(a)}</td><td class="mono">${b}</td></tr>`).join('')}</tbody></table><p class="note">${t(L('For street photos: turn the mode dial to S and pick one with the front dial.','街拍時：模式轉盤轉到 S，再用前撥盤揀一個。'))}</p>${by('six')}</details>
 <h3>🎚️ ${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
 
 <div class="grid2"><div>
@@ -2389,6 +2448,7 @@ const keys=['thirds','empty','frame','lines','person','wait'];
 $('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'',t(L('構図','構圖')))+`
 <h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
+<details class="fold"><summary>💡 ${t(L('Five more ideas','再多五個點子'))}</summary><ol class="ideas">${IDEAS.map(([a,b])=>`<li><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>${by('fuji','detail','belly')}</details>
 <details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
 <div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div></details>
 <h3>🔍 ${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
@@ -2409,7 +2469,11 @@ ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t
 </div><div>
 <h3 id="recipe">🧪 ${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
 <p class="note">${t(L('Save: IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1','儲存：IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1'))}</p>
-<div class="recipe">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${t(v)}</span></div>`).join('')}</div>
+${rcpRows(REC)}
+<h3 id="more">🎨 ${t(L('Three more looks to copy','再抄三個風格'))}</h3>
+<p class="note">${t(L('Save each one to C2, C3 or C4 the same way. Always copy the white balance shift: most of the colour comes from it.','用同樣方法存到 C2、C3 或 C4。白平衡微調一定要照抄：色調主要靠它。'))}</p>
+${rcpList()}
+<details class="fold"><summary>🎲 ${t(L("Can't choose? Take three at once",'揀不到？一次拍三款'))}</summary><p class="whyp">${t(L('Pick three film looks in SHOOTING SETTING > FILM SIMULATION BKT. Press the DRIVE button and choose film simulation bracketing. One press now saves the same photo in all three. Set DRIVE back to single afterwards.','在 SHOOTING SETTING > FILM SIMULATION BKT 揀三款菲林模擬，再按 DRIVE 按鈕選菲林模擬包圍。之後按一次快門，同一張相就有三款風格。用完把 DRIVE 調回單張。'))}</p>${by('bkt')}</details>
 
 <h3 id="sims">🎞️ ${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
 <div class="sims">${SIMS.map(([a,b,c],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b>${c?`<span class="best mono">${t(c)}</span>`:''}<p>${t(b)}</p></div>`).join('')}</div>
@@ -2506,11 +2570,12 @@ let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=do
 const save=(k,v)=>ls.set(k,v);
 document.addEventListener('click',e=>{
 /* a camera setting changed: light, subject, photo or video, lens, and the choices in the Look tab's preview */
-if(e.target.closest('[data-nl],[data-ns],[data-m],[data-lens],[data-lm],[data-llens],[data-lf],[data-lw],[data-lg],[data-lpre],#lab [data-lc],#lab [data-ld]'))Sound.fx('photo');
+if(e.target.closest('[data-nl],[data-ns],[data-m],[data-lens],[data-lm],[data-llens],[data-lf],[data-lw],[data-lg],[data-lpre],[data-rcp],#lab [data-lc],#lab [data-ld]'))Sound.fx('photo');
 /* a photo opened: a scene, a shot to recreate, or a card that turns over */
 if(e.target.closest('.frame,[data-g],.gc .ph'))Sound.fx('click');
 if(nowClick(e))return;
 if(jumpClick(e))return;
+const rp=e.target.closest('[data-rcp]');if(rp){LAB.look(rp.dataset.rcp);const l=$('lab');if(l)l.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'});return}
 if(bxClick(e))return;
 if(lightClick(e))return;
 const lo=e.target.closest('.lgo,#lg');if(lo){e.preventDefault();ls.set('xs20-lang',lang==='e'?'z':'e');location.href=(lang==='e'?'zh/':'./?en')+location.hash;return}
