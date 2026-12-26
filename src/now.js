@@ -1,7 +1,12 @@
 /* ---- "Right now" card: pick the light and the subject, get 3 big settings ---- */
 const NOWL=[['sun',L('☀️ Sunny','☀️ 晴')],['shade',L('☁️ Cloudy','☁️ 陰')],['snow',L('❄️ Snow','❄️ 雪')],['dusk',L('🌙 Night','🌙 夜')],['indoor',L('🏠 Indoors','🏠 室內')]];
 const NOWS=[['place',L('🏞️ A place','🏞️ 景物')],['people',L('🧑 People','🧑 人物')],['move',L('🏃 Something moving','🏃 移動中')]];
-let nowL=ls.get('xs20-nowl')||'sun',nowS=ls.get('xs20-nows')||'place';
+let nowL='',nowS=ls.get('xs20-nows')||'place',nowDark=false;
+/* Night chooses itself once the sun is down in the chosen city, and the last daytime light comes back after sunrise. A tap counts for two hours. */
+const nowSun=()=>{const [,,la,lo]=lCity(),n=new Date();return sunAlt(new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),12)),la,lo,n.getUTCHours()*60+n.getUTCMinutes())<-.833};
+const nowAuto=()=>{const last=ls.get('xs20-nowl'),mine=last&&Date.now()-(+ls.get('xs20-nowat')||0)<72e5,day=ls.get('xs20-nowday')||'sun';
+ nowDark=nowSun();nowL=mine?last:last==='indoor'?last:nowDark?'dusk':last&&last!=='dusk'?last:day};
+const nowWhy=()=>nowDark&&nowL==='dusk'?` <span>${t(L('the sun is down in '+lCity()[0],lCity()[1]+'已日落'))}</span>`:'';
 const nowRows=()=>{
  const tele=lens==='50230',vid=mode==='video',dark=nowL==='dusk'||nowL==='indoor';
  // ISO: matches the AUTO1/2/3 set-up on the Basics tab (max 800 / 3200 / 12800)
@@ -31,14 +36,17 @@ const nowVf=()=>{const rows=nowRows(),ev=nowEv(t(rows[2][1]));
 <div class="scale" aria-hidden="true">${['−3','−2','−1','0','+1','+2','+3'].map(x=>`<span>${x}</span>`).join('')}<i style="left:${(50+ev/6*100).toFixed(1)}%"></i></div>`};
 const nowGo=()=>{const sc=nowScene(),o=sc&&S.find(x=>x.id===sc);return o?`<button class="now-go" type="button" data-go="${sc}">${t(L('More for','更多：'))} ${t(ov(o,'n'))} ›</button>`:''};
 const nowInner=()=>`
+<div class="vfw"><p class="glab">📷 ${t(L('Your settings','你的設定'))}<span id="nowwhy">${nowWhy()}</span></p><div class="vf" id="vf" aria-live="polite">${nowVf()}</div></div>
 <div class="words"><span class="q">${t(L('Right now, the light is','此刻，光線是'))}</span><div class="wd" role="group" aria-label="${t(L('Light','光線'))}">${NOWL.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-nl="${k}" aria-pressed="${nowL===k}">${t(n)}${BRUSH}</button>`).join('')}</div>
-<span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div></div>
-<div class="vfw"><p class="glab">📷 ${t(L('Your settings','你的設定'))}</p><div class="vf" id="vf" aria-live="polite">${nowVf()}</div><div id="nowgo">${nowGo()}</div></div>`;
-const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
+<span class="q">${t(L('and I am photographing','我想拍'))}</span><div class="wd" role="group" aria-label="${t(L('Subject','主體'))}">${NOWS.map(([k,n],i)=>`${i?'<span class="sep" aria-hidden="true">·</span>':''}<button type="button" data-ns="${k}" aria-pressed="${nowS===k}">${t(n)}${BRUSH}</button>`).join('')}</div><div id="nowgo">${nowGo()}</div></div>`;
+const nowCard=()=>(nowAuto(),`<section class="today" id="now">${nowInner()}</section>`);
+/* another city, or the page opened again after sunset */
+const nowAgain=()=>{const c=$('now'),l=nowL,d=nowDark;if(!c)return;nowAuto();if(l!==nowL||d!==nowDark)c.innerHTML=nowInner()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nowAgain()});
 const nowClick=e=>{const a=e.target.closest('[data-nl],[data-ns]');if(!a)return false;
- if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
+ if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL);ls.set('xs20-nowat',Date.now());if(nowL!=='dusk'&&nowL!=='indoor')ls.set('xs20-nowday',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
  for(const b of a.parentNode.querySelectorAll('button'))b.setAttribute('aria-pressed',b===a);
  const v=$('vf');if(v){const was=[...v.querySelectorAll('.v')].map(x=>x.textContent),at=v.querySelector('.scale i').style.left;v.innerHTML=nowVf();
   v.querySelectorAll('.v').forEach((x,i)=>x.classList.toggle('ch',x.textContent!==was[i]));
   /* the needle starts from where it was and swings to the new value */
-  const n=v.querySelector('.scale i'),to=n.style.left;if(at!==to){n.style.left=at;void n.offsetWidth;n.style.left=to}}const g=$('nowgo');if(g)g.innerHTML=nowGo();return true};
+  const n=v.querySelector('.scale i'),to=n.style.left;if(at!==to){n.style.left=at;void n.offsetWidth;n.style.left=to}}const g=$('nowgo');if(g)g.innerHTML=nowGo();const y=$('nowwhy');if(y)y.innerHTML=nowWhy();return true};

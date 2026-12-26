@@ -908,3 +908,18 @@ a.lg::before{inset:0 -7px}
 /* on a wide screen the sample photos keep to two rows and scroll, instead of a wall of them */
 @media(min-width:900px){.lab-pk{max-height:158px;overflow:hidden auto;padding-right:6px;padding-left:4px;scrollbar-width:thin}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* the first screen holds the photo, the title and the settings: a shorter cover, and the numbers come before the choices */
+.cover{height:clamp(210px,36svh,400px);min-height:0}
+#v-shoot>.cap{margin-top:-84px}
+#v-shoot>.cap h2{font-size:clamp(36px,10vw,84px)}
+:lang(zh-Hant) #v-shoot>.cap h2{font-size:clamp(32px,8.8vw,72px)}
+#v-shoot>.cap .lt{margin-top:12px}
+#v-shoot>.cap+.blk{margin-top:44px;padding-top:18px}
+#v-shoot>.cap+.blk .bh{margin-bottom:12px}
+#v-shoot>.cap+.blk .bh p:empty{display:none}
+.vfw{margin-top:0;padding-top:0;border-top:0}
+.today .words{margin-top:30px}
+#nowgo{font:500 16px/1.5 var(--goth)}
+@media(min-width:900px){.cover{height:min(46svh,470px)}.today{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.today .words{margin-top:0}}
+@media(max-height:660px) and (max-width:899px){#v-shoot>.cap h2{font-size:clamp(30px,8.4vw,60px)}#v-shoot>.cap .lt{display:none}#v-shoot>.cap+.blk{margin-top:36px}}
