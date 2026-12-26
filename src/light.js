@@ -76,7 +76,7 @@ sky.addEventListener('pointerdown',ev=>{drag=true;lRun++;sky.classList.add('drag
 sky.addEventListener('pointermove',ev=>{if(drag)pick(ev)});
 const drop=()=>{drag=false;sky.classList.remove('drag')};sky.addEventListener('pointerup',drop);sky.addEventListener('pointercancel',drop)}
 function lightClick(e){const a=e.target.closest('[data-lc],[data-ld]');if(!a||!a.closest('#light'))return false;
-if(a.dataset.lc!=null){lcity=+a.dataset.lc;ls.set('xs20-lcity2',lcity)}else lday=+a.dataset.ld;const m0=lShown;lsel=null;keep(lightDraw);const m1=lShown;
+if(a.dataset.lc!=null){lcity=+a.dataset.lc;ls.set('xs20-lcity2',lcity);nowAgain()}else lday=+a.dataset.ld;const m0=lShown;lsel=null;keep(lightDraw);const m1=lShown;
 /* the sun glides along its curve from the old day or city to the new one */
 if(!RM.matches&&m0!=null&&Math.abs(m1-m0)>2){const t0=performance.now(),id=++lRun;const f=n=>{if(id!==lRun)return;const k=Math.min(1,(n-t0)/280),e=k<.5?2*k*k:1-2*(1-k)*(1-k);lMoveSun(m0+(m1-m0)*e);if(k<1)requestAnimationFrame(f)};lMoveSun(m0);requestAnimationFrame(f)}
 return true}
