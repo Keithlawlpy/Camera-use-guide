@@ -21,15 +21,17 @@ const VB=[
 [L('Stabiliser options','防震選項'),L('MOVIE SETTING > IS MODE: IBIS/OIS for most shots, IBIS/OIS + DIS when walking (slight crop). IS MODE BOOST ON only for still, non-panning shots.','MOVIE SETTING > IS MODE：一般用 IBIS/OIS；走動時用 IBIS/OIS + DIS（畫面稍裁）。只有固定不搖鏡時才開 IS MODE BOOST。')],
 [L('See blown highlights','看過曝位置'),L('ZEBRA SETTING ON, ZEBRA LEVEL 95: stripes appear where whites are about to clip.','ZEBRA SETTING 開、ZEBRA LEVEL 95：快過曝的地方會出現斑紋。')],
 [L('Sound','聲音'),L('AUDIO SETTING > WIND FILTER ON outdoors. Sound is half of a memory.','AUDIO SETTING > WIND FILTER 戶外開啟。聲音是回憶的一半。')],
-[L('Keep the look simple','風格保持簡單'),L('Film simulations work in video too. Skip F-Log/HLG RECORDING for now: it needs colour grading afterwards.','菲林模擬在影片同樣有效。暫時不要用 F-Log/HLG RECORDING，它需要後期調色。')]
+[L('Keep the look simple','風格保持簡單'),L('Film simulations work in video too. Skip F-Log/HLG RECORDING for now: it needs colour grading afterwards.','菲林模擬在影片同樣有效。暫時不要用 F-Log/HLG RECORDING，它需要後期調色。')],
+[L('Five clips tell the story','五段片講一個故事'),L('Where you are (wide), you (close-up), what you saw, one small detail, and one shot with the camera completely still. About 5 seconds each.','你在哪裏（闊景）、你自己（近鏡）、你看到甚麼、一個小細節，再加一個相機完全不動的鏡頭。每段約 5 秒。'),'clips']
 ];
 const renderBasics=()=>{
-const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}`;
+const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}`;
 $('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本')+
 (mode==='video'?vb:'')+
-`${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}</div></details>`).join('')}
+`${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}
 <h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
+<details class="fold"><summary>⏱️ ${t(L('Six shutter speeds are enough','六個快門速度就夠用'))}</summary><table class="six"><tbody>${SIX.map(([a,b])=>`<tr><td>${t(a)}</td><td class="mono">${b}</td></tr>`).join('')}</tbody></table><p class="note">${t(L('For street photos: turn the mode dial to S and pick one with the front dial.','街拍時：模式轉盤轉到 S，再用前撥盤揀一個。'))}</p>${by('six')}</details>
 <h3>🎚️ ${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
 
 <div class="grid2"><div>
@@ -57,6 +59,7 @@ const keys=['thirds','empty','frame','lines','person','wait'];
 $('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'',t(L('構図','構圖')))+`
 <h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
 <div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
+<details class="fold"><summary>💡 ${t(L('Five more ideas','再多五個點子'))}</summary><ol class="ideas">${IDEAS.map(([a,b])=>`<li><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>${by('fuji','detail','belly')}</details>
 <details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
 <div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div></details>
 <h3>🔍 ${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
@@ -77,7 +80,11 @@ ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t
 </div><div>
 <h3 id="recipe">🧪 ${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
 <p class="note">${t(L('Save: IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1','儲存：IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1'))}</p>
-<div class="recipe">${REC.map(([k,v])=>`<div><span class="k">${k}</span><span class="v">${t(v)}</span></div>`).join('')}</div>
+${rcpRows(REC)}
+<h3 id="more">🎨 ${t(L('Three more looks to copy','再抄三個風格'))}</h3>
+<p class="note">${t(L('Save each one to C2, C3 or C4 the same way. Always copy the white balance shift: most of the colour comes from it.','用同樣方法存到 C2、C3 或 C4。白平衡微調一定要照抄：色調主要靠它。'))}</p>
+${rcpList()}
+<details class="fold"><summary>🎲 ${t(L("Can't choose? Take three at once",'揀不到？一次拍三款'))}</summary><p class="whyp">${t(L('Pick three film looks in SHOOTING SETTING > FILM SIMULATION BKT. Press the DRIVE button and choose film simulation bracketing. One press now saves the same photo in all three. Set DRIVE back to single afterwards.','在 SHOOTING SETTING > FILM SIMULATION BKT 揀三款菲林模擬，再按 DRIVE 按鈕選菲林模擬包圍。之後按一次快門，同一張相就有三款風格。用完把 DRIVE 調回單張。'))}</p>${by('bkt')}</details>
 
 <h3 id="sims">🎞️ ${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
 <div class="sims">${SIMS.map(([a,b,c],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b>${c?`<span class="best mono">${t(c)}</span>`:''}<p>${t(b)}</p></div>`).join('')}</div>

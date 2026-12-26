@@ -10,6 +10,7 @@ const setupInner=()=>{
 <ul class="ck">${SETUP.map(([a,b,j],i)=>`<li><label><input type="checkbox" data-k="su${i}" ${ticks['su'+i]?'checked':''}><span>${t(a)}<small>${t(b)}</small></span></label>${j?`<button class="lnk" type="button" data-jump="${j}">${t(L('Show me how','看做法'))}</button>`:''}</li>`).join('')}</ul></details>`};
 const setupCard=()=>`<section class="setupw rv" id="setup">${setupInner()}</section>`;
 const RESET=[
+ [L('In from the cold? Bag it first','由寒冷戶外入屋？先入袋'),L('Seal the camera in a zip bag while still outside, then leave it closed indoors for about an hour. The damp settles on the bag, not on the lens','還在戶外時就把相機放入密實袋封好，入屋後約一小時才打開。水氣會凝在袋上，而不是鏡頭上'),'bag'],
  [L('Exposure comp. back to 0','曝光補償調回 0'),L('Rear command dial','後撥盤')],
  [L('ISO back to AUTO1','ISO 調回 AUTO1'),L('ISO button','ISO 按鈕')],
  [L('IS MODE back on','IS MODE 重新開啟'),L('Only if you turned it off for a railing or tripod','只限你在欄杆或腳架上關掉了它')],
@@ -17,7 +18,7 @@ const RESET=[
  [L('Charge both batteries, copy the photos','兩粒電池充電，備份相片'),L('Tonight, not tomorrow morning','今晚做，不要等明早')]
 ];
 const resetCard=()=>`<details class="reset fold"><summary>🌙 ${t(L('Before you put it away','收機之前'))}</summary>
-<ol>${RESET.map(([a,b])=>`<li><b>${t(a)}</b><span>${t(b)}</span></li>`).join('')}</ol></details>`;
+<ol>${RESET.map(([a,b,c])=>`<li><b>${t(a)}</b><span>${t(b)}</span>${c?by(c):''}</li>`).join('')}</ol></details>`;
 const jumpClick=e=>{const a=e.target.closest('[data-jump]');if(!a)return false;
  const [tab,id]=a.dataset.jump.split(':');go(tab);
  setTimeout(()=>{const el=$(id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);return true};

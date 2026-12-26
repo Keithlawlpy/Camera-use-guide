@@ -107,6 +107,7 @@ const keep=fn=>{const a=document.activeElement,d=a&&a!==document.body&&a.matches
 /*GALLERY2*/
 /*GALLERY3*/
 /*TELE*/
+/*SAVED*/
 /*LAB*/
 if(!CT[ctry])ctry='jp';
 if(mode!=='photo'&&mode!=='video')mode='photo';
@@ -276,11 +277,12 @@ let ly=0,lk=0;addEventListener('scroll',()=>{const y=scrollY,now=Date.now(),B=do
 const save=(k,v)=>ls.set(k,v);
 document.addEventListener('click',e=>{
 /* a camera setting changed: light, subject, photo or video, lens, and the choices in the Look tab's preview */
-if(e.target.closest('[data-nl],[data-ns],[data-m],[data-lens],[data-lm],[data-llens],[data-lf],[data-lw],[data-lg],[data-lpre],#lab [data-lc],#lab [data-ld]'))Sound.fx('photo');
+if(e.target.closest('[data-nl],[data-ns],[data-m],[data-lens],[data-lm],[data-llens],[data-lf],[data-lw],[data-lg],[data-lpre],[data-rcp],#lab [data-lc],#lab [data-ld]'))Sound.fx('photo');
 /* a photo opened: a scene, a shot to recreate, or a card that turns over */
 if(e.target.closest('.frame,[data-g],.gc .ph'))Sound.fx('click');
 if(nowClick(e))return;
 if(jumpClick(e))return;
+const rp=e.target.closest('[data-rcp]');if(rp){LAB.look(rp.dataset.rcp);const l=$('lab');if(l)l.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'});return}
 if(bxClick(e))return;
 if(lightClick(e))return;
 const lo=e.target.closest('.lgo,#lg');if(lo){e.preventDefault();ls.set('xs20-lang',lang==='e'?'z':'e');location.href=(lang==='e'?'zh/':'./?en')+location.hash;return}
