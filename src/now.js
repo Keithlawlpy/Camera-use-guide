@@ -38,4 +38,7 @@ const nowCard=()=>`<section class="today" id="now">${nowInner()}</section>`;
 const nowClick=e=>{const a=e.target.closest('[data-nl],[data-ns]');if(!a)return false;
  if(a.dataset.nl){nowL=a.dataset.nl;ls.set('xs20-nowl',nowL)}else{nowS=a.dataset.ns;ls.set('xs20-nows',nowS)}
  for(const b of a.parentNode.querySelectorAll('button'))b.setAttribute('aria-pressed',b===a);
- const v=$('vf');if(v){v.innerHTML=nowVf();v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash')}const g=$('nowgo');if(g)g.innerHTML=nowGo();return true};
+ const v=$('vf');if(v){const was=[...v.querySelectorAll('.v')].map(x=>x.textContent),at=v.querySelector('.scale i').style.left;v.innerHTML=nowVf();
+  v.querySelectorAll('.v').forEach((x,i)=>x.classList.toggle('ch',x.textContent!==was[i]));
+  /* the needle starts from where it was and swings to the new value */
+  const n=v.querySelector('.scale i'),to=n.style.left;if(at!==to){n.style.left=at;void n.offsetWidth;n.style.left=to}}const g=$('nowgo');if(g)g.innerHTML=nowGo();return true};

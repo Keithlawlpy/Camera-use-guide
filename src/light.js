@@ -52,7 +52,8 @@ ${[0,6,12,18,24].map(h=>`<line class="tick" x1="${x(h*60)}" x2="${x(h*60)}" y1="
 <path class="curve-n" d="${p}"/><path class="curve" d="${p}" clip-path="url(#lup)"/>
 ${lday===0?`<line class="nowl" id="lnowl" x1="0" x2="0" y1="${LTOP-6}" y2="${LBOT+4}"/>`:''}
 <g id="lsun"><circle class="sun-r" r="11"/><circle class="sun" r="5.5"/></g></svg>`}
-function lMoveSun(m){const el=$('light');if(!el)return;const G=lGeo(),s=el.querySelector('#lsun');if(!s)return;const a=G.alt(m);
+let lShown=null,lRun=0;
+function lMoveSun(m){lShown=m;const el=$('light');if(!el)return;const G=lGeo(),s=el.querySelector('#lsun');if(!s)return;const a=G.alt(m);
 s.setAttribute('transform',`translate(${G.x(m).toFixed(1)} ${G.y(a).toFixed(1)})`);
 const bk=el.closest('.blk');if(bk)bk.dataset.ph=a>6?'day':a>-4?'gold':a>-6?'blue':'night';
 const r=el.querySelector('.sky-read');if(r)r.innerHTML=`<b>${lFmtM(m)}</b><span>${t(lPhase(a))}</span>`}
@@ -71,9 +72,12 @@ el.innerHTML=`<div class="lctl">${cs.length>1?`<div class="seg" role="group" ari
 const m0=lday===0?lNowM():(lsel??(lPos(e.g2)*1440||960));if(lday===0){const nl=el.querySelector('#lnowl');if(nl){const x=(lNowM()/1440*LW).toFixed(1);nl.setAttribute('x1',x);nl.setAttribute('x2',x)}}
 lMoveSun(lsel??m0);if(el.classList.contains('on')||!document.documentElement.classList.contains('rvon'))el.querySelectorAll('.ink').forEach(x=>x.classList.add('on'));
 const sky=el.querySelector('#sky');let drag=false;const pick=ev=>{const r=sky.getBoundingClientRect();const m=Math.max(0,Math.min(1440,(ev.clientX-r.left)/r.width*1440));lsel=m;lMoveSun(m)};
-sky.addEventListener('pointerdown',ev=>{drag=true;sky.setPointerCapture(ev.pointerId);pick(ev)});
+sky.addEventListener('pointerdown',ev=>{drag=true;lRun++;sky.classList.add('drag');sky.setPointerCapture(ev.pointerId);pick(ev)});
 sky.addEventListener('pointermove',ev=>{if(drag)pick(ev)});
-sky.addEventListener('pointerup',()=>{drag=false});sky.addEventListener('pointercancel',()=>{drag=false})}
+const drop=()=>{drag=false;sky.classList.remove('drag')};sky.addEventListener('pointerup',drop);sky.addEventListener('pointercancel',drop)}
 function lightClick(e){const a=e.target.closest('[data-lc],[data-ld]');if(!a||!a.closest('#light'))return false;
-if(a.dataset.lc!=null){lcity=+a.dataset.lc;ls.set('xs20-lcity2',lcity)}else lday=+a.dataset.ld;lsel=null;lightDraw();return true}
+if(a.dataset.lc!=null){lcity=+a.dataset.lc;ls.set('xs20-lcity2',lcity)}else lday=+a.dataset.ld;const m0=lShown;lsel=null;keep(lightDraw);const m1=lShown;
+/* the sun glides along its curve from the old day or city to the new one */
+if(!RM.matches&&m0!=null&&Math.abs(m1-m0)>2){const t0=performance.now(),id=++lRun;const f=n=>{if(id!==lRun)return;const k=Math.min(1,(n-t0)/280),e=k<.5?2*k*k:1-2*(1-k)*(1-k);lMoveSun(m0+(m1-m0)*e);if(k<1)requestAnimationFrame(f)};lMoveSun(m0);requestAnimationFrame(f)}
+return true}
 document.addEventListener('change',e=>{if(e.target.id!=='ldate'||!e.target.value)return;const t0=new Date(lToday()+'T12:00:00Z'),t1=new Date(e.target.value+'T12:00:00Z');lday=Math.round((t1-t0)/864e5);lsel=null;lightDraw()});
