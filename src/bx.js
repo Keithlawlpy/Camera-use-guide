@@ -21,7 +21,7 @@ const mixDraw=()=>{const el=$('mixer');if(!el)return;
  $('mxnoise').setAttribute('opacity',Math.max(0,(mx.i-3)*.09).toFixed(2));
  $('mxv-a').textContent='f/'+MXA[mx.a];$('mxv-s').textContent=MXS[mx.s]+'s';$('mxv-i').textContent='ISO '+MXI[mx.i];
  const r=Math.round(ev);$('mxtag').textContent=r===0?t(L('Just right','剛好')):(r>0?'+':'−')+Math.abs(r)+' '+t(L(Math.abs(r)===1?'stop':'stops','級'));
- $('mxtag').classList.toggle('off',r!==0);
+ const tg=$('mxtag'),hit=r===0&&tg.classList.contains('off');tg.classList.toggle('off',r!==0);tg.classList.toggle('hit',hit||(r===0&&tg.classList.contains('hit')));
  $('mxsay').textContent=r===0?t(L('Balanced. Now each slider trades one look for another: move one, then fix the brightness with another.','平衡了。每條滑桿都是取捨：移動一條，再用另一條補回亮度。')):r>0?t(L('Too bright. Close the aperture, use a faster shutter or a lower ISO.','太亮。收細光圈、用較快的快門或降低 ISO。')):t(L('Too dark. Open the aperture, slow the shutter or raise ISO: each has a side effect.','太暗。開大光圈、放慢快門或提高 ISO：每個都有副作用。'))};
 
 /* Frame: try the grid on a real photo */

@@ -142,7 +142,7 @@ const draw=()=>{if(!root)return;
  <div class="lab-rec"><h3>${t(L('Set this on your camera','在相機上這樣設定'))}</h3><div id="lab-rec"></div></div>
  <p class="note">${t(L('A close imitation, not Fujifilm\'s exact processing. Background blur is guessed from where you tap, because a flat photo has no depth.','這是近似效果，並非富士的實際處理。背景模糊是按你點選的位置估算，因為平面相片沒有深度資料。'))}</p></div>`;
  go2()};
-const redrawPanel=()=>{const p=root.querySelector('.lab-pn');p.innerHTML=panel();for(const b of root.querySelectorAll('[data-lt]'))b.setAttribute('aria-selected',b.dataset.lt===tab)};
+const redrawPanel=()=>{const p=root.querySelector('.lab-pn');keep(()=>{p.innerHTML=panel()});for(const b of root.querySelectorAll('[data-lt]'))b.setAttribute('aria-selected',b.dataset.lt===tab)};
 const fromCard=g=>{const v=k=>{const r=g.r.find(([a])=>a.e===k);return r?t(r[1]):null};const o={ph:g.id,fx:.5,fy:.55,ev:0};
  const m=v('Mode');if(m&&/^[PSAM]$/.test(m))o.mode=m;const ap=v('Aperture');const am=ap&&ap.match(/f\/(\d+(\.\d)?)/);if(am)o.ap=near(APS,+am[1]);
  const sh=v('Shutter');const sm=sh&&sh.match(/1\/(\d+)s|(\d+)(?:–\d+)?s/);if(sm)o.sh=near(SHS,sm[1]?1/+sm[1]:+sm[2]);
@@ -158,12 +158,17 @@ const mount=el=>{root=el;draw();
   if(k==='ev')S.ev=Math.round(v*3)/3;
   const lab=el.querySelector(`[data-v="${k}"]`);if(lab&&!['ap','sh','iso'].includes(k))lab.textContent=k==='ev'?fmtEv(S.ev):k==='zoom'?S.zoom+'mm':((S[k]>0?'+':'')+S[k]);
   save();go2()});
- el.addEventListener('change',e=>{if(e.target.type==='file'&&e.target.files[0]){const u=URL.createObjectURL(e.target.files[0]),im=new Image();im.onload=()=>{own=im;S.ph='own';srcKey='';draw()};im.src=u}
+ el.addEventListener('change',e=>{if(e.target.type==='file'&&e.target.files[0]){const u=URL.createObjectURL(e.target.files[0]),im=new Image(),up=e.target.closest('.lab-up'),sm=up.querySelector('small');e.target.value='';
+   up.classList.remove('no');up.setAttribute('aria-busy','true');sm.textContent=t(L('Your photo','你的相'));
+   im.onload=()=>{own=im;S.ph='own';srcKey='';draw()};
+   im.onerror=()=>{up.removeAttribute('aria-busy');up.classList.add('no');sm.textContent=t(L('Can\'t open','打不開'))};im.src=u}
   else if(e.target.dataset.k==='hand'){S.hand=e.target.checked?1:0;save();go2()}});
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.lp){Object.assign(S,{ph:d.lp,fx:.5,fy:.55});save();draw();return}
+  if(d.lp){Object.assign(S,{ph:d.lp,fx:.5,fy:.55});save();
+   /* only the picture changes: the row of photos stays where it was scrolled to */
+   for(const x of el.querySelectorAll('[data-lp],.lab-up'))x.setAttribute('aria-pressed',x===b);const af=el.querySelector('.lab-af');af.style.left='50%';af.style.top='55%';go2();return}
   if(d.lm){S.mode=d.lm;if(S.mode!=='M'&&S.iso!=='AUTO'){}save();redrawPanel();go2();return}
-  if(d.llens){S.lens=d.llens;S.zoom=ZR()[0];save();draw();return}
+  if(d.llens){S.lens=d.llens;S.zoom=ZR()[0];save();keep(draw);return}
   if(d.lt){tab=d.lt;redrawPanel();return}
   if(d.lf){S.film=d.lf;save();redrawPanel();go2();return}
   if(d.lw){S.wb=d.lw;save();redrawPanel();go2();return}
