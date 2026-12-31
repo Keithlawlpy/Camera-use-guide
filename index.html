@@ -228,7 +228,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-tem
 .lrows li.gold .mono::before{background:var(--kin)}.lrows li.blue .mono::before{background:#5d7fb3}
 .lctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:16px 0 4px}
 .ldate{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink2);font-size:14px}
-.ldate input{font:500 15px var(--goth);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);min-height:36px;padding:0 2px}
+.ldate input{font:500 15px var(--goth);color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 4px)/100% 1px no-repeat;border:0;min-height:44px;padding:0 2px}
 .light .sub{font-size:15.5px;margin-top:14px}
 .light .sub a{color:var(--shu-ink);text-underline-offset:4px}
 @media(min-width:900px){.light{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 56px;align-items:start}.light .sh{grid-column:1/-1}.light .lright{padding-top:8px}}
@@ -508,7 +508,7 @@ input[type=range]:disabled{opacity:.4}
 .lab-pk::-webkit-scrollbar{display:none}
 .lab-pk button,.lab-up{flex:0 0 60px;height:60px;padding:0;border:0;background:var(--hair2);cursor:pointer;overflow:hidden;display:grid;place-items:center;opacity:.6;transition:opacity .18s,scale .2s var(--back)}
 .lab-pk img{width:100%;height:100%;object-fit:cover;display:block}
-.lab-pk [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--shu)}
+.lab-pk :is([aria-pressed=true],.on){opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--shu)}
 .lab-up span{font:500 20px/1 var(--min);text-align:center}
 .lab-up small{display:block;font:500 12px var(--goth);margin-top:3px;letter-spacing:.04em}
 .lab-stage{position:relative;background:var(--print);padding:8px;box-shadow:0 1px 1px var(--shade),0 14px 30px -18px var(--shade);touch-action:manipulation}
@@ -703,7 +703,7 @@ th,td{border-bottom-color:var(--hair2)}
 .bh h2{font-size:clamp(28px,7.4vw,44px);line-height:1.15}
 .bh p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
 .glab{font:500 13px/1.4 var(--goth);letter-spacing:.08em;color:var(--ink2);margin:0 0 8px}
-.glab span{letter-spacing:.02em;opacity:.8;margin-left:6px}
+.glab span{letter-spacing:.02em;margin-left:6px}
 /* the parts inside a band sit close to each other */
 .today,.light{margin:0}
 .today .words .q:first-child{margin-top:0}
@@ -931,6 +931,7 @@ p,li,dd,blockquote{hanging-punctuation:first last}
 .sky .sky.drag{cursor:grabbing}.sky .sky.drag .sun{r:11px}.sky .sky.drag .sun-r{r:22px}
 .mx-tag{transition:background-color .15s}
 .mx-tag.hit{animation:hit .3s var(--ease)}@keyframes hit{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-3deg)}75%{transform:scale(.96)}}
+.lab-up{position:relative}.lab-up input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.lab-up:focus-within:has(:focus-visible){opacity:1;outline:2px solid var(--shu);outline-offset:3px}
 .lab-up[aria-busy=true]{animation:busy .5s ease-in-out infinite alternate}@keyframes busy{to{opacity:.95}}
 .lab-up.no{animation:no .28s ease-in-out;opacity:1}@keyframes no{20%{translate:-6px}50%{translate:5px}80%{translate:-3px}}
 .sheet .grab{touch-action:none;cursor:grab}
@@ -1026,7 +1027,7 @@ const t=o=>{const s=o==null?'':typeof o==='string'?o:(o[lang]??o.e);return lang=
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 /* page header: a plate of the page's own colour and pattern, big title, vertical kanji */
-const hd=(title,lead,tate)=>`<div class="sh plate"><div><h2 class="ink">${title.replace(/^(\p{Extended_Pictographic}\uFE0F?) /u,'<span class="pe">$1</span>')}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
+const hd=(title,lead,tate)=>`<div class="sh plate"><div><h2 class="ink" role="heading" aria-level="1">${title.replace(/^(\p{Extended_Pictographic}\uFE0F?) /u,'<span class="pe">$1</span>')}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>${tate?`<span class="tate" aria-hidden="true">${tate}</span>`:''}</div>`;
 /* one emoji per scene, so the eye finds it before the words */
 const EMO={snow:'❄️',night:'🌃',indoor:'🏠',family:'👨‍👩‍👧',portrait:'🧑',group:'👥',selfie:'🤳',arch:'⛩️',move:'🚃',walk:'🚶',sun:'🌅',harbour:'🌉',rain:'☔',overcast:'☁️'};
 const emo=id=>EMO[id]||'📷';
@@ -1783,14 +1784,14 @@ const panel=()=>{const ex=solve(),A=S.mode==='A'||S.mode==='M',Sh=S.mode==='S'||
  <p class="lab-hint">${t(L('Color chrome deepens very saturated colours (red lanterns, blue sky) so they keep detail.','色彩效果令非常鮮艷的顏色（紅燈籠、藍天）更深更有層次。'))}</p>`};
 const TABS=[['exp',L('Exposure','曝光')],['col',L('Colour','色彩')],['tone',L('Tone','色調')],['tex',L('Texture','質感')]];
 const draw=()=>{if(!root)return;
- root.innerHTML=`<div class="lab-l"><div class="lab-pk" role="group" aria-label="Photo">${G.filter(g=>(g.l||'1650')===S.lens||g.id===S.ph).map(g=>`<button type="button" data-lp="${g.id}" aria-pressed="${S.ph===g.id}"><img src="${g.img}" alt="${t(g.n)}" loading="lazy"></button>`).join('')}<label class="lab-up" aria-pressed="${S.ph==='own'}"><input type="file" accept="image/*" hidden><span>＋<small>${t(L('Your photo','你的相'))}</small></span></label></div>
+ root.innerHTML=`<div class="lab-l"><div class="lab-pk" role="group" aria-label="Photo">${G.filter(g=>(g.l||'1650')===S.lens||g.id===S.ph).map(g=>`<button type="button" data-lp="${g.id}" aria-pressed="${S.ph===g.id}"><img src="${g.img}" alt="${t(g.n)}" loading="lazy"></button>`).join('')}<label class="lab-up${S.ph==='own'?' on':''}"><input type="file" accept="image/*"><span>＋<small>${t(L('Your photo','你的相'))}</small></span></label></div>
  <div class="lab-stage"><canvas id="lab-cv" aria-label="${t(L('Preview. Tap to set the focus point.','預覽。按一下設定對焦點。'))}"></canvas><span class="lab-af" style="left:${S.fx*100}%;top:${S.fy*100}%"></span><button type="button" class="lab-hold">${t(L('Hold: original','按住：原相'))}</button></div>
  <div class="lab-ro" id="lab-ro"></div><div class="lab-mt" id="lab-mt" aria-hidden="true"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><i></i></div>
  <div class="lab-w" id="lab-w"></div></div><div class="lab-r">
  <div class="lab-pre"><span>${t(L('Start from','由此開始'))}</span>${Object.entries(PRE).map(([k,[n]])=>`<button type="button" class="chipb" data-lpre="${k}">${t(n)}</button>`).join('')}</div>
  <div class="lab-tabs" role="tablist">${TABS.map(([k,n])=>`<button type="button" role="tab" data-lt="${k}" aria-selected="${tab===k}">${t(n)}</button>`).join('')}</div>
  <div class="lab-pn">${panel()}</div>
- <div class="lab-rec"><h3>${t(L('Set this on your camera','在相機上這樣設定'))}</h3><div id="lab-rec"></div></div>
+ <div class="lab-rec"><h3 aria-level="2">${t(L('Set this on your camera','在相機上這樣設定'))}</h3><div id="lab-rec"></div></div>
  <p class="note">${t(L('A close imitation, not Fujifilm\'s exact processing. Background blur is guessed from where you tap, because a flat photo has no depth.','這是近似效果，並非富士的實際處理。背景模糊是按你點選的位置估算，因為平面相片沒有深度資料。'))}</p></div>`;
  go2()};
 const redrawPanel=()=>{const p=root.querySelector('.lab-pn');keep(()=>{p.innerHTML=panel()});for(const b of root.querySelectorAll('[data-lt]'))b.setAttribute('aria-selected',b.dataset.lt===tab)};
@@ -1817,7 +1818,7 @@ const mount=el=>{root=el;draw();
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.lp){Object.assign(S,{ph:d.lp,fx:.5,fy:.55});save();
    /* only the picture changes: the row of photos stays where it was scrolled to */
-   for(const x of el.querySelectorAll('[data-lp],.lab-up'))x.setAttribute('aria-pressed',x===b);const af=el.querySelector('.lab-af');af.style.left='50%';af.style.top='55%';go2();return}
+   for(const x of el.querySelectorAll('[data-lp]'))x.setAttribute('aria-pressed',x===b);el.querySelector('.lab-up').classList.remove('on');const af=el.querySelector('.lab-af');af.style.left='50%';af.style.top='55%';go2();return}
   if(d.lm){S.mode=d.lm;if(S.mode!=='M'&&S.iso!=='AUTO'){}save();redrawPanel();go2();return}
   if(d.llens){S.lens=d.llens;S.zoom=ZR()[0];save();keep(draw);return}
   if(d.lt){tab=d.lt;redrawPanel();return}
@@ -2218,7 +2219,7 @@ const INSP=[
 ["i_dky8oigp", "all", "Crossing shadows from above", "俯拍斑馬線影子", "Darya Azokhava"]
 ];
 function insp(f){const ls=INSP.filter(x=>f==='all'||x[1]===f||x[1]==='all');if(!ls.length)return'';
-return `<section class="insp"><div class="hd2"><span class="mono">${t(L('Mood board','靈感牆'))} · ${ls.length}</span><h3>${t(L('More ideas to try','更多可以試的畫面'))}</h3><p class="sub">${t(L('No settings here: just looks and places to collect for your trip.','這裏沒有設定：只是收集旅程的畫面和地點。'))}</p></div><div class="ib">${ls.map((x,i)=>`<figure style="--r:${((i%5)-2)*.6}deg"><img src="photos/${x[0]}.jpg" alt="${x[2]}" loading="lazy" decoding="async"><figcaption><b>${t(L(x[2],x[3]))}</b><span class="mono">${x[4]} / Unsplash</span></figcaption></figure>`).join('')}</div></section>`}
+return `<section class="insp"><div class="hd2"><span class="mono">${t(L('Mood board','靈感牆'))} · ${ls.length}</span><h3 aria-level="2">${t(L('More ideas to try','更多可以試的畫面'))}</h3><p class="sub">${t(L('No settings here: just looks and places to collect for your trip.','這裏沒有設定：只是收集旅程的畫面和地點。'))}</p></div><div class="ib">${ls.map((x,i)=>`<figure style="--r:${((i%5)-2)*.6}deg"><img src="photos/${x[0]}.jpg" alt="${x[2]}" loading="lazy" decoding="async"><figcaption><b>${t(L(x[2],x[3]))}</b><span class="mono">${x[4]} / Unsplash</span></figcaption></figure>`).join('')}</div></section>`}
 
 /* ---- Light planner: golden + blue hour for the chosen city and day (idea from PhotoPills). Offline, NOAA sun maths. ---- */
 const LCITY={jp:[['Tokyo','東京',35.68,139.69],['Hokkaido','北海道',43.06,141.35],['Kyoto','京都',35.01,135.77]],hk:[['Hong Kong','香港',22.30,114.17]],uk:[['London','倫敦',51.51,-0.13],['Bristol','布里斯托',51.45,-2.59],['Wales','威爾斯',51.48,-3.18],['Edinburgh','愛丁堡',55.95,-3.19]]};
@@ -2352,7 +2353,7 @@ const cv={jp:'冬・北海道',hk:'香港・夜景',uk:'英国・雨'}[ctry];
 const gl=G.filter(g=>g.c===ctry&&(g.l||'1650')===lens);
 const roll=lens==='50230'?'XC50-230':'XF16-50';
 $('v-shoot').innerHTML=`<section class="cover" id="cover" style="margin:0 calc(-1*var(--pad))"><img class="bgp" src="photos/${COV[ctry]}.jpg" alt="" fetchpriority="high" decoding="async">${ctry==='jp'?`<div class="flk" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${7+(i*7)%7}s,${(1.9+(i%5)*.4).toFixed(1)}s;animation-delay:-${(i*13)%9}s;transform:scale(${.5+(i%4)*.25})"></i>`).join('')}</div>`:''}${ctry==='uk'?`<div class="rain" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;animation-duration:${.8+(i%5)*.12}s;animation-delay:-${(i*7)%10/10}s"></i>`).join('')}</div>`:''}${ctry==='hk'?'<div class="shim" aria-hidden="true"></div>':''}
-</section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
+</section><div class="cap"><div class="ed">📷 X-S20 · ${t(C.n)} · ${t(season())}</div><h2 class="disp ink" role="heading" aria-level="1">${t(L('Photos that feel like memories.','拍出像回憶一樣的相片。'))}</h2><div class="lt" id="covlt"><i></i><span></span></div></div>
 ${blk('shu','🎛️',t(L('Right now','此時此地')),'',nowCard())}
 ${blk('sky','🌅',t(L('When is the good light?','幾時有靚光？')),t(L('Golden and blue hour for your city.','你所在城市的黃金及藍調時刻。')),lightCard())}
 ${blk('tint','🎞️',t(L('Scenes','場景')),t(L('Tap a photo for its settings.','按相片看設定。')),`<div class="sheetc"><div class="edge" aria-hidden="true"><span>FUJIFILM X-S20</span><span>${roll}</span><span>${CT[ctry].sh} ${new Date().getFullYear()}</span></div>
@@ -2372,7 +2373,7 @@ const vid=mode==='video',loc=LOC[sc.id]&&LOC[sc.id][ctry];
 $('v-scene').innerHTML=`<div class="scn"><div class="l">
 <span class="hero" id="hero">${phFor(sc,1)}</span>
 <div class="meta"><span>${t(L('Scene','場景'))} ${KN[i]}</span><span class="pbar"><i style="width:${((i+1)/ls_.length*100).toFixed(1)}%"></i></span><span>${String(i+1).padStart(2,'0')} / ${String(ls_.length).padStart(2,'0')}</span></div>
-<div class="tt"><div><span class="bigem" aria-hidden="true">${emo(sc.id)}</span><h2 class="ink">${t(ov(sc,'n'))}</h2>${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}<p class="lead">${t(ov(sc,'s'))}</p></div><span class="tate" aria-hidden="true">其の${KN[i]}</span></div>
+<div class="tt"><div><span class="bigem" aria-hidden="true">${emo(sc.id)}</span><h2 class="ink" role="heading" aria-level="1">${t(ov(sc,'n'))}</h2>${vid?`<span class="mode-tag">${t(L('Video','影片'))}</span>`:''}<p class="lead">${t(ov(sc,'s'))}</p></div><span class="tate" aria-hidden="true">其の${KN[i]}</span></div>
 ${loc?`<p class="local"><b>${t(CT[ctry].n)}</b> · ${t(loc)}</p>`:''}
 </div><div class="r">
 ${lens==='50230'&&TELE[sc.id]?`<p class="local"><b>XC50-230</b> · ${t(TELE[sc.id].t)}</p>`:''}
@@ -2397,7 +2398,7 @@ $('v-photos').innerHTML=hd(t(L('Recreate this shot','照住拍')),t(L('Swipe thr
 `<div class="chips" role="group">${[...Object.keys(CT),'all'].map(k=>`<button type="button" data-gf="${k}" aria-pressed="${k===f}">${k==='all'?t(L('All','全部')):t(CT[k].n)}</button>`).join('')}</div>
 <div class="galnav"><div class="cnt" id="gcnt"></div><button class="bb" type="button" id="gprev" aria-label="Previous photo">‹</button><button class="bb" type="button" id="gnext" aria-label="Next photo">›</button></div>
 <div class="prog"><i id="gprog"></i></div>
-<div class="gal" id="gal">${gl.map((g,i)=>`<article class="gc"><div class="ph" role="button" tabindex="0" aria-label="${t(L('Flip for steps','翻轉看步驟'))}"><div class="fc"><div class="fr">${pic(g)}<span class="no">${KN[i]}</span><span class="fl">${t(L('Tap for steps','按一下看步驟'))}</span></div><div class="bk"><b>${t(L('Do this','咁樣做'))}</b><ol>${g.h.map(x=>`<li>${t(x)}</li>`).join('')}</ol><span class="fl">${t(L('Tap to turn back','再按翻回'))}</span></div></div></div><div class="bd"><span class="pl">${t(g.p)}</span><h4>${t(g.n)}</h4><div class="kv"><div><small>${t(L('Lens','焦距'))}</small><b>${t(key(g,['Zoom']))}</b></div><div><small>${t(L('Aperture','光圈'))}</small><b>${g.r.some(([k])=>k.e==='Aperture')?t(key(g,['Aperture'])):t(L('auto','自動'))}</b></div><div><small>${t(L('Shutter','快門'))}</small><b>${g.r.some(([k])=>k.e==='Shutter')?t(key(g,['Shutter'])):t(L('auto','自動'))}</b></div><div><small>ISO</small><b>${t(key(g,['ISO']))}</b></div></div><button class="how" type="button" data-g="${g.id}">${t(L('How to take it','點樣影'))}</button></div></article>`).join('')}</div>`;
+<div class="gal" id="gal">${gl.map((g,i)=>`<article class="gc"><div class="ph" role="button" tabindex="0" aria-label="${t(L('Flip for steps','翻轉看步驟'))}"><div class="fc"><div class="fr">${pic(g)}<span class="no">${KN[i]}</span><span class="fl">${t(L('Tap for steps','按一下看步驟'))}</span></div><div class="bk"><b>${t(L('Do this','咁樣做'))}</b><ol>${g.h.map(x=>`<li>${t(x)}</li>`).join('')}</ol><span class="fl">${t(L('Tap to turn back','再按翻回'))}</span></div></div></div><div class="bd"><span class="pl">${t(g.p)}</span><h4 aria-level="2">${t(g.n)}</h4><div class="kv"><div><small>${t(L('Lens','焦距'))}</small><b>${t(key(g,['Zoom']))}</b></div><div><small>${t(L('Aperture','光圈'))}</small><b>${g.r.some(([k])=>k.e==='Aperture')?t(key(g,['Aperture'])):t(L('auto','自動'))}</b></div><div><small>${t(L('Shutter','快門'))}</small><b>${g.r.some(([k])=>k.e==='Shutter')?t(key(g,['Shutter'])):t(L('auto','自動'))}</b></div><div><small>ISO</small><b>${t(key(g,['ISO']))}</b></div></div><button class="how" type="button" data-g="${g.id}">${t(L('How to take it','點樣影'))}</button></div></article>`).join('')}</div>`;
 $('v-photos').insertAdjacentHTML('beforeend',insp(f));gi=0;galUpd();
 const gal=$('gal');let tm,raf;const lean=()=>{raf=0;const gr=gal.getBoundingClientRect(),cx=gr.left+gr.width/2;for(const c of gal.children){const r=c.getBoundingClientRect();if(!r.width)continue;const d=Math.max(-1,Math.min(1,(r.left+r.width/2-cx)/r.width));c.style.transform=`rotate(${(d*2.2).toFixed(2)}deg) translateY(${(Math.abs(d)*8).toFixed(1)}px)`}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches){gal.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(lean)},{passive:true});requestAnimationFrame(lean)}
 gal.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=gal.querySelector('.gc');if(!c)return;const n=c.nextElementSibling;gi=Math.round(gal.scrollLeft/(n?n.offsetLeft-c.offsetLeft:c.offsetWidth));galUpd()},60)},{passive:true});
@@ -2414,14 +2415,14 @@ const VB=[
 [L('Five clips tell the story','五段片講一個故事'),L('Where you are (wide), you (close-up), what you saw, one small detail, and one shot with the camera completely still. About 5 seconds each.','你在哪裏（闊景）、你自己（近鏡）、你看到甚麼、一個小細節，再加一個相機完全不動的鏡頭。每段約 5 秒。'),'clips']
 ];
 const renderBasics=()=>{
-const vb=`<h3>${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}`;
+const vb=`<h3 aria-level="2">${t(L('Video basics','影片基礎'))}</h3>${VB.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}`;
 $('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本')+
 (mode==='video'?vb:'')+
-`${mode==='video'?`<h3>${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}
-<h3>🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
+`${mode==='video'?`<h3 aria-level="2">${t(L('Photo quick fixes','相片即時解決'))}</h3>`:''}${FIX.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div>${t(b)}${c?by(c):''}</div></details>`).join('')}
+<h3 aria-level="2">🔺 ${t(L('Exposure triangle','曝光三角'))}</h3>
 <div class="tri">${TRI.map((r,i)=>`<div><svg viewBox="0 0 120 60" aria-hidden="true">${TRIART[i]}</svg><b>${t(r[0])}</b><span>${t(r[1])}</span><span>${t(r[2])}</span></div>`).join('')}</div>
 <details class="fold"><summary>⏱️ ${t(L('Six shutter speeds are enough','六個快門速度就夠用'))}</summary><table class="six"><tbody>${SIX.map(([a,b])=>`<tr><td>${t(a)}</td><td class="mono">${b}</td></tr>`).join('')}</tbody></table><p class="note">${t(L('For street photos: turn the mode dial to S and pick one with the front dial.','街拍時：模式轉盤轉到 S，再用前撥盤揀一個。'))}</p>${by('six')}</details>
-<h3>🎚️ ${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
+<h3 aria-level="2">🎚️ ${t(L('Try it: the exposure mixer','試試：曝光調音台'))}</h3>${mixer()}
 
 <div class="grid2"><div>
 <details class="fold"><summary>🎛️ ${t(L('Your controls','你的按鈕'))}</summary>
@@ -2446,37 +2447,37 @@ $('v-basics').innerHTML=hd('🩹 '+t(L('Quick fixes','即時解決')),'','基本
 const renderFrame=()=>{
 const keys=['thirds','empty','frame','lines','person','wait'];
 $('v-frame').innerHTML=hd('🖼️ '+t(L('Composition','構圖')),'',t(L('構図','構圖')))+`
-<h3>📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
-<div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4>${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
+<h3 aria-level="2">📐 ${t(L('Try the grid on a real photo','在真相片上試網格'))}</h3>${gridTry()}
+<div class="cards">${COMP.map(([a,b],i)=>`<div>${FPH[i]?`<div class="fph"><img src="photos/${FPH[i][0]}.jpg" alt="" loading="lazy" decoding="async">${dsvg(keys[i])}<small class="mono">${FPH[i][1]} / Unsplash</small></div>`:dsvg(keys[i])}<h4 aria-level="3">${t(a)}</h4><p>${t(b)}</p></div>`).join('')}</div>
 <details class="fold"><summary>💡 ${t(L('Five more ideas','再多五個點子'))}</summary><ol class="ideas">${IDEAS.map(([a,b])=>`<li><b>${t(a)}</b><p>${t(b)}</p></li>`).join('')}</ol>${by('fuji','detail','belly')}</details>
 <details class="fold"><summary>📏 ${t(L('Angles','角度'))}</summary>
 <div class="grid2"><div class="angle">${ANGLE}</div><ol style="padding-left:1.3em;margin-top:0">${ANG.map(([a,b],i)=>`<li style="margin:8px 0"><b>${t(a)}</b>${i<3?'':` <span class="note">(${t(L('not drawn','未在圖中'))})</span>`}<br>${t(b)}</li>`).join('')}</ol></div></details>
-<h3>🔍 ${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
+<h3 aria-level="2">🔍 ${t(L('Focal length is a choice of distance','焦距其實是選擇距離'))}</h3>
 <p>${t(L('16mm: stand close, the place surrounds the person, near things look big. 50mm: stand back, the background comes closer and simpler. Decide where to stand first, then zoom.','16mm：站近，環境包圍人物，近物顯得大。50mm：退後，背景被拉近、變簡潔。先決定站在哪，再變焦。'))}</p>
 ${mode==='video'?`<div class="box"><b>${t(L('For video','拍影片時'))}:</b> ${t(L('The same rules apply to each clip. Hold every composition still for 5–10 seconds; let movement happen inside the frame instead of moving the camera.','每段片同樣適用。每個構圖定住 5 至 10 秒；讓畫面內的事物移動，而不是移動相機。'))}</div>`:''}
 <div class="try">🎯 ${t(L('Photograph one subject from five places: low, high, close at 16mm, far at 50mm, and through something. Keep the best one only.','同一主體由五個位置拍：低、高、16mm 近拍、50mm 遠拍、穿過某物拍。只保留最好的一張。'))}</div>`;
 };
 const renderLook=()=>{
-$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶<br>一樣的相片')),'','思出')+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3>${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
+$('v-look').innerHTML=hd('🎞️ '+t(L('Photos that feel like memories','像回憶<br>一樣的相片')),'','思出')+`<section class="easy"><span class="mono">${t(L('Simple start · no editing','簡單開始 · 不用修圖'))}</span><h3 aria-level="2">${t(L('Film look straight out of the camera','相機直出菲林感'))}</h3><ol>${EASY.map(([a,b],i)=>`<li><span class="n mono">0${i+1}</span><div><b>${t(a)}</b><p>${t(b)}</p></div></li>`).join('')}</ol><p class="sub">${t(L('Why Fuji is good at this: it treats each colour separately (a warm green and a cool green are handled differently), which is hard to copy in an editing app later.','點解富士做得好：每種顏色分開處理（暖綠和冷綠處理方法不同），之後用修圖 app 很難模仿。'))} <button type="button" class="lnk" data-jump="look:sims">${t(L('Which look when? ›','幾時用邊個風格？ ›'))}</button></p></section><div class="lab-intro"><b>${t(L('Try it before you shoot','拍之前先試'))}</b> ${t(L('Pick a photo, change the settings, see what happens. Then copy the card at the bottom onto your camera.','揀一張相，改設定，睇效果。然後照底部的設定卡在相機上設定。'))}</div>
 <div class="lab" id="lab"></div>
 ${mode==='video'?`<div class="box"><b>${t(L('In video','影片模式'))}:</b> ${t(L('Film simulation, white balance and tone settings all apply to video. Grain effect does not, so the video look will be a little cleaner.','菲林模擬、白平衡和色調設定都適用於影片；顆粒效果則不適用，所以影片會乾淨一點。'))}</div>`:''}
 <div class="grid2"><div>
-<h3>💡 ${t(L('Light comes first','光線最重要'))}</h3>
+<h3 aria-level="2">💡 ${t(L('Light comes first','光線最重要'))}</h3>
 <p>${t(L('No setting beats warm, low, side light. Morning, late afternoon, window light, lamps. Look for it before touching menus.','任何設定都比不上溫暖、低角度、側面的光：清晨、黃昏、窗光、燈光。先找光，再碰選單。'))}</p>
-<h3>🎚️ ${t(L('The levers','控制桿'))}</h3>
+<h3 aria-level="2">🎚️ ${t(L('The levers','控制桿'))}</h3>
 ${LEV.map(([a,b,c])=>`<details class="fix"><summary>${t(a)}</summary><div><p>${t(b)}</p><p class="path">${t(c)}</p></div></details>`).join('')}
 
 </div><div>
-<h3 id="recipe">🧪 ${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
+<h3 aria-level="2" id="recipe">🧪 ${t(L('A starting "Memory" setting','起步「回憶」設定'))}</h3>
 <p class="note">${t(L('Save: IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1','儲存：IMAGE QUALITY SETTING > EDIT/SAVE CUSTOM SETTING > C1'))}</p>
 ${rcpRows(REC)}
-<h3 id="more">🎨 ${t(L('Three more looks to copy','再抄三個風格'))}</h3>
+<h3 aria-level="2" id="more">🎨 ${t(L('Three more looks to copy','再抄三個風格'))}</h3>
 <p class="note">${t(L('Save each one to C2, C3 or C4 the same way. Always copy the white balance shift: most of the colour comes from it.','用同樣方法存到 C2、C3 或 C4。白平衡微調一定要照抄：色調主要靠它。'))}</p>
 ${rcpList()}
 <details class="fold"><summary>🎲 ${t(L("Can't choose? Take three at once",'揀不到？一次拍三款'))}</summary><p class="whyp">${t(L('Pick three film looks in SHOOTING SETTING > FILM SIMULATION BKT. Press the DRIVE button and choose film simulation bracketing. One press now saves the same photo in all three. Set DRIVE back to single afterwards.','在 SHOOTING SETTING > FILM SIMULATION BKT 揀三款菲林模擬，再按 DRIVE 按鈕選菲林模擬包圍。之後按一次快門，同一張相就有三款風格。用完把 DRIVE 調回單張。'))}</p>${by('bkt')}</details>
 
-<h3 id="sims">🎞️ ${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
-<div class="sims">${SIMS.map(([a,b,c],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b>${c?`<span class="best mono">${t(c)}</span>`:''}<p>${t(b)}</p></div>`).join('')}</div>
+<h3 aria-level="2" id="sims">🎞️ ${t(L('Which film look when?','幾時用邊個菲林風格？'))}</h3>
+<div class="sims" tabindex="0" role="group" aria-labelledby="sims">${SIMS.map(([a,b,c],i)=>`<div class="sim"><span class="mono">No.${String(i+1).padStart(2,'0')}</span><b>${a}</b>${c?`<span class="best mono">${t(c)}</span>`:''}<p>${t(b)}</p></div>`).join('')}</div>
 </div></div>
 <div class="try">🎯 ${t(L('Shoot FINE+RAW for a day. At night, use PLAYBACK > RAW CONVERSION in camera to make three versions of one photo: PROVIA neutral, PROVIA with only the WB shift, NOSTALGIC Neg. Which change mattered most?','用 FINE+RAW 拍一天。晚上用機內 PLAYBACK > RAW CONVERSION 把同一張相做三個版本：PROVIA 原色、PROVIA 只加白平衡微調、NOSTALGIC Neg.。哪個改變影響最大？'))}</div>`;
 };
@@ -2506,10 +2507,13 @@ ${mode==='video'?`<p class="note">${t(L('Video','影片'))}: 4K ${CT[g.c].fps} �
 sheetOpen()};
 const closeSheet=()=>{const sh=$('sheet');sh.classList.remove('open');sh.querySelector('.pnl').style.transform='';sh.setAttribute('aria-hidden','true');for(const x of pageParts())x.inert=false;document.body.style.overflow='';const f=lastFocus&&lastFocus.isConnected?lastFocus:$('prefs');f.focus({preventScroll:true})};
 /* the sheet's top edge can be pulled down to close it, as on a phone */
-{const g=document.querySelector('#sheet .grab'),p=document.querySelector('#sheet .pnl');let id=null,y0=0,d=0,t0=0;
-g.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;id=e.pointerId;y0=e.clientY;d=0;t0=e.timeStamp;g.setPointerCapture(id);p.classList.add('held')});
-g.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;d=e.clientY-y0;p.style.transform=`translateY(${d>0?d:0}px)`});
-const end=e=>{if(e.pointerId!==id)return;id=null;p.classList.remove('held');void p.offsetWidth;if(e.type==='pointerup'&&(d>110||(d>30&&d/(e.timeStamp-t0)>.6)))closeSheet();else p.style.transform=''};
+{const g=document.querySelector('#sheet .grab'),p=document.querySelector('#sheet .pnl');let id=null,y0=0,d=0,tr=[];
+g.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;id=e.pointerId;y0=e.clientY;d=0;tr=[[e.timeStamp,y0]];g.setPointerCapture(id);p.classList.add('held')});
+g.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;d=e.clientY-y0;tr.push([e.timeStamp,e.clientY]);if(tr.length>24)tr.shift();p.style.transform=`translateY(${d>0?d:0}px)`});
+const end=e=>{if(e.pointerId!==id)return;id=null;p.classList.remove('held');void p.offsetWidth;
+/* speed at the moment of letting go (px per ms over the last 50 ms), so a slow pull that ends in a flick closes and a pull pushed back up does not */
+const r=tr.find(x=>e.timeStamp-x[0]<=50),v=r?(e.clientY-r[1])/Math.max(8,e.timeStamp-r[0]):0;
+if(e.type==='pointerup'&&((d>110&&v>-.2)||(d>10&&v>.5)))closeSheet();else p.style.transform=''};
 g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
 
 /* ---------- SHELL ---------- */

@@ -135,14 +135,14 @@ const panel=()=>{const ex=solve(),A=S.mode==='A'||S.mode==='M',Sh=S.mode==='S'||
  <p class="lab-hint">${t(L('Color chrome deepens very saturated colours (red lanterns, blue sky) so they keep detail.','色彩效果令非常鮮艷的顏色（紅燈籠、藍天）更深更有層次。'))}</p>`};
 const TABS=[['exp',L('Exposure','曝光')],['col',L('Colour','色彩')],['tone',L('Tone','色調')],['tex',L('Texture','質感')]];
 const draw=()=>{if(!root)return;
- root.innerHTML=`<div class="lab-l"><div class="lab-pk" role="group" aria-label="Photo">${G.filter(g=>(g.l||'1650')===S.lens||g.id===S.ph).map(g=>`<button type="button" data-lp="${g.id}" aria-pressed="${S.ph===g.id}"><img src="${g.img}" alt="${t(g.n)}" loading="lazy"></button>`).join('')}<label class="lab-up" aria-pressed="${S.ph==='own'}"><input type="file" accept="image/*" hidden><span>＋<small>${t(L('Your photo','你的相'))}</small></span></label></div>
+ root.innerHTML=`<div class="lab-l"><div class="lab-pk" role="group" aria-label="Photo">${G.filter(g=>(g.l||'1650')===S.lens||g.id===S.ph).map(g=>`<button type="button" data-lp="${g.id}" aria-pressed="${S.ph===g.id}"><img src="${g.img}" alt="${t(g.n)}" loading="lazy"></button>`).join('')}<label class="lab-up${S.ph==='own'?' on':''}"><input type="file" accept="image/*"><span>＋<small>${t(L('Your photo','你的相'))}</small></span></label></div>
  <div class="lab-stage"><canvas id="lab-cv" aria-label="${t(L('Preview. Tap to set the focus point.','預覽。按一下設定對焦點。'))}"></canvas><span class="lab-af" style="left:${S.fx*100}%;top:${S.fy*100}%"></span><button type="button" class="lab-hold">${t(L('Hold: original','按住：原相'))}</button></div>
  <div class="lab-ro" id="lab-ro"></div><div class="lab-mt" id="lab-mt" aria-hidden="true"><span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span><i></i></div>
  <div class="lab-w" id="lab-w"></div></div><div class="lab-r">
  <div class="lab-pre"><span>${t(L('Start from','由此開始'))}</span>${Object.entries(PRE).map(([k,[n]])=>`<button type="button" class="chipb" data-lpre="${k}">${t(n)}</button>`).join('')}</div>
  <div class="lab-tabs" role="tablist">${TABS.map(([k,n])=>`<button type="button" role="tab" data-lt="${k}" aria-selected="${tab===k}">${t(n)}</button>`).join('')}</div>
  <div class="lab-pn">${panel()}</div>
- <div class="lab-rec"><h3>${t(L('Set this on your camera','在相機上這樣設定'))}</h3><div id="lab-rec"></div></div>
+ <div class="lab-rec"><h3 aria-level="2">${t(L('Set this on your camera','在相機上這樣設定'))}</h3><div id="lab-rec"></div></div>
  <p class="note">${t(L('A close imitation, not Fujifilm\'s exact processing. Background blur is guessed from where you tap, because a flat photo has no depth.','這是近似效果，並非富士的實際處理。背景模糊是按你點選的位置估算，因為平面相片沒有深度資料。'))}</p></div>`;
  go2()};
 const redrawPanel=()=>{const p=root.querySelector('.lab-pn');keep(()=>{p.innerHTML=panel()});for(const b of root.querySelectorAll('[data-lt]'))b.setAttribute('aria-selected',b.dataset.lt===tab)};
@@ -169,7 +169,7 @@ const mount=el=>{root=el;draw();
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.lp){Object.assign(S,{ph:d.lp,fx:.5,fy:.55});save();
    /* only the picture changes: the row of photos stays where it was scrolled to */
-   for(const x of el.querySelectorAll('[data-lp],.lab-up'))x.setAttribute('aria-pressed',x===b);const af=el.querySelector('.lab-af');af.style.left='50%';af.style.top='55%';go2();return}
+   for(const x of el.querySelectorAll('[data-lp]'))x.setAttribute('aria-pressed',x===b);el.querySelector('.lab-up').classList.remove('on');const af=el.querySelector('.lab-af');af.style.left='50%';af.style.top='55%';go2();return}
   if(d.lm){S.mode=d.lm;if(S.mode!=='M'&&S.iso!=='AUTO'){}save();redrawPanel();go2();return}
   if(d.llens){S.lens=d.llens;S.zoom=ZR()[0];save();keep(draw);return}
   if(d.lt){tab=d.lt;redrawPanel();return}
