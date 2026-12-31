@@ -188,7 +188,7 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-tem
 .lrows li.gold .mono::before{background:var(--kin)}.lrows li.blue .mono::before{background:#5d7fb3}
 .lctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:16px 0 4px}
 .ldate{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink2);font-size:14px}
-.ldate input{font:500 15px var(--goth);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);min-height:36px;padding:0 2px}
+.ldate input{font:500 15px var(--goth);color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 4px)/100% 1px no-repeat;border:0;min-height:44px;padding:0 2px}
 .light .sub{font-size:15.5px;margin-top:14px}
 .light .sub a{color:var(--shu-ink);text-underline-offset:4px}
 @media(min-width:900px){.light{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 56px;align-items:start}.light .sh{grid-column:1/-1}.light .lright{padding-top:8px}}
@@ -468,7 +468,7 @@ input[type=range]:disabled{opacity:.4}
 .lab-pk::-webkit-scrollbar{display:none}
 .lab-pk button,.lab-up{flex:0 0 60px;height:60px;padding:0;border:0;background:var(--hair2);cursor:pointer;overflow:hidden;display:grid;place-items:center;opacity:.6;transition:opacity .18s,scale .2s var(--back)}
 .lab-pk img{width:100%;height:100%;object-fit:cover;display:block}
-.lab-pk [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--shu)}
+.lab-pk :is([aria-pressed=true],.on){opacity:1;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--shu)}
 .lab-up span{font:500 20px/1 var(--min);text-align:center}
 .lab-up small{display:block;font:500 12px var(--goth);margin-top:3px;letter-spacing:.04em}
 .lab-stage{position:relative;background:var(--print);padding:8px;box-shadow:0 1px 1px var(--shade),0 14px 30px -18px var(--shade);touch-action:manipulation}
@@ -663,7 +663,7 @@ th,td{border-bottom-color:var(--hair2)}
 .bh h2{font-size:clamp(28px,7.4vw,44px);line-height:1.15}
 .bh p{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
 .glab{font:500 13px/1.4 var(--goth);letter-spacing:.08em;color:var(--ink2);margin:0 0 8px}
-.glab span{letter-spacing:.02em;opacity:.8;margin-left:6px}
+.glab span{letter-spacing:.02em;margin-left:6px}
 /* the parts inside a band sit close to each other */
 .today,.light{margin:0}
 .today .words .q:first-child{margin-top:0}
@@ -891,6 +891,7 @@ p,li,dd,blockquote{hanging-punctuation:first last}
 .sky .sky.drag{cursor:grabbing}.sky .sky.drag .sun{r:11px}.sky .sky.drag .sun-r{r:22px}
 .mx-tag{transition:background-color .15s}
 .mx-tag.hit{animation:hit .3s var(--ease)}@keyframes hit{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-3deg)}75%{transform:scale(.96)}}
+.lab-up{position:relative}.lab-up input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.lab-up:focus-within:has(:focus-visible){opacity:1;outline:2px solid var(--shu);outline-offset:3px}
 .lab-up[aria-busy=true]{animation:busy .5s ease-in-out infinite alternate}@keyframes busy{to{opacity:.95}}
 .lab-up.no{animation:no .28s ease-in-out;opacity:1}@keyframes no{20%{translate:-6px}50%{translate:5px}80%{translate:-3px}}
 .sheet .grab{touch-action:none;cursor:grab}
